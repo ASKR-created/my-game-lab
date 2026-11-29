@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲーム制作ノート</title>
+  <meta name="description" content="ゲーム制作の記録と、作ったゲームの公開ページです。">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #222633;
+      --sub: #626a7d;
+      --accent: #3b5bdb;
+      --line: #e1e4ee;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161d;
+        --card: #1e212b;
+        --text: #e8eaf2;
+        --sub: #a2a9bc;
+        --accent: #8fa5ff;
+        --line: #31364a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.8;
+    }
+    header, main, footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    header { padding-top: 40px; }
+    h1 { margin: 0; font-size: 1.9rem; }
+    h2 {
+      margin: 40px 0 12px;
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+    a { color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .card p { margin: 4px 0; }
+    .meta { color: var(--sub); font-size: 0.85rem; }
+    footer { padding-top: 32px; padding-bottom: 32px; color: var(--sub); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ゲーム制作ノート</h1>
+    <p>ゲーム制作の記録と、作ったゲームを公開するサイトです。</p>
+    <nav>
+      <a href="#blog">制作記事</a>
+      <a href="#browser">ブラウザゲーム</a>
+      <a href="#download">ダウンロード版</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="blog">
+      <h2>制作記事</h2>
+      <!-- 新しい記事は、この下に article を丸ごとコピーして追加します -->
+      <article class="card">
+        <p class="meta">2026年11月30日</p>
+        <h3>サイトを作りました</h3>
+        <p>これからゲーム制作の様子を記事にしていきます。</p>
+      </article>
+    </section>
+
+    <section id="browser">
+      <h2>ブラウザゲーム</h2>
+      <div class="card">
+        <h3>準備中</h3>
+        <p>ブラウザで遊べるゲームを公開する予定です。</p>
+        <!-- 公開したら次の行を使います（URLを書き換える）
+        <p><a href="https://ユーザー名.github.io/リポジトリ名/">ゲームで遊ぶ</a></p>
+        -->
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>ダウンロード版</h2>
+      <div class="card">
+        <h3>今後公開予定</h3>
+        <p>ダウンロードして遊べる版も、後日配布する予定です。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ゲーム制作ノート</p>
+  </footer>
+</body>
+</html>
