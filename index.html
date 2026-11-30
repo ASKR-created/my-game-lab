@@ -205,6 +205,15 @@
     .shots img { display: block; width: 100%; height: auto; }
     html.retro .shots img { image-rendering: auto; }
     .shots-note { text-align: center; }
+    /* プレイ画像を大きく表示する小ウィンドウ */
+    #viewer { width: min(94vw, 720px); max-height: 94vh; overflow-x: hidden; padding: 4px; color: #000; background: #c0c0c0; border: 4px outset #e0e0e0; }
+    #viewer::backdrop { background: rgba(0, 0, 40, 0.65); }
+    .viewer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 4px 2px 8px; color: #fff; background: linear-gradient(90deg, #000080, #1084d0); }
+    .viewer-head button { padding: 0 8px; }
+    #viewer-image { display: block; width: auto; max-width: 100%; max-height: 55vh; margin: 4px auto; background: #000; }
+    html.retro #viewer-image { image-rendering: auto; }
+    .viewer-nav { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 2px; }
+    .viewer-nav button { min-width: 64px; font-size: 1.2rem; }
     /* いいねの数と、人気の札 */
     .like b { min-width: 1.5em; font-weight: normal; }
     .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
@@ -251,6 +260,13 @@
     html.movingbg #bg { display: block; }
     .switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
     .switches .filter-switch { margin: 0; }
+    /* にじみ: ブラウン管テレビのような色ずれと、ぼやけをページ全体にかける */
+    #bleed-layer { display: none; position: fixed; inset: 0; z-index: 11; pointer-events: none; }
+    html.bleed #bleed-layer { display: block; -webkit-backdrop-filter: blur(0.6px); backdrop-filter: blur(0.6px); }
+    /* 色ずれは、対応しているブラウザ (Chrome / Edge) だけにかかる */
+    @supports (backdrop-filter: url(#bleed)) { html.bleed #bleed-layer { backdrop-filter: url(#bleed); } }
+    /* ゲーム中は、操作しやすいように外す */
+    html.bleed body:has(.player iframe) #bleed-layer { display: none; }
     /* 2000年代画質フィルター: 大きめの表示・色の網目・走査線 */
     html.retro img { image-rendering: pixelated; }
     /* 当時の 800×600 画面のように、広い画面では全体を拡大する */
@@ -278,6 +294,9 @@
     let moving = true;
     try { moving = localStorage.getItem('mintenbo-bg') !== 'off'; } catch (e) {}
     document.documentElement.classList.toggle('movingbg', moving);
+    let bleed = true;
+    try { bleed = localStorage.getItem('mintenbo-bleed') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('bleed', bleed);
   </script>
   <header>
     <h1 data-text="MintenboOnline"><span>MintenboOnline</span></h1>
@@ -480,7 +499,36 @@
   <div class="switches">
     <button type="button" id="retro" class="filter-switch"></button>
     <button type="button" id="movingbg" class="filter-switch"></button>
+    <button type="button" id="bleed-switch" class="filter-switch"></button>
   </div>
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <!-- 赤を右、青を左に少しずらしてから、横長にぼかす (数を大きくすると強くなる) -->
+    <filter id="bleed" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="r" dx="0.9" result="r2"/>
+      <feOffset in="b" dx="-0.7" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen" result="rgb"/>
+      <feGaussianBlur in="rgb" stdDeviation="0.6 0.3"/>
+    </filter>
+  </svg>
+  <div id="bleed-layer" aria-hidden="true"></div>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <span id="viewer-title"></span>
+      <button type="button" id="viewer-close" aria-label="閉じる">×</button>
+    </div>
+    <img id="viewer-image" src="data:," alt="">
+    <div class="viewer-nav">
+      <button type="button" id="viewer-prev" aria-label="前の画面">◀</button>
+      <span id="viewer-count"></span>
+      <button type="button" id="viewer-next" aria-label="次の画面">▶</button>
+    </div>
+  </dialog>
 
   <script>
     // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
@@ -621,6 +669,16 @@
     });
     bgLabel();
 
+    // にじみの切り替え
+    const bleedLabel = () => { $('bleed-switch').textContent = 'にじみ：' + (bleed ? 'ON' : 'OFF'); };
+    $('bleed-switch').addEventListener('click', () => {
+      bleed = !bleed;
+      document.documentElement.classList.toggle('bleed', bleed);
+      try { localStorage.setItem('mintenbo-bleed', bleed ? 'on' : 'off'); } catch (e) {}
+      bleedLabel();
+    });
+    bleedLabel();
+
     // いいね
     // ★ みんなの合計を表示するには、tools/likes-worker.js を設置して、その URL を入れます。
     //    空のあいだは数と「一番人気」「急上昇」は表示せず、このブラウザの「いいね済み」だけを記録します
@@ -697,6 +755,35 @@
     }));
     showLikes();
     askLikes();
+
+    // プレイ画像: 同じ画面の小ウィンドウで表示し、◀▶ か左右の矢印キーで切り替える
+    let viewing = [], viewingAt = 0;
+    function showShot(index) {
+      viewingAt = (index + viewing.length) % viewing.length; // 端まで行ったら反対側へ
+      const small = viewing[viewingAt].querySelector('img');
+      $('viewer-image').src = viewing[viewingAt].getAttribute('href');
+      $('viewer-image').alt = small?.alt || '';
+      $('viewer-title').textContent = small?.alt || 'プレイ画面';
+      $('viewer-count').textContent = `${viewingAt + 1} / ${viewing.length}`;
+    }
+    document.querySelectorAll('.shots a').forEach(link => link.addEventListener('click', event => {
+      // 新しいタブで開く操作や、小ウィンドウに対応していないブラウザは、そのままにする
+      if (event.ctrlKey || event.metaKey || event.shiftKey || !$('viewer').showModal) return;
+      event.preventDefault();
+      viewing = [...link.closest('.shots').querySelectorAll('a')];
+      showShot(viewing.indexOf(link));
+      $('viewer').showModal();
+    }));
+    $('viewer-prev').addEventListener('click', () => showShot(viewingAt - 1));
+    $('viewer-next').addEventListener('click', () => showShot(viewingAt + 1));
+    $('viewer-close').addEventListener('click', () => $('viewer').close());
+    // 画像の外側 (暗い部分) を押すと閉じる
+    $('viewer').addEventListener('click', event => { if (event.target === $('viewer')) $('viewer').close(); });
+    $('viewer').addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showShot(viewingAt - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showShot(viewingAt + 1); }
+    });
+    addEventListener('hashchange', () => { if ($('viewer').open) $('viewer').close(); });
 
     // 説明ページの「ここで遊ぶ」でゲームを読み込む
     function stopGames() {
