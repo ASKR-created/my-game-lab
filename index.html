@@ -5,99 +5,112 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MintenboOnline</title>
   <meta name="description" content="ゲーム制作の記録と、作ったゲームの公開ページです。">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
   <style>
     :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #222633;
-      --sub: #626a7d;
-      --accent: #3b5bdb;
-      --line: #e1e4ee;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14161d;
-        --card: #1e212b;
-        --text: #e8eaf2;
-        --sub: #a2a9bc;
-        --accent: #8fa5ff;
-        --line: #31364a;
-      }
+      --bg: #0b1030;
+      --window: #101a4a;
+      --text: #f4f4ff;
+      --sub: #a9b2e0;
+      --accent: #ffd23f;
+      --line: #f4f4ff;
     }
     * { box-sizing: border-box; }
+    html { background: var(--bg); }
     body {
-      margin: 0;
-      background: var(--bg);
+      margin: 0 auto;
+      max-width: 640px;
+      padding: 0 16px;
       color: var(--text);
-      font-family: system-ui, "Yu Gothic UI", "Meiryo", sans-serif;
+      font-family: "DotGothic16", "MS Gothic", monospace;
       line-height: 1.8;
     }
-    header, main, footer {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 16px;
+    header { text-align: center; padding: 48px 0 24px; }
+    h1 {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(1.8rem, 9vw, 3rem);
+      font-weight: normal;
+      text-shadow: 4px 4px 0 #8a2a12;
     }
-    header { padding-top: 40px; }
-    h1 { margin: 0; font-size: 1.9rem; }
-    h2 {
-      margin: 40px 0 12px;
-      font-size: 1.3rem;
-      border-bottom: 2px solid var(--accent);
-    }
-    h3 { margin: 0 0 4px; font-size: 1.05rem; }
-    nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
-    a { color: var(--accent); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+    h2 { margin: 0 0 12px; color: var(--accent); font-size: 1.3rem; font-weight: normal; }
+    h3 { margin: 0 0 4px; font-size: 1.1rem; font-weight: normal; }
+    p { margin: 4px 0; }
+    .window {
+      background: var(--window);
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--sub);
       padding: 16px 20px;
-      margin-bottom: 12px;
+      margin: 0 5px 28px;
     }
-    .card p { margin: 4px 0; }
-    .meta { color: var(--sub); font-size: 0.85rem; }
-    footer { padding-top: 32px; padding-bottom: 32px; color: var(--sub); font-size: 0.85rem; }
+    nav a {
+      display: block;
+      padding: 8px 8px 8px 40px;
+      position: relative;
+      color: var(--text);
+      font-size: 1.3rem;
+      text-decoration: none;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--accent); outline: none; }
+    nav a:hover::before, nav a:focus-visible::before { content: "▶"; position: absolute; left: 10px; }
+    .entry + .entry { border-top: 2px dashed var(--sub); margin-top: 16px; padding-top: 16px; }
+    .meta { color: var(--sub); font-size: 0.9rem; }
+    /* メニューで選んだ画面だけを表示する。何も選んでいないときは最新の記事 */
+    .page { display: none; }
+    .page:target { display: block; }
+    #latest { display: block; }
+    main:has(.page:target) #latest { display: none; }
+    .back { display: inline-block; margin-top: 16px; color: var(--accent); }
+    footer { text-align: center; color: var(--sub); font-size: 0.85rem; padding: 8px 0 32px; }
   </style>
 </head>
 <body>
   <header>
     <h1>MintenboOnline</h1>
     <p>ゲーム制作の記録と、作ったゲームを公開するサイトです。</p>
-    <nav>
-      <a href="#blog">制作記事</a>
-      <a href="#browser">ブラウザゲーム</a>
-      <a href="#download">ダウンロード版</a>
-    </nav>
   </header>
 
+  <nav class="window" aria-label="メニュー">
+    <a href="#blog">制作記事</a>
+    <a href="#browser">ブラウザゲーム</a>
+    <a href="#download">ダウンロード版</a>
+  </nav>
+
   <main>
-    <section id="blog">
+    <section id="blog" class="window page">
       <h2>制作記事</h2>
-      <!-- 新しい記事は、この下に article を丸ごとコピーして追加します -->
-      <article class="card">
+      <!-- 新しい記事は、この下の一番上に article を丸ごとコピーして追加します。
+           「最新の記事」(下の latest) も同じ内容に書き換えます -->
+      <article class="entry">
         <p class="meta">2026年11月30日</p>
         <h3>サイトを作りました</h3>
         <p>これからゲーム制作の様子を記事にしていきます。</p>
       </article>
+      <a class="back" href="#latest">◀ もどる</a>
     </section>
 
-    <section id="browser">
+    <section id="browser" class="window page">
       <h2>ブラウザゲーム</h2>
-      <div class="card">
-        <h3>準備中</h3>
-        <p>ブラウザで遊べるゲームを公開する予定です。</p>
-        <!-- 公開したら次の行を使います（URLを書き換える）
-        <p><a href="https://ユーザー名.github.io/リポジトリ名/">ゲームで遊ぶ</a></p>
-        -->
-      </div>
+      <h3>準備中</h3>
+      <p>ブラウザで遊べるゲームを公開する予定です。</p>
+      <a class="back" href="#latest">◀ もどる</a>
     </section>
 
-    <section id="download">
+    <section id="download" class="window page">
       <h2>ダウンロード版</h2>
-      <div class="card">
-        <h3>今後公開予定</h3>
-        <p>ダウンロードして遊べる版も、後日配布する予定です。</p>
-      </div>
+      <h3>今後公開予定</h3>
+      <p>ダウンロードして遊べる版も、後日配布する予定です。</p>
+      <a class="back" href="#latest">◀ もどる</a>
+    </section>
+
+    <section id="latest" class="window">
+      <h2>最新の記事</h2>
+      <article>
+        <p class="meta">2026年11月30日</p>
+        <h3>サイトを作りました</h3>
+        <p>これからゲーム制作の様子を記事にしていきます。</p>
+      </article>
     </section>
   </main>
 
