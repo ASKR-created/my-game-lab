@@ -99,7 +99,7 @@
     h3 { margin: 8px 0 2px; font-size: 1.05rem; color: #990000; border-bottom: 2px dotted #990000; }
     nav ul { list-style: none; margin: 0; padding: 0; }
     nav li { margin: 6px 0; }
-    nav li::before { content: "★"; color: #ff9900; margin-right: 4px; }
+    .icon { width: 24px; height: 24px; margin-right: 6px; vertical-align: middle; }
     .new { color: #ff0000; font-size: 0.75rem; font-weight: bold; animation: blink 1.2s steps(2, start) infinite; }
     @keyframes blink { 50% { opacity: 0.25; } }
     @media (prefers-reduced-motion: reduce) {
@@ -222,10 +222,10 @@
       <nav class="box" aria-label="メニュー">
         <h2>MENU</h2>
         <ul>
-          <li><a href="#latest">トップ</a></li>
-          <li><a href="#blog">制作記事</a></li>
-          <li><a href="#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
-          <li><a href="#download">ダウンロード版</a></li>
+          <li><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M8 1 15 8H1Z" fill="#e03020" stroke="#222244"/><rect x="3" y="8" width="10" height="7" fill="#222244"/><rect x="4" y="8" width="8" height="6" fill="#ffe0a0"/><rect x="7" y="10" width="3" height="4" fill="#8a4a1a"/><rect x="5" y="9" width="2" height="2" fill="#40a0ff"/></svg><a href="#latest">トップ</a></li>
+          <li><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="11" height="14" fill="#222244"/><rect x="2" y="2" width="9" height="12" fill="#ffffff"/><rect x="3" y="4" width="6" height="1" fill="#8090c0"/><rect x="3" y="7" width="5" height="1" fill="#8090c0"/><rect x="3" y="10" width="3" height="1" fill="#8090c0"/><path d="M13 2 15 4 8 11 5 12 6 9Z" fill="#ffb000" stroke="#222244"/><path d="M6 10 7 11 5 12Z" fill="#222244"/></svg><a href="#blog">制作記事</a></li>
+          <li><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="4" width="12" height="1" fill="#222244"/><rect x="1" y="5" width="14" height="7" fill="#222244"/><rect x="1" y="12" width="4" height="1" fill="#222244"/><rect x="11" y="12" width="4" height="1" fill="#222244"/><rect x="2" y="5" width="12" height="6" fill="#8060e0"/><rect x="2" y="11" width="2" height="1" fill="#8060e0"/><rect x="12" y="11" width="2" height="1" fill="#8060e0"/><rect x="4" y="6" width="1" height="3" fill="#ffffff"/><rect x="3" y="7" width="3" height="1" fill="#ffffff"/><rect x="10" y="8" width="2" height="2" fill="#ff4040"/><rect x="12" y="6" width="2" height="2" fill="#ffe030"/></svg><a href="#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
+          <li><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="6" height="7" fill="#222244"/><rect x="6" y="2" width="4" height="6" fill="#20c050"/><path d="M2 7H14L8 13Z" fill="#20c050" stroke="#222244"/><rect x="1" y="13" width="14" height="3" fill="#222244"/><rect x="2" y="14" width="12" height="1" fill="#c0c0c0"/></svg><a href="#download">ダウンロード版</a></li>
         </ul>
       </nav>
       <aside class="box" aria-label="更新カレンダー">
