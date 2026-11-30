@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MintenboOnline</title>
   <meta name="description" content="ゲーム制作の記録と、作ったゲームの公開ページです。">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
   <style>
     * { box-sizing: border-box; }
     /* 2000年代風の敷き詰め壁紙 (星とハート) */
@@ -178,9 +179,33 @@
     @media (max-width: 600px) {
       .frame { grid-template-columns: minmax(0, 1fr); }
     }
+    /* 2000年代画質フィルター: ドット文字・大きめの表示・色の網目・走査線 */
+    html.retro body, html.retro button { font-family: "DotGothic16", "MS Gothic", monospace; }
+    html.retro h1 { font-family: "DotGothic16", "MS Gothic", monospace; }
+    html.retro img { image-rendering: pixelated; }
+    /* 当時の 800×600 画面のように、広い画面では全体を拡大する */
+    @media (min-width: 1200px) { html.retro body { zoom: 1.25; } }
+    @media (min-width: 1700px) { html.retro body { zoom: 1.6; } }
+    html.retro::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none; /* クリックはそのまま下に届く */
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px),
+        repeating-conic-gradient(rgba(0, 0, 0, 0.07) 0 25%, rgba(255, 255, 255, 0.05) 0 50%) 0 0 / 4px 4px;
+    }
+    .filter-switch { display: block; margin: 8px auto; }
   </style>
 </head>
 <body>
+  <script>
+    // 画面が出る前に、前回のフィルター設定を反映する (初めての人はオン)
+    let retro = true;
+    try { retro = localStorage.getItem('mintenbo-retro') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('retro', retro);
+  </script>
   <header>
     <h1 data-text="MintenboOnline"><span>MintenboOnline</span></h1>
     <p>～ ゲーム制作の記録と、作ったゲームを公開するサイト ～</p>
@@ -189,6 +214,8 @@
   <div class="ticker"><span>☆★☆ ようこそ MintenboOnline へ！ ブラウザゲーム「俺の厨房」公開中！ ゆっくりしていってね ☆★☆</span></div>
 
   <p class="counter" id="counter" hidden>あなたは <b id="count"></b> 回目の訪問です</p>
+
+  <button type="button" id="retro" class="filter-switch"></button>
 
   <div class="frame">
     <div>
@@ -344,6 +371,16 @@
       $('count').textContent = String(n).padStart(6, '0');
       $('counter').hidden = false;
     } catch (e) {}
+
+    // 2000年代画質の切り替え
+    const label = () => { $('retro').textContent = '2000年代画質：' + (retro ? 'ON' : 'OFF'); };
+    $('retro').addEventListener('click', () => {
+      retro = !retro;
+      document.documentElement.classList.toggle('retro', retro);
+      try { localStorage.setItem('mintenbo-retro', retro ? 'on' : 'off'); } catch (e) {}
+      label();
+    });
+    label();
 
     // サムネイルを押すとゲームを読み込む
     document.querySelectorAll('.game').forEach(button => button.addEventListener('click', () => {
