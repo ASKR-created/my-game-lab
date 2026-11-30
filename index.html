@@ -122,7 +122,7 @@
         <button type="button" id="start">▶ ここで遊ぶ</button>
       </div>
       <p class="meta">ゲーム内で F キーを押すと全画面になります。</p>
-      <p><a class="link" href="games/oreno-chuubou/">ゲームだけの画面で遊ぶ</a></p>
+      <p><a class="link" href="games/oreno-chuubou/index.html">ゲームだけの画面で遊ぶ</a></p>
       <a class="back" href="#latest">◀ もどる</a>
     </section>
 
@@ -151,7 +151,7 @@
     // ボタンを押してからゲームを読み込む（容量が大きいため）
     document.getElementById('start').addEventListener('click', () => {
       const frame = document.createElement('iframe');
-      frame.src = 'games/oreno-chuubou/';
+      frame.src = 'games/oreno-chuubou/index.html';
       frame.title = '俺の厨房';
       frame.allow = 'fullscreen; autoplay';
       frame.addEventListener('load', () => frame.contentWindow.focus());
