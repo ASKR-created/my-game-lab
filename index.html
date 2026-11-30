@@ -7,19 +7,13 @@
   <meta name="description" content="ゲーム制作の記録と、作ったゲームの公開ページです。">
   <style>
     * { box-sizing: border-box; }
-    html { background: #1a0e30; }
-    /* 低ポリゴンのプリレンダリング背景 (tools/render_site_bg.py で作成) */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: url("img/bg.png") center bottom / cover no-repeat;
-      image-rendering: pixelated;
+    /* 2000年代風の敷き詰め壁紙 (星とハート) */
+    html {
+      background: #bfe6ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='%23fff27a' stroke='%23ffb000' d='M20 8l3.5 8 8.5.8-6.5 5.7 2 8.5-7.5-4.5-7.5 4.5 2-8.5L8 16.800l8.500-.8z'/%3E%3Cpath fill='%23ffb3d1' d='M60 66c-14-9-12-20-5-20 3 0 5 3 5 4 0-1 2-4 5-4 7 0 9 11-5 20z'/%3E%3Ccircle cx='62' cy='16' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='60' r='4' fill='%23fff'/%3E%3C/svg%3E") repeat;
     }
     body {
       margin: 0 auto;
-      max-width: 740px;
+      max-width: 780px;
       padding: 12px;
       color: #000;
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", sans-serif;
@@ -60,7 +54,7 @@
     .ticker span { display: inline-block; padding-left: 100%; animation: flow 18s linear infinite; }
     .ticker:hover span { animation-play-state: paused; }
     @keyframes flow { to { transform: translateX(-100%); } }
-    .counter { width: fit-content; margin: 8px auto; padding: 2px 10px; color: #fff; background: rgba(0, 0, 40, 0.75); }
+    .counter { width: fit-content; margin: 8px auto; padding: 2px 10px; color: #fff; background: #000080; border: 3px ridge #c0c0c0; }
     .counter b {
       display: inline-block;
       background: #000;
@@ -70,8 +64,8 @@
       font-family: "Courier New", monospace;
       letter-spacing: 3px;
     }
-    .frame { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px; align-items: start; }
-    .box { background: rgba(255, 255, 240, 0.94); border: 4px outset #c0c0c0; padding: 10px 12px; margin-bottom: 8px; }
+    .frame { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px; align-items: start; }
+    .box { background: #fffff0; border: 4px outset #c0c0c0; padding: 10px 12px; margin-bottom: 8px; }
     h2 {
       margin: 0 0 10px;
       padding: 3px 8px;
@@ -93,6 +87,59 @@
     .meta { color: #555; font-size: 0.85rem; }
     hr { border: 0; height: 6px; margin: 12px 0; background: linear-gradient(90deg, #ff4040, #ffff00, #40ff40, #40c0ff, #d070ff); }
     .entry + .entry { margin-top: 16px; }
+    button { font: inherit; background: #c0c0c0; border: 3px outset #e0e0e0; padding: 4px 12px; cursor: pointer; }
+    button:active { border-style: inset; }
+    /* カレンダー */
+    .cal-head { display: flex; justify-content: space-between; align-items: center; }
+    .cal-head button { padding: 0 6px; }
+    #cal { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: 0.85rem; background: #fff; }
+    #cal th, #cal td { border: 1px solid #999; padding: 0; height: 26px; }
+    #cal th { background: #dde; }
+    #cal .sun { color: #d00000; }
+    #cal .sat { color: #0040d0; }
+    #cal .today { background: #ffff99; }
+    #cal .updated span {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 18px;
+      border: 2px solid #ff0000;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+    /* ごあいさつの写真 */
+    .photo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 320px);
+      aspect-ratio: 4 / 3;
+      margin: 10px auto;
+      background: #e8e8e8;
+      border: 6px ridge #c0c0c0;
+      color: #666;
+    }
+    img.photo { object-fit: cover; }
+    /* ゲーム一覧 */
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .game { display: block; width: 100%; padding: 6px; background: #c0c0c0; text-align: center; }
+    .game img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .game:hover { background: #ffff99; }
+    .soon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      border: 3px dashed #999;
+      color: #777;
+    }
+    .player {
+      aspect-ratio: 16 / 9;
+      margin: 12px 0;
+      background: #000;
+      border: 4px inset #c0c0c0;
+    }
+    .player iframe { display: block; width: 100%; height: 100%; border: 0; }
     /* メニューで選んだ画面だけを表示する。何も選んでいないときはトップ */
     .page { display: none; }
     .page:target { display: block; }
@@ -100,20 +147,8 @@
     main:has(.page:target) #latest { display: none; }
     .back { display: inline-block; margin-top: 12px; }
     /* ゲームを開いているときは横幅を広げる */
-    body:has(#browser:target) { max-width: 1160px; }
-    .player {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 16 / 9;
-      margin: 12px 0;
-      background: #000;
-      border: 4px inset #c0c0c0;
-    }
-    .player iframe { width: 100%; height: 100%; border: 0; }
-    button { font: inherit; background: #c0c0c0; border: 4px outset #e0e0e0; padding: 6px 18px; cursor: pointer; }
-    button:active { border-style: inset; }
-    footer { text-align: center; color: #ccccff; background: rgba(0, 0, 40, 0.75); font-size: 0.85rem; padding: 4px 0; margin-bottom: 16px; }
+    body:has(#browser:target #play:not([hidden])) { max-width: 1160px; }
+    footer { text-align: center; color: #fff; background: #000080; border: 3px ridge #c0c0c0; font-size: 0.85rem; padding: 4px 0; margin-bottom: 16px; }
     @media (max-width: 600px) {
       .frame { grid-template-columns: minmax(0, 1fr); }
     }
@@ -130,21 +165,33 @@
   <p class="counter" id="counter" hidden>あなたは <b id="count"></b> 回目の訪問です</p>
 
   <div class="frame">
-    <nav class="box" aria-label="メニュー">
-      <h2>MENU</h2>
-      <ul>
-        <li><a href="#latest">トップ</a></li>
-        <li><a href="#blog">制作記事</a></li>
-        <li><a href="#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
-        <li><a href="#download">ダウンロード版</a></li>
-      </ul>
-    </nav>
+    <div>
+      <nav class="box" aria-label="メニュー">
+        <h2>MENU</h2>
+        <ul>
+          <li><a href="#latest">トップ</a></li>
+          <li><a href="#blog">制作記事</a></li>
+          <li><a href="#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
+          <li><a href="#download">ダウンロード版</a></li>
+        </ul>
+      </nav>
+      <aside class="box" aria-label="更新カレンダー">
+        <h2>更新カレンダー</h2>
+        <div class="cal-head">
+          <button type="button" id="prev" aria-label="前の月">≪</button>
+          <b id="month"></b>
+          <button type="button" id="next" aria-label="次の月">≫</button>
+        </div>
+        <table id="cal"></table>
+        <p class="meta">○＝更新した日</p>
+      </aside>
+    </div>
 
     <main>
       <section id="blog" class="box page">
         <h2>制作記事</h2>
         <!-- 新しい記事は、この下の一番上に article を丸ごとコピーして追加します。
-             トップ (下の latest) の「最新の記事」と「更新履歴」も書き換えます -->
+             トップ (下の latest) の「最新の記事」と、一番下の UPDATES も書き足します -->
         <article class="entry">
           <p class="meta">2026年11月30日</p>
           <h3>サイトを作りました</h3>
@@ -155,14 +202,30 @@
 
       <section id="browser" class="box page">
         <h2>ブラウザゲーム</h2>
-        <h3>俺の厨房 ― 屋台一台から自分の店へ</h3>
-        <p>屋台から始めて自分の店を目指す、3Dお料理経営アクションです。</p>
-        <p class="meta">パソコンの Chrome / Edge 推奨。記録はお使いのブラウザに自動保存されます。</p>
-        <div id="player" class="player">
-          <button type="button" id="start">▶ ここで遊ぶ</button>
+
+        <div id="list">
+          <p>遊びたいゲームの画像をクリックしてください。</p>
+          <div class="games">
+            <!-- ゲームを増やすときは、この button をコピーして data-src・data-title・画像・名前を書き換えます -->
+            <button type="button" class="game" data-src="games/oreno-chuubou/index.html" data-title="俺の厨房"
+                    data-info="屋台から始めて自分の店を目指す、3Dお料理経営アクションです。記録はお使いのブラウザに自動保存されます。">
+              <img src="img/thumb_oreno.png" alt="">
+              <b>俺の厨房</b><br>お料理経営アクション
+            </button>
+            <div class="soon">次回作 準備中</div>
+          </div>
+          <p class="meta">パソコンの Chrome / Edge 推奨。</p>
         </div>
-        <p class="meta">ゲーム内で F キーを押すと全画面になります。</p>
-        <p><a href="games/oreno-chuubou/index.html">ゲームだけの画面で遊ぶ</a></p>
+
+        <div id="play" hidden>
+          <h3 id="play-title"></h3>
+          <p id="play-info"></p>
+          <div id="player" class="player"></div>
+          <p class="meta">ゲーム内で F キーを押すと全画面になります。</p>
+          <p><a id="play-link" href="#browser">ゲームだけの画面で遊ぶ</a></p>
+          <button type="button" id="close">≪ ゲーム一覧にもどる</button>
+        </div>
+
         <a class="back" href="#latest">≪ トップへもどる</a>
       </section>
 
@@ -176,11 +239,14 @@
       <div id="latest">
         <section class="box">
           <h2>ごあいさつ</h2>
+          <!-- 写真を入れるときは、下の div を次の行に置きかえます
+          <img class="photo" src="img/photo.jpg" alt="写真の説明">
+          -->
+          <div class="photo">写真 準備中</div>
           <p>ようこそいらっしゃいました！<br>ここはゲーム制作の記録と、作ったゲームを公開するホームページです。</p>
           <hr>
           <h3>更新履歴</h3>
-          <p>2026/11/30　ブラウザゲーム「俺の厨房」を公開しました <span class="new">NEW!</span><br>
-             2026/11/30　サイトを開設しました</p>
+          <div id="history"></div>
         </section>
         <section class="box">
           <h2>最新の記事</h2>
@@ -199,22 +265,76 @@
   </footer>
 
   <script>
+    // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
+    const UPDATES = [
+      ['2026-11-30', 'ブラウザゲーム「俺の厨房」を公開しました'],
+      ['2026-11-30', 'サイトを開設しました'],
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    UPDATES.forEach(([date, text]) => {
+      const p = document.createElement('p');
+      p.textContent = date.replaceAll('-', '/') + '　' + text;
+      $('history').append(p);
+    });
+
+    const updated = new Set(UPDATES.map(u => u[0]));
+    const key = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const now = new Date();
+    let shown = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    function drawCalendar() {
+      const y = shown.getFullYear(), m = shown.getMonth();
+      $('month').textContent = `${y}年${m + 1}月`;
+      const color = i => i === 0 ? 'sun' : i === 6 ? 'sat' : '';
+      let html = '<tr>' + [...'日月火水木金土'].map((w, i) => `<th class="${color(i)}">${w}</th>`).join('') + '</tr><tr>';
+      let col = shown.getDay();
+      html += '<td></td>'.repeat(col);
+      const days = new Date(y, m + 1, 0).getDate();
+      for (let d = 1; d <= days; d++) {
+        const k = key(y, m, d);
+        const cls = [color(col)];
+        if (k === key(now.getFullYear(), now.getMonth(), now.getDate())) cls.push('today');
+        if (updated.has(k)) cls.push('updated');
+        html += `<td class="${cls.join(' ')}"${updated.has(k) ? ' title="更新しました"' : ''}><span>${d}</span></td>`;
+        if (++col === 7 && d < days) { html += '</tr><tr>'; col = 0; }
+      }
+      if (col < 7) html += '<td></td>'.repeat(7 - col);
+      $('cal').innerHTML = html + '</tr>';
+    }
+    $('prev').addEventListener('click', () => { shown.setMonth(shown.getMonth() - 1); drawCalendar(); });
+    $('next').addEventListener('click', () => { shown.setMonth(shown.getMonth() + 1); drawCalendar(); });
+    drawCalendar();
+
     // 訪問回数（このブラウザで開いた回数。全体のアクセス数ではありません）
     try {
       const n = (Number(localStorage.getItem('mintenbo-visits')) || 0) + 1;
       localStorage.setItem('mintenbo-visits', n);
-      document.getElementById('count').textContent = String(n).padStart(6, '0');
-      document.getElementById('counter').hidden = false;
+      $('count').textContent = String(n).padStart(6, '0');
+      $('counter').hidden = false;
     } catch (e) {}
 
-    // ボタンを押してからゲームを読み込む（容量が大きいため）
-    document.getElementById('start').addEventListener('click', () => {
+    // サムネイルを押すとゲームを読み込む
+    document.querySelectorAll('.game').forEach(button => button.addEventListener('click', () => {
       const frame = document.createElement('iframe');
-      frame.src = 'games/oreno-chuubou/index.html';
-      frame.title = '俺の厨房';
+      frame.src = button.dataset.src;
+      frame.title = button.dataset.title;
       frame.allow = 'fullscreen; autoplay';
       frame.addEventListener('load', () => frame.contentWindow.focus());
-      document.getElementById('player').replaceChildren(frame);
+      $('play-title').textContent = button.dataset.title;
+      $('play-info').textContent = button.dataset.info;
+      $('play-link').href = button.dataset.src;
+      $('player').replaceChildren(frame);
+      $('list').hidden = true;
+      $('play').hidden = false;
+      $('play').scrollIntoView();
+    }));
+    // 一覧にもどるときはゲームを終了する (音も止まります)
+    $('close').addEventListener('click', () => {
+      $('player').replaceChildren();
+      $('play').hidden = true;
+      $('list').hidden = false;
     });
   </script>
 </body>
