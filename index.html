@@ -62,6 +62,29 @@
     #latest { display: block; }
     main:has(.page:target) #latest { display: none; }
     .back { display: inline-block; margin-top: 16px; color: var(--accent); }
+    .link { color: var(--accent); }
+    /* ゲームを開いているときは横幅を広げる */
+    body:has(#browser:target) { max-width: 992px; }
+    .player {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 9;
+      margin: 12px 0;
+      background: #000;
+    }
+    .player iframe { width: 100%; height: 100%; border: 0; }
+    .player button {
+      font: inherit;
+      font-size: 1.3rem;
+      color: var(--text);
+      background: var(--window);
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 24px;
+      cursor: pointer;
+    }
+    .player button:hover, .player button:focus-visible { color: var(--accent); }
     footer { text-align: center; color: var(--sub); font-size: 0.85rem; padding: 8px 0 32px; }
   </style>
 </head>
@@ -92,8 +115,14 @@
 
     <section id="browser" class="window page">
       <h2>ブラウザゲーム</h2>
-      <h3>準備中</h3>
-      <p>ブラウザで遊べるゲームを公開する予定です。</p>
+      <h3>俺の厨房 ― 屋台一台から自分の店へ</h3>
+      <p>屋台から始めて自分の店を目指す、3Dお料理経営アクションです。</p>
+      <p class="meta">パソコンの Chrome / Edge 推奨。記録はお使いのブラウザに自動保存されます。</p>
+      <div id="player" class="player">
+        <button type="button" id="start">▶ ここで遊ぶ</button>
+      </div>
+      <p class="meta">ゲーム内で F キーを押すと全画面になります。</p>
+      <p><a class="link" href="games/oreno-chuubou/">ゲームだけの画面で遊ぶ</a></p>
       <a class="back" href="#latest">◀ もどる</a>
     </section>
 
@@ -117,5 +146,17 @@
   <footer>
     <p>&copy; 2026 MintenboOnline</p>
   </footer>
+
+  <script>
+    // ボタンを押してからゲームを読み込む（容量が大きいため）
+    document.getElementById('start').addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = 'games/oreno-chuubou/';
+      frame.title = '俺の厨房';
+      frame.allow = 'fullscreen; autoplay';
+      frame.addEventListener('load', () => frame.contentWindow.focus());
+      document.getElementById('player').replaceChildren(frame);
+    });
+  </script>
 </body>
 </html>

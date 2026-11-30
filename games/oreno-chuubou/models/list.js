@@ -1,0 +1,2 @@
+// 
+window.MODEL_LIST = [];
