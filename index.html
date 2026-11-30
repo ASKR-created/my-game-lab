@@ -13,7 +13,7 @@
     }
     body {
       margin: 0 auto;
-      max-width: 780px;
+      max-width: 860px;
       padding: 12px;
       color: #000;
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", sans-serif;
@@ -30,15 +30,37 @@
       border: 6px ridge #c0c0c0;
       padding: 14px 8px;
     }
+    /* チープな3Dタイトル: 虹色の表面の下に、同じ文字の影を重ねて厚みを出し、左右に首をふる */
+    header { perspective: 500px; }
     h1 {
-      margin: 0;
+      display: inline-block;
+      position: relative;
+      margin: 4px 0 14px;
       font-family: "HGP創英角ﾎﾟｯﾌﾟ体", "Comic Sans MS", cursive;
-      font-size: clamp(1.8rem, 8vw, 3rem);
-      /* 虹色の文字 */
-      background: linear-gradient(90deg, #ff4040, #ffa500, #ffff00, #40ff40, #40c0ff, #d070ff);
+      font-size: clamp(1.9rem, 9vw, 3.6rem);
+      line-height: 1.2;
+      animation: swing 3.2s steps(16) infinite alternate;
+    }
+    h1 span {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff, #ffff33 30%, #ff9900 55%, #ff2a00);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+    }
+    h1::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: #00c8c8;
+      text-shadow:
+        1px 1px 0 #00b4b4, 2px 2px 0 #00a0a0, 3px 3px 0 #008c8c, 4px 4px 0 #007878,
+        5px 5px 0 #006464, 6px 6px 0 #005050, 7px 7px 0 #003c3c, 8px 8px 0 #002828,
+        12px 12px 2px rgba(0, 0, 0, 0.6);
+    }
+    @keyframes swing {
+      from { transform: rotateY(-24deg) rotateX(8deg); }
+      to { transform: rotateY(24deg) rotateX(8deg); }
     }
     header p { color: #ffff66; }
     /* 流れる文字 */
@@ -83,6 +105,7 @@
       .ticker span { animation: none; padding-left: 8px; white-space: normal; }
       .ticker { white-space: normal; }
       .new { animation: none; }
+      h1 { animation: none; transform: rotateY(-14deg) rotateX(8deg); }
     }
     .meta { color: #555; font-size: 0.85rem; }
     hr { border: 0; height: 6px; margin: 12px 0; background: linear-gradient(90deg, #ff4040, #ffff00, #40ff40, #40c0ff, #d070ff); }
@@ -107,14 +130,17 @@
       border-radius: 50%;
       font-weight: bold;
     }
-    /* ごあいさつの写真 */
+    /* ごあいさつ: 左に写真、右に文章 (狭い画面では縦に並ぶ) */
+    .profile { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+    .profile-text { flex: 1 1 220px; }
     .photo {
       display: flex;
+      flex: 0 0 auto;
       align-items: center;
       justify-content: center;
-      width: min(100%, 320px);
-      aspect-ratio: 4 / 3;
-      margin: 10px auto;
+      width: min(100%, 240px);
+      aspect-ratio: 3 / 4;
+      margin: 0;
       background: #e8e8e8;
       border: 6px ridge #c0c0c0;
       color: #666;
@@ -156,7 +182,7 @@
 </head>
 <body>
   <header>
-    <h1>MintenboOnline</h1>
+    <h1 data-text="MintenboOnline"><span>MintenboOnline</span></h1>
     <p>～ ゲーム制作の記録と、作ったゲームを公開するサイト ～</p>
   </header>
 
@@ -239,11 +265,15 @@
       <div id="latest">
         <section class="box">
           <h2>ごあいさつ</h2>
-          <!-- 写真を入れるときは、下の div を次の行に置きかえます
-          <img class="photo" src="img/photo.jpg" alt="写真の説明">
-          -->
-          <div class="photo">写真 準備中</div>
-          <p>ようこそいらっしゃいました！<br>ここはゲーム制作の記録と、作ったゲームを公開するホームページです。</p>
+          <div class="profile">
+            <!-- 写真を入れるときは、下の div を次の行に置きかえます
+            <img class="photo" src="img/photo.jpg" alt="写真の説明">
+            -->
+            <div class="photo">写真 準備中</div>
+            <div class="profile-text">
+              <p>ようこそいらっしゃいました！<br>ここはゲーム制作の記録と、作ったゲームを公開するホームページです。</p>
+            </div>
+          </div>
           <hr>
           <h3>更新履歴</h3>
           <div id="history"></div>
