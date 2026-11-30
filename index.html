@@ -286,6 +286,7 @@
           <p id="word"></p>
           <p>ラッキーアイテム<br><b id="item"></b></p>
         </div>
+        <button type="button" id="replay" hidden>もう一度アニメを見る</button>
         <p class="meta">1日1回のお遊びです</p>
       </aside>
     </div>
@@ -443,7 +444,26 @@
       $('result').hidden = false;
       $('draw').hidden = true;
       $('box').setAttribute('hidden', '');
+      $('replay').hidden = false;
+      shownFortune = f;
     }
+    let shownFortune = null;
+    // 箱を振ってから結果を出す
+    function animateFortune(f) {
+      $('result').hidden = true;
+      $('result').classList.remove('reveal');
+      $('replay').hidden = true;
+      $('box').removeAttribute('hidden');
+      $('box').classList.add('shaking');
+      setTimeout(() => {
+        $('box').classList.remove('shaking');
+        showFortune(f);
+        $('result').classList.add('reveal');
+        sparkle();
+      }, 1400);
+    }
+    // ボタンを押して見るので、「動きを減らす」設定でも再生する
+    $('replay').addEventListener('click', () => animateFortune(shownFortune));
     function sparkle() {
       for (let i = 0; i < 10; i++) {
         const star = document.createElement('span');
@@ -466,13 +486,8 @@
       try { localStorage.setItem('mintenbo-fortune', JSON.stringify(f)); } catch (e) {}
       // 「動きを減らす」設定の人には、すぐに結果を出す
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return showFortune(f);
-      $('draw').disabled = true;
-      $('box').classList.add('shaking');
-      setTimeout(() => {
-        showFortune(f);
-        $('result').classList.add('reveal');
-        sparkle();
-      }, 1400);
+      $('draw').hidden = true;
+      animateFortune(f);
     });
 
     // 2000年代画質の切り替え
