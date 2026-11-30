@@ -131,6 +131,12 @@
       border-radius: 50%;
       font-weight: bold;
     }
+    /* 今日の占い */
+    .fortune { text-align: center; }
+    .fortune h2 { text-align: left; }
+    .fortune p { margin: 4px 0; }
+    #luck { font-size: 1.8rem; font-weight: bold; color: #e00000; }
+    #result { background: #fff; border: 3px inset #c0c0c0; padding: 6px; }
     /* ごあいさつ: 左に写真、右に文章 (狭い画面では縦に並ぶ) */
     .profile { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
     .profile-text { flex: 1 1 220px; }
@@ -235,6 +241,16 @@
         </div>
         <table id="cal"></table>
         <p class="meta">○＝更新した日</p>
+      </aside>
+      <aside class="box fortune" aria-label="今日の占い">
+        <h2>今日の占い</h2>
+        <button type="button" id="draw">おみくじを引く</button>
+        <div id="result" aria-live="polite" hidden>
+          <p id="luck"></p>
+          <p id="word"></p>
+          <p>ラッキーアイテム<br><b id="item"></b></p>
+        </div>
+        <p class="meta">1日1回のお遊びです</p>
       </aside>
     </div>
 
@@ -371,6 +387,35 @@
       $('count').textContent = String(n).padStart(6, '0');
       $('counter').hidden = false;
     } catch (e) {}
+
+    // 今日の占い: 引いた結果はその日のあいだ同じ (このブラウザに保存)
+    const FORTUNES = [
+      ['大吉', '新しいアイデアがひらめきそう！'],
+      ['中吉', '作業がすいすい進む一日です。'],
+      ['小吉', 'こまめな保存が吉。'],
+      ['吉', 'ゲームで一息つくと良いことが。'],
+      ['末吉', 'あせらず一歩ずつ進みましょう。'],
+      ['凶', 'バグに注意。早めに休むのも大切です。'],
+    ];
+    const ITEMS = ['フロッピーディスク', '提灯', 'ラーメン', 'ドット絵', 'ゲームパッド', '星のシール', 'ねぎ', 'MD (ミニディスク)'];
+    const today = key(now.getFullYear(), now.getMonth(), now.getDate());
+    const pick = list => Math.floor(Math.random() * list.length);
+    function showFortune(f) {
+      $('luck').textContent = FORTUNES[f.luck][0];
+      $('word').textContent = FORTUNES[f.luck][1];
+      $('item').textContent = ITEMS[f.item];
+      $('result').hidden = false;
+      $('draw').hidden = true;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem('mintenbo-fortune'));
+      if (saved && saved.date === today && FORTUNES[saved.luck] && ITEMS[saved.item]) showFortune(saved);
+    } catch (e) {}
+    $('draw').addEventListener('click', () => {
+      const f = { date: today, luck: pick(FORTUNES), item: pick(ITEMS) };
+      try { localStorage.setItem('mintenbo-fortune', JSON.stringify(f)); } catch (e) {}
+      showFortune(f);
+    });
 
     // 2000年代画質の切り替え
     const label = () => { $('retro').textContent = 'フィルター：' + (retro ? 'ON' : 'OFF'); };
