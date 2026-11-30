@@ -199,6 +199,19 @@
     .like svg { width: 20px; height: 20px; fill: #fff; stroke: #222; stroke-width: 1.5; stroke-linejoin: round; }
     .like[aria-pressed="true"] { background: #ffff99; border-style: inset; color: #c00000; }
     .like[aria-pressed="true"] svg { fill: #ffb000; }
+    /* プレイ画像 (5枚横並び) */
+    .shots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 14px 0 0; }
+    .shots a { display: flex; align-items: center; background: #000; border: 3px outset #c0c0c0; }
+    .shots img { display: block; width: 100%; height: auto; }
+    html.retro .shots img { image-rendering: auto; }
+    .shots-note { text-align: center; }
+    /* いいねの数と、人気の札 */
+    .like b { min-width: 1.5em; font-weight: normal; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+    .badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px 1px 4px; font-size: 0.85rem; color: #000; background: #ffd800; border: 2px solid #000; }
+    .badge.rising { color: #fff; background: #e02020; }
+    .badge img { width: 28px; height: 28px; margin: 0; }
+    .game .badge img { display: inline-block; width: 28px; margin: 0; }
     /* ゲームの説明ページ */
     .game-page > .package { display: block; width: min(100%, 440px); height: auto; margin: 8px auto; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35); }
     .features { width: min(100%, 440px); margin: 14px auto; padding: 8px 12px 8px 32px; background: #e6f4ff; border: 3px double #1084d0; }
@@ -232,6 +245,12 @@
     @media (max-width: 600px) {
       .frame { grid-template-columns: minmax(0, 1fr); }
     }
+    /* 動く背景 (js/bg.js)。OFF にすると星とハートの壁紙になる */
+    #bg { position: fixed; inset: 0; z-index: -1; display: none; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+    html.movingbg { background: #01020d; }
+    html.movingbg #bg { display: block; }
+    .switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+    .switches .filter-switch { margin: 0; }
     /* 2000年代画質フィルター: 大きめの表示・色の網目・走査線 */
     html.retro img { image-rendering: pixelated; }
     /* 当時の 800×600 画面のように、広い画面では全体を拡大する */
@@ -256,6 +275,9 @@
     let retro = true;
     try { retro = localStorage.getItem('mintenbo-retro') !== 'off'; } catch (e) {}
     document.documentElement.classList.toggle('retro', retro);
+    let moving = true;
+    try { moving = localStorage.getItem('mintenbo-bg') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('movingbg', moving);
   </script>
   <header>
     <h1 data-text="MintenboOnline"><span>MintenboOnline</span></h1>
@@ -342,6 +364,14 @@
       <section id="game-oreno" class="box page game-page">
         <h2>俺の厨房 体験版</h2>
         <img class="package" src="img/package_oreno.png" alt="俺の厨房 体験版のパッケージ画像" width="540" height="420">
+        <div class="shots">
+          <a href="img/shots/oreno_1.jpg" target="_blank"><img src="img/shots/oreno_1.jpg" alt="出店場所を選ぶ地図" title="出店場所を選ぶ地図" loading="lazy"></a>
+          <a href="img/shots/oreno_2.jpg" target="_blank"><img src="img/shots/oreno_2.jpg" alt="ねぎの仕込み" title="ねぎの仕込み" loading="lazy"></a>
+          <a href="img/shots/oreno_3.jpg" target="_blank"><img src="img/shots/oreno_3.jpg" alt="瓶ビールの調理場" title="瓶ビールの調理場" loading="lazy"></a>
+          <a href="img/shots/oreno_4.jpg" target="_blank"><img src="img/shots/oreno_4.jpg" alt="ラーメンの調理場" title="ラーメンの調理場" loading="lazy"></a>
+          <a href="img/shots/oreno_5.jpg" target="_blank"><img src="img/shots/oreno_5.jpg" alt="タイトル画面" title="タイトル画面" loading="lazy"></a>
+        </div>
+        <p class="meta shots-note">プレイ画面（クリックで大きく表示）</p>
         <ul class="features">
           <li>住宅街の屋台で1日だけ営業（120秒）</li>
           <li>料理は瓶ビールとラーメンの2品</li>
@@ -371,6 +401,14 @@
       <section id="game-ice" class="box page game-page">
         <h2>くるくるアイス店 3D</h2>
         <img class="package" src="img/package_ice.png" alt="くるくるアイス店 3Dのパッケージ画像" width="540" height="420">
+        <div class="shots">
+          <a href="img/shots/ice_1.jpg" target="_blank"><img src="img/shots/ice_1.jpg" alt="注文を確認" title="注文を確認" loading="lazy"></a>
+          <a href="img/shots/ice_2.jpg" target="_blank"><img src="img/shots/ice_2.jpg" alt="容器と商品を選ぶ" title="容器と商品を選ぶ" loading="lazy"></a>
+          <a href="img/shots/ice_3.jpg" target="_blank"><img src="img/shots/ice_3.jpg" alt="アイスを積む" title="アイスを積む" loading="lazy"></a>
+          <a href="img/shots/ice_4.jpg" target="_blank"><img src="img/shots/ice_4.jpg" alt="ソフトクリームを巻く" title="ソフトクリームを巻く" loading="lazy"></a>
+          <a href="img/shots/ice_5.jpg" target="_blank"><img src="img/shots/ice_5.jpg" alt="トッピング" title="トッピング" loading="lazy"></a>
+        </div>
+        <p class="meta shots-note">プレイ画面（クリックで大きく表示）</p>
         <ul class="features">
           <li>注文どおりにアイスやソフトクリームを作る</li>
           <li>味は5種類、トッピングは6種類</li>
@@ -439,7 +477,10 @@
     <p>Copyright &copy; 2026 MintenboOnline All Rights Reserved.</p>
   </footer>
 
-  <button type="button" id="retro" class="filter-switch"></button>
+  <div class="switches">
+    <button type="button" id="retro" class="filter-switch"></button>
+    <button type="button" id="movingbg" class="filter-switch"></button>
+  </div>
 
   <script>
     // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
@@ -569,24 +610,93 @@
     });
     label();
 
-    // いいね: このブラウザに記録する (一覧と説明ページのボタンは連動)
+    // 動く背景の切り替え
+    const bgLabel = () => { $('movingbg').textContent = '動く背景：' + (moving ? 'ON' : 'OFF'); };
+    $('movingbg').addEventListener('click', () => {
+      moving = !moving;
+      document.documentElement.classList.toggle('movingbg', moving);
+      try { localStorage.setItem('mintenbo-bg', moving ? 'on' : 'off'); } catch (e) {}
+      bgLabel();
+      if (moving) dispatchEvent(new Event('movingbg'));
+    });
+    bgLabel();
+
+    // いいね
+    // ★ みんなの合計を表示するには、tools/likes-worker.js を設置して、その URL を入れます。
+    //    空のあいだは数と「一番人気」「急上昇」は表示せず、このブラウザの「いいね済み」だけを記録します
+    const LIKES_API = '';
     let likes = [];
     try { likes = JSON.parse(localStorage.getItem('mintenbo-likes')) || []; } catch (e) {}
     if (!Array.isArray(likes)) likes = [];
+    let counts = null; // { ゲーム名: { total: 合計, week: 直近7日間 } }
+
+    // 数が一番多いゲーム (同点ならすべて)。1件もなければなし
+    const leaders = key => {
+      const ids = [...new Set([...document.querySelectorAll('.like')].map(b => b.dataset.like))];
+      const max = Math.max(0, ...ids.map(id => counts?.[id]?.[key] || 0));
+      return max ? ids.filter(id => counts[id]?.[key] === max) : [];
+    };
+    function badge(kind, label) {
+      const span = document.createElement('span');
+      span.className = 'badge ' + kind;
+      const img = document.createElement('img');
+      img.src = `img/icon_${kind}.png`;
+      img.alt = '';
+      span.append(img, label);
+      return span;
+    }
     function showLikes() {
+      const popular = leaders('total'), rising = leaders('week');
+      document.querySelectorAll('.badges').forEach(el => el.remove());
       document.querySelectorAll('.like').forEach(b => {
-        const on = likes.includes(b.dataset.like);
+        const id = b.dataset.like, on = likes.includes(id);
         b.setAttribute('aria-pressed', on);
         b.querySelector('span').textContent = on ? 'いいね済み' : 'いいね！';
+        let number = b.querySelector('b');
+        if (counts) {
+          if (!number) b.append(number = document.createElement('b'));
+          number.textContent = (counts[id]?.total || 0).toLocaleString();
+        }
+        const marks = [];
+        if (popular.includes(id)) marks.push(badge('popular', '一番人気'));
+        if (rising.includes(id)) marks.push(badge('rising', '急上昇'));
+        if (marks.length) {
+          const row = document.createElement('div');
+          row.className = 'badges';
+          row.append(...marks);
+          // 一覧ではボタンの下、説明ページではボタンの並びの上に出す
+          const actions = b.closest('.actions');
+          if (actions) actions.before(row); else b.after(row);
+        }
       });
     }
+    async function askLikes(body) {
+      if (!LIKES_API) return;
+      try {
+        const response = await fetch(LIKES_API, body ? { method: 'POST', body: JSON.stringify(body) } : { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data && typeof data === 'object') { counts = data; showLikes(); }
+      } catch (e) {} // つながらないときは数を出さないだけにする
+    }
+    // 同じ人の二重投票を防ぐための、ブラウザごとのランダムな番号 (いいねを押すときだけ送る)
+    function voterId() {
+      let id = localStorage.getItem('mintenbo-voter');
+      if (!id) {
+        id = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => n.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem('mintenbo-voter', id);
+      }
+      return id;
+    }
     document.querySelectorAll('.like').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.like;
-      likes = likes.includes(id) ? likes.filter(x => x !== id) : [...likes, id];
+      const id = b.dataset.like, on = !likes.includes(id);
+      likes = on ? [...likes, id] : likes.filter(x => x !== id);
       try { localStorage.setItem('mintenbo-likes', JSON.stringify(likes)); } catch (e) {}
       showLikes();
+      try { if (LIKES_API) askLikes({ game: id, on, voter: voterId() }); } catch (e) {}
     }));
     showLikes();
+    askLikes();
 
     // 説明ページの「ここで遊ぶ」でゲームを読み込む
     function stopGames() {
@@ -617,5 +727,6 @@
     // 別のページへ移ったらゲームを終了する (音も止まります)
     addEventListener('hashchange', stopGames);
   </script>
+  <script src="js/bg.js"></script>
 </body>
 </html>

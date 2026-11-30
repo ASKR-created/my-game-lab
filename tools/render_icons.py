@@ -165,4 +165,20 @@ for i, color in enumerate(bands):
     y = lambda t: -1.05 + 2.5 * t / len(bands)
     column(r(i), r(i + 1), y(i), y(i + 1), color, sides=10)
 render('construction', 0.5, 0.4)
-print('saved 6 icons')
+# 一番人気 (王冠)
+column(0.95, 0.95, -0.75, -0.15, (240, 180, 30), sides=10)
+for i in range(5):
+    t = 2 * np.pi * i / 5 - np.pi / 2
+    x, z = 0.78 * np.cos(t), 0.78 * np.sin(t)
+    tri((x - 0.35, -0.15, z), (x + 0.35, -0.15, z), (x * 1.12, 0.8, z * 1.12), (255, 205, 45))
+    box(x * 1.12 - 0.12, 0.72, z * 1.12 - 0.12, x * 1.12 + 0.12, 0.96, z * 1.12 + 0.12, (230, 40, 50))
+box(-0.18, -0.62, -1.0, 0.18, -0.28, -0.9, (40, 120, 255))
+render('popular', 0.3, 0.38)
+
+# 急上昇 (右上がりの矢印)
+c, s = np.cos(-0.75), np.sin(-0.75)
+turn = lambda pts: [(x * c - y * s, x * s + y * c) for x, y in pts]
+extrude(turn([(-0.3, -1.35), (0.3, -1.35), (0.3, 0.25), (-0.3, 0.25)]), -0.3, 0.3, (240, 45, 35))
+extrude(turn([(-0.85, 0.2), (0.85, 0.2), (0, 1.25)]), -0.3, 0.3, (240, 45, 35))
+render('rising', 0.4, 0.3)
+print('saved 8 icons')
