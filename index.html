@@ -141,7 +141,7 @@
     #luck { font-size: 1.8rem; font-weight: bold; color: #e00000; }
     #result { background: #fff; border: 3px inset #c0c0c0; padding: 6px; }
     /* おみくじのアニメーション: 箱を振る → 結果が回りながら飛び出す → 星が散る */
-    #box { display: block; width: 56px; margin: 10px auto; transform-origin: 50% 70%; }
+    #box { display: block; width: 96px; margin: 10px auto; transform-origin: 50% 70%; image-rendering: pixelated; }
     #box[hidden] { display: none; }
     #box.shaking { animation: shake 0.25s linear infinite; }
     @keyframes shake {
@@ -272,14 +272,7 @@
       </aside>
       <aside class="box fortune" aria-label="今日の占い">
         <h2>今日の占い</h2>
-        <svg id="box" viewBox="0 0 16 22" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="7" y="0" width="2" height="4" fill="#e0c080"/>
-          <rect x="2" y="3" width="12" height="18" fill="#3a1408"/>
-          <rect x="3" y="4" width="10" height="16" fill="#c8321e"/>
-          <rect x="3" y="4" width="3" height="16" fill="#e85030"/>
-          <rect x="5" y="8" width="6" height="8" fill="#fff4d0"/>
-          <rect x="7" y="10" width="2" height="4" fill="#3a1408"/>
-        </svg>
+        <img id="box" src="img/icon_omikuji.png" alt="">
         <button type="button" id="draw">おみくじを引く</button>
         <div id="result" aria-live="polite" hidden>
           <p id="luck"></p>

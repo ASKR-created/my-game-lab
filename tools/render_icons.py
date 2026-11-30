@@ -41,7 +41,8 @@ def disc(x, y, r, z0, z1, color, sides=10):
     extrude([(x + r * np.cos(t), y + r * np.sin(t)) for t in a], z0, z1, color)
 
 
-def render(name, yaw, pitch):
+def render(name, yaw, pitch, size=SIZE):
+    n_px = size * SS
     cy, sy = np.cos(yaw), np.sin(yaw)
     cp, sp = np.cos(pitch), np.sin(pitch)
     ry = np.array([[cy, 0, -sy], [0, 1, 0], [sy, 0, cy]])
@@ -50,14 +51,14 @@ def render(name, yaw, pitch):
     view = [(p @ m.T, c) for p, c in tris]
     allp = np.concatenate([p for p, _ in view])
     lo, hi = allp[:, :2].min(0), allp[:, :2].max(0)
-    scale = (N - 5 * SS) / (hi - lo).max()
+    scale = (n_px - 5 * SS) / (hi - lo).max()
     mid = (lo + hi) / 2
-    img = np.zeros((N, N, 3))
-    alpha = np.zeros((N, N), bool)
-    zbuf = np.full((N, N), np.inf)
-    gx, gy = np.meshgrid(np.arange(N) + 0.5, np.arange(N) + 0.5)
+    img = np.zeros((n_px, n_px, 3))
+    alpha = np.zeros((n_px, n_px), bool)
+    zbuf = np.full((n_px, n_px), np.inf)
+    gx, gy = np.meshgrid(np.arange(n_px) + 0.5, np.arange(n_px) + 0.5)
     for p, c in view:
-        s = np.stack([N / 2 + (p[:, 0] - mid[0]) * scale, N / 2 - (p[:, 1] - mid[1]) * scale], 1)
+        s = np.stack([n_px / 2 + (p[:, 0] - mid[0]) * scale, n_px / 2 - (p[:, 1] - mid[1]) * scale], 1)
         (ax, ay), (bx, by), (cx, cy_) = s
         den = (by - cy_) * (ax - cx) + (cx - bx) * (ay - cy_)
         if abs(den) < 1e-6:
@@ -73,17 +74,17 @@ def render(name, yaw, pitch):
             n = -n
         d = max(0.0, float(n @ LIGHT))
         col = c * (0.45 + 0.65 * d) + 90 * d ** 8   # 面ごとの陰影とつや
-        shade = 1.12 - 0.28 * (gy[win] / N)          # 上が明るいグラデーション
+        shade = 1.12 - 0.28 * (gy[win] / n_px)          # 上が明るいグラデーション
         img[win] = np.clip(col * shade[:, None], 0, 255)
         alpha[win] = True
         zbuf[win] = z[win]
     # 縮小して輪郭をなめらかにし、透明部分を決める
-    a = alpha.reshape(SIZE, SS, SIZE, SS).mean((1, 3))
-    rgb = (img * alpha[..., None]).reshape(SIZE, SS, SIZE, SS, 3).sum((1, 3)) / np.maximum(a * SS * SS, 1)[..., None]
+    a = alpha.reshape(size, SS, size, SS).mean((1, 3))
+    rgb = (img * alpha[..., None]).reshape(size, SS, size, SS, 3).sum((1, 3)) / np.maximum(a * SS * SS, 1)[..., None]
     solid = a >= 0.5
     # 15bitカラー風の色数と網目ディザ
     bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - 0.5
-    dith = np.tile(bayer, (SIZE // 4, SIZE // 4))[..., None]
+    dith = np.tile(bayer, (size // 4, size // 4))[..., None]
     rgb = np.clip(np.floor(rgb / 255 * 31 + 0.5 + dith), 0, 31) * 255 / 31
     # 暗いふち取り
     pad = np.pad(solid, 1)
@@ -133,4 +134,27 @@ box(-1.3, -1.35, -0.6, 1.3, -1.0, 0.6, (180, 188, 205))
 for x in (-1.3, 1.02):
     box(x, -1.0, -0.6, x + 0.28, -0.55, 0.6, (180, 188, 205))
 render('download', 0.55, 0.38)
-print('saved 4 icons')
+# おみくじ箱 (六角柱から棒が1本とび出す)
+def column(r0, r1, y0, y1, color, sides=6):
+    a = np.linspace(0, 2 * np.pi, sides, endpoint=False)
+    low = [(r0 * np.cos(t), y0, r0 * np.sin(t)) for t in a]
+    top = [(r1 * np.cos(t), y1, r1 * np.sin(t)) for t in a]
+    poly(low, color)
+    poly(top, color)
+    for i in range(sides):
+        j = (i + 1) % sides
+        poly([low[i], low[j], top[j], top[i]], color)
+
+
+column(0.85, 0.85, -1.3, 0.9, (205, 46, 32))
+for y0, y1 in ((-1.45, -1.22), (0.82, 1.06)):
+    column(0.95, 0.95, y0, y1, (230, 176, 48))
+column(0.28, 0.28, 1.06, 1.1, (50, 18, 12))
+box(-0.09, 1.05, -0.09, 0.09, 1.85, 0.09, (232, 196, 128))
+box(-0.1, 1.85, -0.1, 0.1, 2.15, 0.1, (225, 40, 40))
+# 正面の札と縦の模様 (六角柱の手前の面は z = -0.736)
+box(-0.3, -0.85, -0.79, 0.3, 0.5, -0.73, (255, 244, 212))
+for y in (0.12, -0.24, -0.6):
+    box(-0.13, y, -0.82, 0.13, y + 0.18, -0.79, (40, 20, 16))
+render('omikuji', 0.38, 0.38, size=64)
+print('saved 5 icons')
