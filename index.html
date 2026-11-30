@@ -5,66 +5,102 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MintenboOnline</title>
   <meta name="description" content="ゲーム制作の記録と、作ったゲームの公開ページです。">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
   <style>
-    :root {
-      --bg: #0b1030;
-      --window: #101a4a;
-      --text: #f4f4ff;
-      --sub: #a9b2e0;
-      --accent: #ffd23f;
-      --line: #f4f4ff;
-    }
     * { box-sizing: border-box; }
-    html { background: var(--bg); }
+    html {
+      /* 星空の壁紙 */
+      background-color: #000033;
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 90px 80px, #ffff99 50%, transparent 51%),
+        radial-gradient(1px 1px at 140px 20px, #99ccff 50%, transparent 51%),
+        radial-gradient(1px 1px at 60px 130px, #fff 50%, transparent 51%);
+      background-size: 160px 160px;
+    }
     body {
       margin: 0 auto;
-      max-width: 640px;
-      padding: 0 16px;
-      color: var(--text);
-      font-family: "DotGothic16", "MS Gothic", monospace;
-      line-height: 1.8;
+      max-width: 800px;
+      padding: 12px;
+      color: #000;
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
     }
-    header { text-align: center; padding: 48px 0 24px; }
+    a:link { color: #0000ee; }
+    a:visited { color: #551a8b; }
+    a:hover { color: #ff0000; background: #ffff99; }
+    p { margin: 6px 0; }
+    header {
+      text-align: center;
+      background: #000080;
+      border: 6px ridge #c0c0c0;
+      padding: 14px 8px;
+    }
     h1 {
       margin: 0;
-      color: var(--accent);
-      font-size: clamp(1.8rem, 9vw, 3rem);
-      font-weight: normal;
-      text-shadow: 4px 4px 0 #8a2a12;
+      font-family: "HGP創英角ﾎﾟｯﾌﾟ体", "Comic Sans MS", cursive;
+      font-size: clamp(1.8rem, 8vw, 3rem);
+      /* 虹色の文字 */
+      background: linear-gradient(90deg, #ff4040, #ffa500, #ffff00, #40ff40, #40c0ff, #d070ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    h2 { margin: 0 0 12px; color: var(--accent); font-size: 1.3rem; font-weight: normal; }
-    h3 { margin: 0 0 4px; font-size: 1.1rem; font-weight: normal; }
-    p { margin: 4px 0; }
-    .window {
-      background: var(--window);
-      border: 3px solid var(--line);
-      border-radius: 8px;
-      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--sub);
-      padding: 16px 20px;
-      margin: 0 5px 28px;
+    header p { color: #ffff66; }
+    /* 流れる文字 */
+    .ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      margin: 8px 0;
+      padding: 4px 0;
+      background: #000;
+      color: #00ff66;
+      border: 3px inset #c0c0c0;
     }
-    nav a {
-      display: block;
-      padding: 8px 8px 8px 40px;
-      position: relative;
-      color: var(--text);
-      font-size: 1.3rem;
-      text-decoration: none;
+    .ticker span { display: inline-block; padding-left: 100%; animation: flow 18s linear infinite; }
+    .ticker:hover span { animation-play-state: paused; }
+    @keyframes flow { to { transform: translateX(-100%); } }
+    .counter { text-align: center; color: #fff; margin: 8px 0; }
+    .counter b {
+      display: inline-block;
+      background: #000;
+      color: #33ff33;
+      border: 2px inset #888;
+      padding: 0 6px;
+      font-family: "Courier New", monospace;
+      letter-spacing: 3px;
     }
-    nav a:hover, nav a:focus-visible { color: var(--accent); outline: none; }
-    nav a:hover::before, nav a:focus-visible::before { content: "▶"; position: absolute; left: 10px; }
-    .entry + .entry { border-top: 2px dashed var(--sub); margin-top: 16px; padding-top: 16px; }
-    .meta { color: var(--sub); font-size: 0.9rem; }
-    /* メニューで選んだ画面だけを表示する。何も選んでいないときは最新の記事 */
+    .frame { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px; align-items: start; }
+    .box { background: #fffff0; border: 4px outset #c0c0c0; padding: 10px 12px; margin-bottom: 8px; }
+    h2 {
+      margin: 0 0 10px;
+      padding: 3px 8px;
+      font-size: 1.1rem;
+      color: #fff;
+      background: linear-gradient(90deg, #000080, #1084d0);
+    }
+    h3 { margin: 8px 0 2px; font-size: 1.05rem; color: #990000; border-bottom: 2px dotted #990000; }
+    nav ul { list-style: none; margin: 0; padding: 0; }
+    nav li { margin: 6px 0; }
+    nav li::before { content: "★"; color: #ff9900; margin-right: 4px; }
+    .new { color: #ff0000; font-size: 0.75rem; font-weight: bold; animation: blink 1.2s steps(2, start) infinite; }
+    @keyframes blink { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker span { animation: none; padding-left: 8px; white-space: normal; }
+      .ticker { white-space: normal; }
+      .new { animation: none; }
+    }
+    .meta { color: #555; font-size: 0.85rem; }
+    hr { border: 0; height: 6px; margin: 12px 0; background: linear-gradient(90deg, #ff4040, #ffff00, #40ff40, #40c0ff, #d070ff); }
+    .entry + .entry { margin-top: 16px; }
+    /* メニューで選んだ画面だけを表示する。何も選んでいないときはトップ */
     .page { display: none; }
     .page:target { display: block; }
     #latest { display: block; }
     main:has(.page:target) #latest { display: none; }
-    .back { display: inline-block; margin-top: 16px; color: var(--accent); }
-    .link { color: var(--accent); }
+    .back { display: inline-block; margin-top: 12px; }
     /* ゲームを開いているときは横幅を広げる */
-    body:has(#browser:target) { max-width: 992px; }
+    body:has(#browser:target) { max-width: 1160px; }
     .player {
       display: flex;
       align-items: center;
@@ -72,82 +108,105 @@
       aspect-ratio: 16 / 9;
       margin: 12px 0;
       background: #000;
+      border: 4px inset #c0c0c0;
     }
     .player iframe { width: 100%; height: 100%; border: 0; }
-    .player button {
-      font: inherit;
-      font-size: 1.3rem;
-      color: var(--text);
-      background: var(--window);
-      border: 3px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 24px;
-      cursor: pointer;
+    button { font: inherit; background: #c0c0c0; border: 4px outset #e0e0e0; padding: 6px 18px; cursor: pointer; }
+    button:active { border-style: inset; }
+    footer { text-align: center; color: #ccccff; font-size: 0.85rem; padding: 8px 0 24px; }
+    @media (max-width: 600px) {
+      .frame { grid-template-columns: minmax(0, 1fr); }
     }
-    .player button:hover, .player button:focus-visible { color: var(--accent); }
-    footer { text-align: center; color: var(--sub); font-size: 0.85rem; padding: 8px 0 32px; }
   </style>
 </head>
 <body>
   <header>
     <h1>MintenboOnline</h1>
-    <p>ゲーム制作の記録と、作ったゲームを公開するサイトです。</p>
+    <p>～ ゲーム制作の記録と、作ったゲームを公開するサイト ～</p>
   </header>
 
-  <nav class="window" aria-label="メニュー">
-    <a href="#blog">制作記事</a>
-    <a href="#browser">ブラウザゲーム</a>
-    <a href="#download">ダウンロード版</a>
-  </nav>
+  <div class="ticker"><span>☆★☆ ようこそ MintenboOnline へ！ ブラウザゲーム「俺の厨房」公開中！ ゆっくりしていってね ☆★☆</span></div>
 
-  <main>
-    <section id="blog" class="window page">
-      <h2>制作記事</h2>
-      <!-- 新しい記事は、この下の一番上に article を丸ごとコピーして追加します。
-           「最新の記事」(下の latest) も同じ内容に書き換えます -->
-      <article class="entry">
-        <p class="meta">2026年11月30日</p>
-        <h3>サイトを作りました</h3>
-        <p>これからゲーム制作の様子を記事にしていきます。</p>
-      </article>
-      <a class="back" href="#latest">◀ もどる</a>
-    </section>
+  <p class="counter" id="counter" hidden>あなたは <b id="count"></b> 回目の訪問です</p>
 
-    <section id="browser" class="window page">
-      <h2>ブラウザゲーム</h2>
-      <h3>俺の厨房 ― 屋台一台から自分の店へ</h3>
-      <p>屋台から始めて自分の店を目指す、3Dお料理経営アクションです。</p>
-      <p class="meta">パソコンの Chrome / Edge 推奨。記録はお使いのブラウザに自動保存されます。</p>
-      <div id="player" class="player">
-        <button type="button" id="start">▶ ここで遊ぶ</button>
+  <div class="frame">
+    <nav class="box" aria-label="メニュー">
+      <h2>MENU</h2>
+      <ul>
+        <li><a href="#latest">トップ</a></li>
+        <li><a href="#blog">制作記事</a></li>
+        <li><a href="#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
+        <li><a href="#download">ダウンロード版</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="blog" class="box page">
+        <h2>制作記事</h2>
+        <!-- 新しい記事は、この下の一番上に article を丸ごとコピーして追加します。
+             トップ (下の latest) の「最新の記事」と「更新履歴」も書き換えます -->
+        <article class="entry">
+          <p class="meta">2026年11月30日</p>
+          <h3>サイトを作りました</h3>
+          <p>これからゲーム制作の様子を記事にしていきます。</p>
+        </article>
+        <a class="back" href="#latest">≪ トップへもどる</a>
+      </section>
+
+      <section id="browser" class="box page">
+        <h2>ブラウザゲーム</h2>
+        <h3>俺の厨房 ― 屋台一台から自分の店へ</h3>
+        <p>屋台から始めて自分の店を目指す、3Dお料理経営アクションです。</p>
+        <p class="meta">パソコンの Chrome / Edge 推奨。記録はお使いのブラウザに自動保存されます。</p>
+        <div id="player" class="player">
+          <button type="button" id="start">▶ ここで遊ぶ</button>
+        </div>
+        <p class="meta">ゲーム内で F キーを押すと全画面になります。</p>
+        <p><a href="games/oreno-chuubou/index.html">ゲームだけの画面で遊ぶ</a></p>
+        <a class="back" href="#latest">≪ トップへもどる</a>
+      </section>
+
+      <section id="download" class="box page">
+        <h2>ダウンロード版</h2>
+        <p>★ 準備中 ★</p>
+        <p>ダウンロードして遊べる版も、後日配布する予定です。</p>
+        <a class="back" href="#latest">≪ トップへもどる</a>
+      </section>
+
+      <div id="latest">
+        <section class="box">
+          <h2>ごあいさつ</h2>
+          <p>ようこそいらっしゃいました！<br>ここはゲーム制作の記録と、作ったゲームを公開するホームページです。</p>
+          <hr>
+          <h3>更新履歴</h3>
+          <p>2026/11/30　ブラウザゲーム「俺の厨房」を公開しました <span class="new">NEW!</span><br>
+             2026/11/30　サイトを開設しました</p>
+        </section>
+        <section class="box">
+          <h2>最新の記事</h2>
+          <article>
+            <p class="meta">2026年11月30日</p>
+            <h3>サイトを作りました</h3>
+            <p>これからゲーム制作の様子を記事にしていきます。</p>
+          </article>
+        </section>
       </div>
-      <p class="meta">ゲーム内で F キーを押すと全画面になります。</p>
-      <p><a class="link" href="games/oreno-chuubou/index.html">ゲームだけの画面で遊ぶ</a></p>
-      <a class="back" href="#latest">◀ もどる</a>
-    </section>
-
-    <section id="download" class="window page">
-      <h2>ダウンロード版</h2>
-      <h3>今後公開予定</h3>
-      <p>ダウンロードして遊べる版も、後日配布する予定です。</p>
-      <a class="back" href="#latest">◀ もどる</a>
-    </section>
-
-    <section id="latest" class="window">
-      <h2>最新の記事</h2>
-      <article>
-        <p class="meta">2026年11月30日</p>
-        <h3>サイトを作りました</h3>
-        <p>これからゲーム制作の様子を記事にしていきます。</p>
-      </article>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <footer>
-    <p>&copy; 2026 MintenboOnline</p>
+    <p>Copyright &copy; 2026 MintenboOnline All Rights Reserved.</p>
   </footer>
 
   <script>
+    // 訪問回数（このブラウザで開いた回数。全体のアクセス数ではありません）
+    try {
+      const n = (Number(localStorage.getItem('mintenbo-visits')) || 0) + 1;
+      localStorage.setItem('mintenbo-visits', n);
+      document.getElementById('count').textContent = String(n).padStart(6, '0');
+      document.getElementById('counter').hidden = false;
+    } catch (e) {}
+
     // ボタンを押してからゲームを読み込む（容量が大きいため）
     document.getElementById('start').addEventListener('click', () => {
       const frame = document.createElement('iframe');
