@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くるくるアイス店 3D 第6版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#3b2a33}
+body{font-family:"Yu Gothic UI","Meiryo",sans-serif;color:#4a2f2a;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:#ffe9ee}
+#cv,#gl{position:absolute;left:0;top:0;width:1280px;height:720px}
+#gl{image-rendering:pixelated;background:#3b2a33}
+#cv{touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid #c98a8f;background:#fff;border-radius:14px;padding:8px 14px;font-weight:bold;box-shadow:0 4px 0 #c98a8f}
+button:hover{background:#fff6e8}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #c98a8f}
+button.sel{background:#ffd45e;border-color:#c48a12;box-shadow:0 4px 0 #c48a12}
+button.big{font-size:24px;padding:12px 40px;background:#ff7f9c;color:#fff;border-color:#c94868;box-shadow:0 5px 0 #c94868}
+button:disabled{opacity:.45;cursor:default}
+.panel{position:absolute;background:#fffaf2;border:4px solid #e7b7a1;border-radius:20px;box-shadow:0 8px 24px #0003}
+.hide{display:none!important}
+#hud{position:absolute;left:20px;top:14px;right:20px;display:flex;gap:12px;align-items:center;font-size:19px;font-weight:bold}
+#hud span{background:#fffaf2;border:3px solid #e7b7a1;border-radius:30px;padding:5px 18px}
+#hud .sp{flex:1;background:none;border:0}
+#hud button{font-size:15px;padding:5px 12px}
+#ticket{left:20px;top:76px;width:268px;padding:16px 18px;background:#fffdf0;border-style:dashed}
+#ticket h2{font-size:22px;text-align:center;border-bottom:3px double #c98a8f;padding-bottom:6px;margin-bottom:6px}
+#ticket .row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dotted #d7b9a8;font-size:17px}
+#ticket .row b{text-align:right}
+#ticket .say{font-size:15px;line-height:1.5;margin-top:10px}
+#side{right:20px;top:76px;width:300px;padding:16px}
+#side h3{font-size:18px;margin-bottom:10px}
+#side p{font-size:15px;line-height:1.7;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.opts button{font-size:15px;padding:8px 4px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #0003;vertical-align:-2px;margin-right:5px}
+#side .actions{display:flex;flex-direction:column;gap:12px}
+.modal{left:240px;top:60px;width:800px;height:600px;padding:30px 50px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.modal h1{font-size:54px;color:#e2557a;letter-spacing:4px}
+.modal h2{font-size:32px;color:#e2557a}
+.modal p{font-size:18px;line-height:1.8}
+table{border-collapse:collapse;font-size:17px;width:100%}
+td,th{border-bottom:1px dotted #d7b9a8;padding:5px 10px;text-align:left}
+td.n{text-align:right;font-weight:bold;white-space:nowrap}
+.stars{font-size:44px;color:#f4ae16;letter-spacing:6px}
+#toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:#4a2f2ae6;color:#fff;padding:9px 22px;border-radius:30px;font-size:17px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;z-index:5}
+#toast.on{opacity:1}
+/* 第3版: パステルカラー */
+body{color:#5a4258}
+#stage,#gl{background:#fde8f1}
+button{border-color:#d9a6c2;box-shadow:0 4px 0 #d9a6c2;color:#5a4258}
+button.sel{background:#ffe9a8;border-color:#e0b54e;box-shadow:0 4px 0 #e0b54e}
+button.big{background:#ff9dbb;border-color:#e0719a;box-shadow:0 5px 0 #e0719a;color:#fff}
+button.big:hover{background:#ffaec8}
+.panel{background:#fffaf6ee;border:4px solid #e9bcd3;box-shadow:0 8px 24px #b0789a33}
+#hud span{background:#fffaf6;border-color:#e9bcd3}
+#ticket{background:#fffdf2f2;border-style:dashed}
+#ticket h2,#side h3,.modal h2{color:#e46a97}
+#ticket .row{font-size:15px}
+#ticket .row span,#ticket .row b,th{white-space:nowrap}
+.opts button{font-size:13px;white-space:nowrap}
+#bStart{font-size:20px;padding:12px 4px}
+table{font-size:15px}
+#steps{position:absolute;left:20px;bottom:14px;display:flex;gap:6px}
+#steps span{width:66px;text-align:center;padding:8px 0;font-size:13px;font-weight:bold;background:#fffaf6e6;border:3px solid #e9bcd3;border-radius:20px;color:#a98aa0}
+#steps span.on{background:#ff9dbb;border-color:#e0719a;color:#fff}
+#stage.moving #side,#stage.moving #modal{visibility:hidden}
+/* タイトルのバインダー */
+#binder{position:absolute;left:490px;top:268px;width:300px;height:420px;padding:44px 22px 22px;background:#bfe3da;border:3px solid #6f8f95;border-radius:22px 18px 24px 16px;box-shadow:10px 12px 0 #9c7fb43a,inset 0 0 0 5px #d9f1ea;transform:rotate(-1.5deg)}
+#binder .clip{position:absolute;left:90px;top:-16px;width:114px;height:48px;background:linear-gradient(#f4f6fa,#b9c1d0);border:3px solid #6f7590;border-radius:14px 14px 8px 8px}
+#binder .clip::after{content:'';position:absolute;left:39px;top:8px;width:30px;height:14px;border:3px solid #6f7590;border-radius:10px;background:#fff}
+#paper{height:100%;background:#fffdf7 repeating-linear-gradient(transparent 0 37px,#cfe0f3 37px 39px);border:2px solid #a89aa8;border-radius:4px 8px 4px 14px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:15px;font-family:"HG丸ｺﾞｼｯｸM-PRO","BIZ UDPGothic","Yu Gothic UI",Meiryo,sans-serif}
+#paper .head{font-size:15px;color:#9a7f96;letter-spacing:6px}
+#paper button{width:100%;font-size:34px;letter-spacing:10px;padding:8px 0 8px 10px;background:#ffd9e6;border:3px solid #7a5570;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 5px 0 #7a557044}
+#paper button{position:relative}
+#paper button::after{content:'';position:absolute;inset:-6px -3px -3px -6px;border:1.5px solid #7a5570aa;border-radius:18px 225px 18px 255px/225px 18px 255px 18px;transform:rotate(-1.2deg);pointer-events:none}
+#paper button:hover{background:#ffeab0;transform:rotate(1deg) scale(1.03)}
+#paper .blank{width:100%;height:46px;border:2px dashed #d5c3d3;border-radius:18px 225px 18px 255px/225px 18px 255px 18px}
+#paper .note{margin-top:auto;font-size:14px;color:#9a7f96}
+/* 第4版: 4:3 と、にじみ */
+#stage{width:960px}
+#gl{width:960px;image-rendering:auto}
+#cv{left:-160px}
+/* 画面全体(3D・文字・メニュー)のにじみ */
+#stage{filter:url(#bleed);clip-path:inset(0 3px 0 5px)}   /* 左右の端に出る色の線は切り落とす */
+#hud{left:10px;right:10px;gap:8px;font-size:16px}
+#hud span{padding:4px 12px}
+#hud button{font-size:13px;padding:4px 9px}
+#ticket{left:10px;top:64px;width:212px;padding:10px 12px}
+#ticket h2{font-size:18px}
+#ticket .row{font-size:13px;padding:5px 0}
+#ticket .say{font-size:13px;margin-top:6px}
+#ticket br.gap{display:none}
+#bStart{font-size:18px;margin-top:10px}
+#side{right:10px;top:64px;width:212px;padding:12px}
+#side h3{font-size:16px;margin-bottom:8px}
+#side p{font-size:13px;line-height:1.55;margin-bottom:8px}
+#side .actions{gap:9px}
+#side button{font-size:14px;padding:7px 4px}
+#side button.big{font-size:18px;padding:9px 4px}
+.opts{grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+.modal{left:160px;width:640px;top:56px;height:640px;padding:18px 24px;gap:12px}
+.modal p{font-size:15px;line-height:1.6}
+table{font-size:13px}
+td,th{padding:4px 6px}
+#binder{left:330px}
+#steps{display:none}
+/* 第6版 */
+#paper .blank{height:34px}
+#paper{gap:11px;padding-top:16px}
+#paper button.sound{width:auto;font-size:13px;letter-spacing:0;padding:3px 14px;box-shadow:none}
+#paper button.sound::after{display:none}
+#soundHint{font-size:12px;color:#d5557f;min-height:14px}
+</style>
+</head>
+<body>
+<!-- にじみ: 赤を右、青を左にずらして重ね、横にぼかして、うすい二重像を足す -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="bleed" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feOffset in="r" dx="0.9" result="r2"/>
+    <feOffset in="b" dx="-0.7" result="b2"/>
+    <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b2" mode="screen" result="rgb"/>
+    <feGaussianBlur in="rgb" stdDeviation="0.75 0.4" result="soft"/>
+    <feOffset in="soft" dx="4" result="ghost"/>
+    <feComposite in="soft" in2="ghost" operator="arithmetic" k2="0.87" k3="0.13"/>
+  </filter>
+</svg>
+<div id="stage">
+  <canvas id="gl" width="960" height="720"></canvas>
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div id="hud" class="hide">
+    <span id="hNo"></span><span id="hSales"></span><span id="hStep"></span>
+    <span class="sp"></span>
+    <button id="bMute">音：入</button><button id="bQuit">タイトルへ</button>
+  </div>
+  <div id="ticket" class="panel hide"></div>
+  <div id="side" class="panel hide"></div>
+  <div id="modal" class="panel modal"></div>
+  <div id="steps" class="hide"><span>1 注文</span><span>2 材料</span><span>3 作る</span><span>4 飾る</span></div>
+  <div id="binder" class="hide"><div class="clip"></div><div id="paper"></div></div>
+  <div id="toast"></div>
+</div>
+<script>
+'use strict';
+/* ========== データ ========== */
+const CONTAINERS = {cup:'カップ', cone:'コーン', waffle:'ワッフルコーン', branch:'枝'};
+// めったに来ないお客さん
+const RARE_CHANCE = .3;   // 1日の営業で現れる確率
+const RARE = {n:'はなたれ小僧', rare:true, wear:'snot', hair:'#4a3020', body:'#f4f1e4'};
+const TYPES = {ice:'アイス', soft:'ソフトクリーム'};
+const FLAVORS = {
+  vanilla:{name:'バニラ', c:'#fff0bd', d:'#e3c577'},
+  choco:{name:'チョコ', c:'#a8704c', d:'#6f4229'},
+  berry:{name:'いちご', c:'#ffa9bd', d:'#dd647f'},
+  matcha:{name:'抹茶', c:'#b4d478', d:'#739845'},
+  soda:{name:'ソーダ', c:'#a5e2f4', d:'#57aeca'}
+};
+// min〜max がちょうどよい量(クリック回数。ソースは線の長さ)
+const TOPPINGS = {
+  spray:{name:'カラースプレー', min:2, max:5},
+  nuts:{name:'ナッツ', min:2, max:5},
+  chocoS:{name:'チョコソース', min:120, max:520, sauce:'#5a2f1c'},
+  berryS:{name:'いちごソース', min:120, max:520, sauce:'#d92d52'},
+  cherry:{name:'さくらんぼ', min:1, max:1},
+  wafer:{name:'ウエハース', min:1, max:1}
+};
+const TURNS = {3:'ふつう（3巻き）', 4:'高め（4巻き）'};
+const CUSTOMERS = [
+  {n:'学生さん', wear:'cap', hat:'#2f4a8a', hair:'#4b3328', body:'#5878b8'},
+  {n:'会社員さん', wear:'glasses', hair:'#222', body:'#7a808c'},
+  {n:'おばあちゃん', wear:'bun', hair:'#d9d6d2', body:'#a97bb0'},
+  {n:'こども', wear:'cap', hat:'#ffd23f', hair:'#8a5a2b', body:'#f2a03d'},
+  {n:'観光客さん', wear:'straw', hair:'#c9812f', body:'#3fa58a'},
+  {n:'常連さん', wear:'band', hat:'#ffffff', hair:'#33414f', body:'#d85f5f'}
+];
+const ORDER_COUNT = 6;
+const STORE_KEY = 'kurukuru-ice-best';
+
+/* ========== 状態 ========== */
+let G = {screen:'title'};
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const TAU = Math.PI*2;
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const pick = a => a[Math.random()*a.length|0];
+const rand = (a,b) => a + Math.random()*(b-a);
+
+/* ========== 音 ==========
+   素材ファイルは使わず、WebAudio でその場で作る。
+   ブラウザの決まりで、最初のクリックやキー操作のあとに鳴り始める。 */
+let ac = null, muted = false, master = null, noiseBuf = null, motor = null;
+function audio(){
+  if(!ac){
+    ac = new AudioContext();
+    master = ac.createGain(); master.gain.value = muted?0:1;
+    const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+    ac.onstatechange = soundNote;
+  }
+  if(ac.state==='suspended' && !document.hidden) ac.resume();
+  return ac;
+}
+// at: 鳴らし始める時刻(秒)。slide: 終わりの高さ
+function tone(freq, at, dur, type='sine', vol=.12, slide){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, at);
+  if(slide) o.frequency.exponentialRampToValueAtTime(slide, at+dur);
+  g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at+.008);
+  g.gain.exponentialRampToValueAtTime(.0001, at+dur);
+  o.connect(g).connect(master); o.start(at); o.stop(at+dur+.02);
+}
+// ざらざらした音。freq から to へ、こもり具合を動かす
+function hiss(at, dur, freq, to, vol, q=1){
+  const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  n.buffer = noiseBuf; n.loop = true; f.type = 'bandpass'; f.Q.value = q;
+  f.frequency.setValueAtTime(freq, at); f.frequency.exponentialRampToValueAtTime(to, at+dur);
+  g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at+Math.min(.05,dur*.3));
+  g.gain.exponentialRampToValueAtTime(.0001, at+dur);
+  n.connect(f).connect(g).connect(master); n.start(at, Math.random()*.5); n.stop(at+dur+.02);
+}
+function sfx(fn){ if(muted) return; try{ audio(); fn(ac.currentTime); }catch(e){} }
+function beep(freq, dur=.1, type='sine', vol=.12, delay=0){ sfx(t=>tone(freq, t+delay, dur, type, vol)); }
+const sndClick = () => sfx(t=>{ tone(880,t,.06,'triangle',.14); tone(1320,t+.03,.06,'triangle',.08); });
+const sndDrop = () => sfx(t=>{ tone(330,t,.18,'sine',.25,110); hiss(t,.12,700,200,.12); });
+const sndBad = () => sfx(t=>{ tone(180,t,.18,'sawtooth',.1,150); tone(135,t+.17,.28,'sawtooth',.1,100); });
+const sndGood = () => sfx(t=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,t+i*.08,.22,'triangle',.13)));
+const sndChime = () => sfx(t=>{ tone(988,t,.45,'sine',.14); tone(784,t+.22,.6,'sine',.14); });   // 来店
+const sndWhoosh = () => sfx(t=>hiss(t,.42,350,2600,.16,.8));                                    // 画面の移動
+const sndScrape = () => sfx(t=>hiss(t,.09,1300+Math.random()*500,800,.09,3));                   // すくう
+const sndSplat = () => sfx(t=>{ hiss(t,.14,1800,250,.16,2); tone(420,t,.1,'sine',.07,90); });   // しぶき
+const sndCoin = () => sfx(t=>{ tone(1568,t,.08,'square',.06); tone(2093,t+.08,.35,'square',.06); }); // お会計
+// ソフトクリームの機械のうなり
+function setMotor(on, pitch=0){
+  if(!ac) return;
+  if(on && !muted && !motor){
+    const o = ac.createOscillator(), n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; n.buffer = noiseBuf; n.loop = true; f.type = 'lowpass'; f.frequency.value = 520;
+    g.gain.value = .0001; g.gain.exponentialRampToValueAtTime(.09, ac.currentTime+.08);
+    o.connect(f); n.connect(f); f.connect(g).connect(master); o.start(); n.start();
+    motor = {o,n,g};
+  }
+  if(motor && (!on || muted)){
+    const m = motor; motor = null;
+    m.g.gain.setTargetAtTime(.0001, ac.currentTime, .03); m.o.stop(ac.currentTime+.2); m.n.stop(ac.currentTime+.2);
+  }
+  if(motor) motor.o.frequency.setTargetAtTime(70+pitch*14, ac.currentTime, .05);
+}
+
+/* ---------- BGM (オリジナル。8小節のくり返し) ---------- */
+const NOTE = n => 440*Math.pow(2,(n-69)/12);
+// 和音(MIDI番号)。1小節=8分音符8つ
+const CHORDS = [[48,60,64,67],[45,57,60,64],[41,57,60,65],[43,55,59,62],[48,60,64,67],[45,57,60,64],[38,57,62,65],[43,55,59,65]];
+// 0 は休み
+const MELODY = [
+  76,0,79,76,72,0,74,76,  69,0,72,69,76,0,72,0,  77,0,81,77,72,0,74,77,  79,0,77,74,71,0,67,0,
+  76,0,79,76,84,0,79,76,  81,0,79,76,72,0,69,72,  74,0,77,81,79,0,77,74,  72,0,71,74,72,0,0,0];
+let song = {step:0, next:0};
+function playMusic(){
+  if(!ac || muted || ac.state!=='running') return;
+  const title = G.screen==='title' || G.screen==='summary';
+  const len = 60/(title?104:132)/2, now = ac.currentTime;
+  if(song.next<now-.1) song.next = now+.05;   // 止まっていたら今から再開
+  while(song.next<now+.3){
+    const i = song.step%64, bar = i>>3, k = i%8, t = song.next, c = CHORDS[bar], m = MELODY[i];
+    if(m) tone(NOTE(m), t, len*(title?2.6:1.5), title?'sine':'square', title?.075:.035);
+    if(m && title) tone(NOTE(m+12), t, len*1.4, 'triangle', .018);   // オルゴール風
+    if(k===0 || k===4) tone(NOTE(c[0]+(k?7:0)), t, len*2.4, 'triangle', .11);
+    if(k===2 || k===6) for(const n of c.slice(1)) tone(NOTE(n), t, len*.9, 'triangle', .028);
+    if(!title && k%2===1) hiss(t, .035, 7000, 6000, .035, 1);
+    song.next += len; song.step++;
+  }
+}
+setInterval(playMusic, 90);
+function setMuted(v){
+  muted = v;
+  if(!v) audio();
+  if(master) master.gain.setValueAtTime(v?0:1, ac.currentTime);
+  if(v) setMotor(false);
+  soundNote();
+}
+// ボタンと注意書きの表示を合わせる
+function soundNote(){
+  const label = muted?'音：切':'音：入';
+  const a = $('bMute'), b = $('bSound'), h = $('soundHint');
+  if(a) a.textContent = label;
+  if(b) b.textContent = label;
+  if(h) h.textContent = !muted && (!ac || ac.state!=='running') ? '画面をクリックすると音が出ます' : '';
+}
+document.addEventListener('visibilitychange', () => { if(!ac) return; if(document.hidden){ setMotor(false); ac.suspend(); } else ac.resume(); });
+
+let toastTimer;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+/* ========== 注文 ========== */
+function makeOrder(i){
+  const type = i===0 ? 'ice' : i===1 ? 'soft' : pick(['ice','soft']);
+  const keys = Object.keys(TOPPINGS);
+  const nTop = i<2 ? 1 : i<4 ? 1+(Math.random()<.5) : 2;
+  const toppings = [];
+  while(toppings.length<nTop){ const k = pick(keys); if(!toppings.includes(k)) toppings.push(k); }
+  const layers = i<2 ? 2 : i<4 ? pick([2,3]) : pick([3,4]);
+  // 段ごとの味(下の段から順)。ほとんどの注文は2種類以上の組み合わせ
+  const pool = Object.keys(FLAVORS).sort(()=>Math.random()-.5);
+  const mix = i===0 || Math.random()<.8;
+  const flavors = Array.from({length:layers},(_,n)=> !mix ? pool[0] : n<2 ? pool[n] : pick(pool));
+  if(mix) flavors.sort(()=>Math.random()-.5);
+  return {
+    container: pick(['cup','cone','waffle']), type,
+    flavor: flavors[0], flavors: type==='ice' ? flavors : null,
+    layers,
+    turns: i<2 ? 3 : pick([3,4]),
+    toppings, who: CUSTOMERS[i % CUSTOMERS.length]
+  };
+}
+function startGame(){
+  const people = CUSTOMERS.slice().sort(()=>Math.random()-.5);
+  G = {screen:'order', no:0, sales:0, results:[],
+       orders: Array.from({length:ORDER_COUNT},(_,i)=>Object.assign(makeOrder(i),{who:people[i]}))};
+  // レア客 (アドレスの末尾に ?rare を付けると最初に必ず来る)
+  const force = location.search.includes('rare');
+  if(force || Math.random()<RARE_CHANCE){
+    const i = force ? 0 : 1+(Math.random()*(ORDER_COUNT-1)|0);
+    G.orders[i] = {container:'branch', type:'soft', flavor:'choco', layers:2, turns:3, toppings:[], who:RARE};
+  }
+  newItem();
+}
+function newItem(){
+  G.item = {container:null, type:null, flavor:null, scoops:[], dropped:0,
+            soft:null, toppings:[], history:[]};
+  G.item.came = clock; drops = []; splats = [];
+  sndChime();
+  if(order().who.rare){ setTimeout(()=>{ sndGood(); toast('★ レア客がやってきた！ ★'); }, 350); }
+  go('order');
+}
+const order = () => G.orders[G.no];
+
+/* ========== 画面切り替え ========== */
+const STEP_NAMES = {order:'注文を確認', select:'容器えらび', machine:'機械えらび', ice:'アイスを積む', soft:'クリームを巻く', topping:'トッピング', result:'受け渡し'};
+/* 画面ごとの立ち位置: front=お客さん側 ice=クーラーケース soft=ソフトクリームの機械 */
+function stationOf(screen){
+  if(['ice','machine','soft','topping'].includes(screen)) return screen;
+  return ['order','select','result'].includes(screen) ? 'front' : null;
+}
+// 左右の並び順(横スライドの向きを決める)
+const STATION_POS = {front:0, ice:1, machine:1, soft:2, topping:3};
+let trans = null;
+function go(screen){
+  const from = G.screen, was = stationOf(from), next = stationOf(screen);
+  trans = null;
+  if(was && next && was!==next){
+    // ソフトの機械へは後ろへ回転。受け渡しと、アイスの行き来は横スライド
+    // お客さん側とソフトの機械の行き来だけ、後ろへ回転。ほかは横スライド
+    const turn = (was==='front' && next==='machine') || (was==='machine' && next==='front');
+    trans = {from, to:screen, kind:turn?'turn':'slide', dir:STATION_POS[next]>STATION_POS[was]?1:-1, t0:clock, dur:turn?.6:.42};
+  }
+  setMotor(false);
+  if(trans) sndWhoosh();
+  if(screen==='result') G.handStart = clock + (trans?trans.dur:0);
+  G.screen = screen; pointer.down = false; keys.clear();
+  const modal = $('modal'), side = $('side');
+  const inGame = !['title','summary'].includes(screen);
+  $('hud').classList.toggle('hide', !inGame);
+  $('ticket').classList.toggle('hide', !inGame || screen==='result');
+  side.classList.toggle('hide', !['select','ice','machine','soft','topping'].includes(screen));
+  modal.classList.toggle('hide', !['result','summary'].includes(screen));
+  $('binder').classList.toggle('hide', screen!=='title');
+  $('steps').classList.toggle('hide', !inGame || screen==='result');
+  const stepNo = {order:0, select:1, ice:2, machine:2, soft:2, topping:3}[screen];
+  [...$('steps').children].forEach((el,i)=>el.classList.toggle('on', i===stepNo));
+  if(inGame){
+    $('hNo').textContent = `お客さん ${G.no+1} / ${ORDER_COUNT}`;
+    $('hSales').textContent = `売上 ${G.sales.toLocaleString()}円`;
+    $('hStep').textContent = STEP_NAMES[screen];
+    renderTicket();
+  }
+  ({title:uiTitle, order:uiOrder, select:uiSelect, ice:uiIce, machine:uiMachine, soft:uiSoft, topping:uiTopping, result:uiResult, summary:uiSummary})[screen]();
+  updateBusy();
+}
+// 移動中と受け渡し中は、操作パネルと結果をかくす
+function updateBusy(){ $('stage').classList.toggle('moving', !!trans || (G.screen==='result' && clock<G.handStart+HAND_SEC)); }
+const HAND_SEC = .8;
+// 注文の味を下の段から順に返す
+const iceFlavors = o => o.flavors || Array(o.layers).fill(o.flavor);
+function renderTicket(){
+  const o = order();
+  const row = (k,v) => `<div class="row"><span>${k}</span><b>${v}</b></div>`;
+  const sw = k => `<i class="sw" style="background:${FLAVORS[k].c}"></i>${FLAVORS[k].name}`;
+  // アイスは積んだ見た目と同じく、上の段を上に書く
+  const taste = o.type==='ice'
+    ? row('味', iceFlavors(o).map((k,i)=>`${i+1}段目 ${sw(k)}`).reverse().join('<br>'))
+    : row('味', sw(o.flavor));
+  $('ticket').innerHTML = `<h2>${o.who.rare?'★レア客★':'注文票'}</h2>` +
+    row('容器', CONTAINERS[o.container]) + row('商品', TYPES[o.type]) +
+    taste +
+    (o.type==='ice' ? row('段数', o.layers+'段') : row('高さ', TURNS[o.turns])) +
+    row('トッピング', o.toppings.map(k=>TOPPINGS[k].name).join('<br>') || 'なし') +
+    (G.screen==='order' ? `<div class="say">${o.who.n}「${o.who.rare?'この枝にのっけて！':'これ、お願いします！'}」</div><button class="big" id="bStart" style="width:100%">注文を受け取る</button>` : '');
+  if(G.screen==='order') $('bStart').onclick = () => { sndClick(); go('select'); };
+}
+// バインダーに並ぶ項目。追加するときはここに足す
+const MENU = [
+  {label:'開店', run:()=>{ sndGood(); startGame(); }}
+];
+const MENU_SLOTS = 4;
+function uiTitle(){
+  let best = 0; try{ best = +localStorage.getItem(STORE_KEY) || 0; }catch(e){}
+  $('paper').innerHTML = `<div class="head">メニュー</div>` +
+    MENU.map((m,i)=>`<button data-m="${i}">${m.label}</button>`).join('') +
+    '<div class="blank"></div>'.repeat(Math.max(0,MENU_SLOTS-MENU.length)) +
+    `<div class="note">${best?`最高得点 ${best} / ${ORDER_COUNT*100}`:`全${ORDER_COUNT}人・時間制限なし`}</div><button class="sound" id="bSound"></button><div id="soundHint"></div>`;
+  $('bSound').onclick = () => setMuted(!muted);
+  soundNote();
+  $('paper').querySelectorAll('[data-m]').forEach(b => b.onclick = MENU[+b.dataset.m].run);
+}
+function uiOrder(){}
+// カウンターに並ぶ容器の位置
+function choices(){
+  const list = order().who.rare ? ['cup','cone','waffle','branch'] : ['cup','cone','waffle'];
+  const xs = list.length===4 ? [415,565,715,865] : [450,640,830];
+  return list.map((k,i)=>({k, x:xs[i]}));
+}
+// いまのお客さんの気分: 1=うれしい -2=ちがう！
+function customerMood(){
+  const it = G.item, o = order();
+  return (it.container && it.container!==o.container) || (it.type && it.type!==o.type) ? -2 : 1;
+}
+function chooseContainer(k){
+  const it = G.item; it.container = k;
+  if(k!==order().container){ it.shake = clock; sndBad(); } else beep(880,.12,'triangle');
+  uiSelect();
+}
+function uiSelect(){
+  const it = G.item;
+  $('side').innerHTML = `<h3>① 容器</h3><p>カウンターの容器を<br>クリックして選びます。<br><b>${it.container?CONTAINERS[it.container]:'（未選択）'}</b></p>
+    <h3>② 商品</h3><div class="opts">` +
+    Object.keys(TYPES).map(k=>`<button data-v="${k}" class="${it.type===k?'sel':''}">${TYPES[k]}</button>`).join('') +
+    `</div><div class="actions"><button class="big" id="bNext" ${it.container&&it.type?'':'disabled'}>作りに行く</button></div>`;
+  $('side').querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+    it.type = b.dataset.v;
+    if(it.type!==order().type){ it.shake = clock; sndBad(); } else sndClick();
+    uiSelect();
+  });
+  $('bNext').onclick = () => {
+    sndClick();
+    if(it.type==='ice'){ it.scoops = []; it.dropped = 0; it.flavor = null; resetScoop(); go('ice'); }
+    else go('machine');
+  };
+}
+// ソフトクリームの機械を選ぶ
+const MACHINE_X = [320,480,640,800,960];
+function uiMachine(){
+  $('side').innerHTML = `<h3>機械を選ぶ</h3><p>注文の味の機械を<br>クリックします。</p>
+    <div class="actions"><button id="bBack">容器えらびに戻る</button></div>`;
+  $('bBack').onclick = () => { sndClick(); go('select'); };
+}
+function chooseMachine(k){
+  if(trans) return;
+  G.item.flavor = k; resetSoft(); sndClick(); go('soft');
+}
+
+/* ========== PS1風 3D描画 ==========
+   座標はゲーム画面のピクセルと同じ(x右、y下、z手前)。z=0 の面は画面と一致する。
+   低解像度・頂点のガタつき・ゆがむテクスチャ・色数制限とディザで当時の質感を出す。 */
+const EYE = {x:640, y:-200, d:1400};   // 高い位置から調理台を見下ろす
+const glc = $('gl');
+const gl = glc.getContext('webgl', {antialias:false, preserveDrawingBuffer:true});
+const batches = new Map();
+let prog, loc, buf;
+function initGL(){
+  const vs = `attribute vec3 p; attribute vec2 t; attribute vec3 c;
+    uniform vec2 res; varying vec3 vt; varying vec3 vc;
+    void main(){
+      // 後ろに回った面は GPU に切り取らせるので、割り算をせずに座標を作る
+      float w = (${EYE.d.toFixed(1)}-p.z)/${EYE.d.toFixed(1)};
+      vec2 e = vec2(${EYE.x.toFixed(1)},${EYE.y.toFixed(1)});
+      vec2 q = vec2((e.x-640.)/480.*w + (p.x-e.x)/480., (1.-e.y/360.)*w - (p.y-e.y)/360.);
+      if(w>.45) q = (floor((q/w*.5+.5)*res+.5)/res*2.-1.)*w;
+      gl_Position = vec4(q, w - 2.*(1.-.4*w)/(2.2-.4), w);
+      vt = vec3(t*w, w); vc = c;
+    }`;
+  const fs = `precision mediump float; uniform sampler2D tex; varying vec3 vt; varying vec3 vc;
+    float b2(vec2 a){ a = floor(a); return fract(a.x*.5 + a.y*a.y*.75); }
+    void main(){
+      vec3 col = texture2D(tex, vt.xy/vt.z).rgb * vc;
+      // PS1と同じ考え方: 4x4のディザをかけて、各色5ビット(32段階)に落とす
+      float d = b2(.5*gl_FragCoord.xy)*.25 + b2(gl_FragCoord.xy);
+      gl_FragColor = vec4(floor(clamp(col*255. + d*8. - 4., 0., 255.)/8.)/31., 1.);
+    }`;
+  const sh = (type, src) => {
+    const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+    return o;
+  };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  loc = {p:gl.getAttribLocation(prog,'p'), t:gl.getAttribLocation(prog,'t'), c:gl.getAttribLocation(prog,'c'), res:gl.getUniformLocation(prog,'res')};
+  buf = gl.createBuffer();
+  initPost(sh);
+}
+// 320x240 に描いてから、横方向に色をにじませて拡大する
+const PS_W = 320, PS_H = 240;
+let post;
+function initPost(sh){
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec2 a; varying vec2 uv; void main(){ uv = a*.5+.5; gl_Position = vec4(a,0.,1.); }`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform sampler2D tex; varying vec2 uv;
+    vec3 at(float x, float y){ return texture2D(tex, uv + vec2(x/${PS_W}., y/${PS_H}.)).rgb; }
+    void main(){
+      vec3 c = at(0.,0.);
+      vec3 soft = c*.4 + (at(-.75,0.)+at(.75,0.))*.22 + (at(0.,.45)+at(0.,-.45))*.08;
+      vec3 wide = (at(-2.2,0.)+at(-1.4,0.)+at(-.7,0.)+c+at(.7,0.))/5.;   // 色は右へ流れる
+      vec3 lum = vec3(.299,.587,.114);
+      vec3 col = wide + (dot(soft,lum) - dot(wide,lum));
+      col = mix(col, at(-3.2,0.), .09);                                  // うすい二重像
+      gl_FragColor = vec4(col, 1.);
+    }`));
+  gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,PS_W,PS_H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  for(const [k,v] of [['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR'],['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE']])
+    gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_'+k], gl[v]);
+  const depth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
+  gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, PS_W, PS_H);
+  const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const quadBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  post = {pr, tex, fbo, quad:quadBuf};
+}
+function makeTex(paint){
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  paint(c.getContext('2d'));
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);
+  for(const [k,v] of [['MIN_FILTER','NEAREST'],['MAG_FILTER','NEAREST'],['WRAP_S','REPEAT'],['WRAP_T','REPEAT']])
+    gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_'+k], gl[v]);
+  return t;
+}
+let TEX = {};
+function noise(g, base, spread, n=500){
+  g.fillStyle = base; g.fillRect(0,0,64,64);
+  for(let i=0;i<n;i++){ g.fillStyle = `rgba(${i%2?'255,255,255':'0,0,0'},${spread})`; g.fillRect((i*37+i*i*3)%64,(i*53+i*i*7)%64,2,2); }
+}
+function initTextures(){
+  TEX.white = makeTex(g=>{ g.fillStyle = '#fff'; g.fillRect(0,0,64,64); });
+  const grid = (g,base,line,w,step) => {
+    noise(g,base,.08); g.strokeStyle = line; g.lineWidth = w;
+    for(let i=-64;i<=128;i+=step){ g.beginPath(); g.moveTo(i,0); g.lineTo(i+64,64); g.moveTo(i+64,0); g.lineTo(i,64); g.stroke(); }
+  };
+  TEX.waffle = makeTex(g=>grid(g,'#e0a04c','#8f561d',6,32));
+  TEX.cone = makeTex(g=>grid(g,'#f0cb85','#c4954c',2,16));
+  TEX.wall = makeTex(g=>{ noise(g,'#ffffff',.015,90); g.fillStyle = '#e9e4ee'; g.fillRect(0,0,32,64); });
+  TEX.wood = makeTex(g=>{ noise(g,'#f4d9bc',.05,500); g.fillStyle = '#e0b994'; g.fillRect(0,0,3,64); for(let y=9;y<64;y+=17) g.fillRect(6,y,50,1); });
+  // 奥行き方向に並ぶ板
+  TEX.plank = makeTex(g=>{
+    ['#fbe6cf','#f6d9c0','#fdedd9','#f3d3bd'].forEach((c,i)=>{ g.fillStyle = c; g.fillRect(i*16,0,16,64); });
+    for(let i=0;i<150;i++){ g.fillStyle = `rgba(${i%3?'190,130,100':'255,255,255'},.18)`; g.fillRect((i*29+i*i)%64,(i*47+i*i*5)%64,1,3+i%6); }
+    g.fillStyle = '#dcb39a'; for(let i=0;i<4;i++){ g.fillRect(i*16,0,1,64); g.fillRect(i*16,(i*23)%64,16,1); }
+  });
+  TEX.panel = makeTex(g=>{ noise(g,'#ffffff',.03,300); g.fillStyle = '#ddd3e2'; for(let x=0;x<64;x+=16) g.fillRect(x,0,2,64); });
+  TEX.office = makeTex(g=>{ g.fillStyle = '#fff'; g.fillRect(0,0,64,64); for(let y=4;y<60;y+=13) for(let x=5;x<60;x+=13){ g.fillStyle = (x*7+y*3)%5?'#bcd4ee':'#fff1b8'; g.fillRect(x,y,8,7); } });
+  TEX.sky = makeTex(g=>{ const gr = g.createLinearGradient(0,0,0,64); gr.addColorStop(0,'#b7ddfa'); gr.addColorStop(1,'#fdeef6'); g.fillStyle = gr; g.fillRect(0,0,64,64); });
+  const face = happy => makeTex(g=>{
+    g.fillStyle = '#ffdcc2'; g.fillRect(0,0,64,64);
+    g.fillStyle = '#f4a39a'; g.fillRect(4,37,10,6); g.fillRect(50,37,10,6);
+    for(const x of [17,39]){
+      g.fillStyle = '#fff'; g.fillRect(x-1,23,10,12);
+      g.fillStyle = '#3a2018'; g.fillRect(x+1,happy?24:27,6,happy?11:8);
+      g.fillStyle = '#fff'; g.fillRect(x+2,happy?26:28,2,2);
+    }
+    g.strokeStyle = '#5a3420'; g.lineWidth = 3; g.beginPath();
+    g.moveTo(15,happy?18:16); g.lineTo(27,happy?17:21); g.moveTo(49,happy?18:16); g.lineTo(37,happy?17:21); g.stroke();
+    g.fillStyle = '#d99a80'; g.fillRect(30,36,4,4);
+    if(happy){ g.fillStyle = '#9c2f2a'; g.beginPath(); g.arc(32,46,9,0,Math.PI); g.fill(); g.fillStyle = '#fff'; g.fillRect(26,46,12,3); }
+    else { g.strokeStyle = '#9c2f2a'; g.beginPath(); g.arc(32,56,8,Math.PI*1.2,Math.PI*1.8); g.stroke(); }
+  });
+  TEX.faceHappy = face(true); TEX.faceSad = face(false);
+  // ちがう！ の顔
+  TEX.faceAngry = makeTex(g=>{
+    g.fillStyle = '#ff9f8c'; g.fillRect(0,0,64,64);
+    g.strokeStyle = '#4a1810'; g.lineWidth = 5; g.beginPath(); g.moveTo(11,15); g.lineTo(28,25); g.moveTo(53,15); g.lineTo(36,25); g.stroke();
+    g.fillStyle = '#fff'; g.fillRect(15,26,13,9); g.fillRect(36,26,13,9);
+    g.fillStyle = '#2a0c08'; g.fillRect(21,28,5,6); g.fillRect(38,28,5,6);
+    g.fillStyle = '#7a1c18'; g.fillRect(18,43,28,15); g.fillStyle = '#fff'; g.fillRect(20,44,24,4); g.fillRect(24,54,16,3);
+  });
+  TEX.metal = makeTex(g=>{ noise(g,'#d8e0e6',.06); g.fillStyle = '#fff'; g.fillRect(8,0,6,64); g.fillStyle = '#aab7c0'; g.fillRect(46,0,10,64); });
+}
+const rgbCache = {};
+function rgb(h){
+  if(rgbCache[h]) return rgbCache[h];
+  let x = h.slice(1); if(x.length===3) x = [...x].map(c=>c+c).join('');
+  return rgbCache[h] = [0,2,4].map(i=>parseInt(x.substr(i,2),16)/255);
+}
+let xform = null; // 今かけている変形
+let view = null;  // 場面全体の移動・回転(画面切り替え用)
+function withXform(fn, body){ const old = xform; xform = old ? p=>old(fn(p)) : fn; body(); xform = old; }
+// (cx,cz) を軸にした回転
+const spin = (cx,cz,a) => { const c = Math.cos(a), s = Math.sin(a); return p => [cx+(p[0]-cx)*c+(p[2]-cz)*s, p[1], cz-(p[0]-cx)*s+(p[2]-cz)*c]; };
+function tri(a,b,c,color,tex,ua,ub,uc,flat){
+  if(xform){ a = xform(a); b = xform(b); c = xform(c); }
+  if(view){ a = view(a); b = view(b); c = view(c); }
+  let shade = 1;
+  if(!flat){
+    // 面ごとの平らな陰影 (y は下向きなので反転して計算)
+    const ux = b[0]-a[0], uy = a[1]-b[1], uz = b[2]-a[2], vx = c[0]-a[0], vy = a[1]-c[1], vz = c[2]-a[2];
+    let nx = uy*vz-uz*vy, ny = uz*vx-ux*vz, nz = ux*vy-uy*vx;
+    const l = Math.hypot(nx,ny,nz); if(!l) return;
+    // カメラ側を表にする
+    if(nx*(EYE.x-a[0]) + ny*(a[1]-EYE.y) + nz*(EYE.d-a[2]) < 0){ nx = -nx; ny = -ny; nz = -nz; }
+    shade = .6 + .5*Math.max(0, (-.45*nx + .65*ny + .61*nz)/l);
+  }
+  const k = tex || 'white';
+  let arr = batches.get(k); if(!arr) batches.set(k, arr = []);
+  const col = rgb(color), r = col[0]*shade, g = col[1]*shade, bl = col[2]*shade;
+  for(const [p,u] of [[a,ua],[b,ub],[c,uc]]) arr.push(p[0],p[1],p[2], u?u[0]:0, u?u[1]:0, r,g,bl);
+}
+function quad(a,b,c,d,color,tex,uv,flat){
+  uv = uv || [[0,0],[1,0],[1,1],[0,1]];
+  tri(a,b,c,color,tex,uv[0],uv[1],uv[2],flat); tri(a,c,d,color,tex,uv[0],uv[2],uv[3],flat);
+}
+function box(x,y,z,w,h,d,color,tex){
+  const X = [x-w/2,x+w/2], Y = [y-h/2,y+h/2], Z = [z-d/2,z+d/2], v = (i,j,k)=>[X[i],Y[j],Z[k]];
+  quad(v(0,0,1),v(1,0,1),v(1,1,1),v(0,1,1),color,tex); quad(v(0,0,0),v(1,0,0),v(1,1,0),v(0,1,0),color,tex);
+  quad(v(0,0,0),v(1,0,0),v(1,0,1),v(0,0,1),color,tex); quad(v(0,1,0),v(1,1,0),v(1,1,1),v(0,1,1),color,tex);
+  quad(v(0,0,0),v(0,0,1),v(0,1,1),v(0,1,0),color,tex); quad(v(1,0,0),v(1,0,1),v(1,1,1),v(1,1,0),color,tex);
+}
+// 縦向きの筒・円すい台。colors は色の配列(面ごとに順番に使う)
+function tube(x,z,y0,r0,y1,r1,n,colors,tex,reps=1){
+  if(typeof colors==='string') colors = [colors];
+  for(let i=0;i<n;i++){
+    const a = i/n*TAU, b = (i+1)/n*TAU;
+    const v = (an,r,y) => [x+Math.sin(an)*r, y, z+Math.cos(an)*r];
+    const u0 = i/n*reps, u1 = (i+1)/n*reps, vv = Math.abs(y1-y0)/70;
+    quad(v(a,r0,y0),v(b,r0,y0),v(b,r1,y1),v(a,r1,y1),colors[i%colors.length],tex,[[u0,0],[u1,0],[u1,vv],[u0,vv]]);
+  }
+}
+function disc(x,y,z,r,n,color){ for(let i=0;i<n;i++){ const a = i/n*TAU, b = (i+1)/n*TAU; tri([x,y,z],[x+Math.sin(a)*r,y,z+Math.cos(a)*r],[x+Math.sin(b)*r,y,z+Math.cos(b)*r],color); } }
+// ローポリの球。f(経度番号, 緯度0〜1) で半径倍率を変える
+function ball(x,y,z,rx,ry,rz,color,nu=10,nv=7,f,from=0,to=1){
+  const v = (i,j) => {
+    const t = from+(to-from)*j/nv, lat = t*Math.PI, lon = i/nu*TAU, k = f ? f(i%nu,t) : 1;
+    return [x+Math.sin(lat)*Math.sin(lon)*rx*k, y-Math.cos(lat)*ry*k, z+Math.sin(lat)*Math.cos(lon)*rz*k];
+  };
+  for(let j=0;j<nv;j++) for(let i=0;i<nu;i++) quad(v(i,j),v(i+1,j),v(i+1,j+1),v(i,j+1),color);
+}
+// 2点を結ぶ角材(ソースや茎など)
+function rod(a,b,r,color,n=4){
+  const d = [b[0]-a[0],b[1]-a[1],b[2]-a[2]], l = Math.hypot(...d); if(!l) return;
+  let s = [d[2],0,-d[0]]; let sl = Math.hypot(...s); if(sl<1e-3){ s = [1,0,0]; sl = 1; }
+  s = s.map(v=>v/sl);
+  const t = [(d[1]*s[2]-d[2]*s[1])/l, (d[2]*s[0]-d[0]*s[2])/l, (d[0]*s[1]-d[1]*s[0])/l];
+  const v = (p,i) => { const an = i/n*TAU, c = Math.cos(an)*r, q = Math.sin(an)*r; return [p[0]+s[0]*c+t[0]*q, p[1]+s[1]*c+t[1]*q, p[2]+s[2]*c+t[2]*q]; };
+  for(let i=0;i<n;i++) quad(v(a,i),v(b,i),v(b,i+1),v(a,i+1),color);
+}
+function flush(){
+  gl.useProgram(prog); gl.bindFramebuffer(gl.FRAMEBUFFER, post.fbo);
+  gl.viewport(0,0,PS_W,PS_H); gl.clearColor(.99,.91,.95,1);
+  gl.enable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform2f(loc.res, PS_W, PS_H);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  for(const [k,arr] of batches){
+    if(!arr.length) continue;
+    gl.bindTexture(gl.TEXTURE_2D, TEX[k]);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW);
+    for(const [a,n,o] of [[loc.p,3,0],[loc.t,2,12],[loc.c,3,20]]){ gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,n,gl.FLOAT,false,32,o); }
+    gl.drawArrays(gl.TRIANGLES,0,arr.length/8);
+    arr.length = 0;
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0,0,glc.width,glc.height);
+  gl.disable(gl.DEPTH_TEST); gl.useProgram(post.pr);
+  gl.bindTexture(gl.TEXTURE_2D, post.tex); gl.bindBuffer(gl.ARRAY_BUFFER, post.quad);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,8,0);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+// 3D の点が画面のどこに映るか
+function project(x,y,z){ const w = (EYE.d-z)/EYE.d; return {x:EYE.x+(x-EYE.x)/w, y:EYE.y+(y-EYE.y)/w, w}; }
+
+/* ========== 容器の形 ========== */
+const CX = 640;
+// rim: 容器のふちの高さ(y)、half: ふちの半径
+const SHAPES = {cup:{half:92, h:120}, cone:{half:68, h:190}, waffle:{half:86, h:180}, branch:{half:50, h:200}};
+const RIM = 468;
+function drawContainer(kind, x, y, z=0){
+  const s = SHAPES[kind], w = s.half, h = s.h;
+  if(kind==='branch'){ drawBranch(x,y,z,h); return; }
+  if(kind==='cup'){
+    tube(x,z,y,w,y+h,w*.7,12,['#ffffff','#ff93ab']);
+    disc(x,y+h,z,w*.7,12,'#e8dde0'); disc(x,y+8,z,w-5,12,'#f4e9ea');
+    tube(x,z,y-6,w+5,y+4,w+3,12,'#e2708a');
+  }else{
+    const t = kind==='waffle' ? 'waffle' : 'cone';
+    tube(x,z,y,w,y+h,5,10,'#ffffff',t,kind==='waffle'?5:6);
+    disc(x,y+10,z,w-6,10,'#a9712f');
+    if(kind==='waffle') tube(x,z,y-8,w+7,y+6,w+1,10,'#d18a38');
+  }
+}
+function drawBranch(x,y,z,h){
+  const c = '#8a5c36', pts = [[x,y-4,z],[x-9,y+h*.3,z],[x+7,y+h*.62,z],[x-3,y+h,z]];
+  for(let i=1;i<pts.length;i++) rod(pts[i-1],pts[i],10+i*1.6,c,6);
+  rod(pts[1],[x-62,y+h*.12,z+8],6,c,5); rod(pts[2],[x+58,y+h*.4,z-6],6,c,5); rod([x+34,y+h*.49,z],[x+50,y+h*.28,z+8],3.5,c);
+  for(const [lx,ly,a] of [[-68,.1,-.6],[64,.38,.5],[52,.25,-.3]]) withXform(spin(x+lx,z,a), ()=>ball(x+lx,y+h*ly,z+8, 20,10,8, '#7cc45a',6,4));
+}
+function drawHolder(x){
+  // 容器を支えるスタンド(容器の高さに合わせる)
+  const y = RIM + (SHAPES[G.item.container]?.h || 190) + 4;
+  tube(x,0,y,48,y+10,56,10,'#c3ced6','metal'); disc(x,y,0,48,10,'#8f9ba6');
+  tube(x,0,y+10,80,y+26,88,10,'#aab6c0','metal'); disc(x,y+10,0,80,10,'#c3ced6');
+}
+
+/* ========== アイス ========== */
+const MAX_SCOOPS = 5, IDEAL_R = 52, R_TOL = 6;
+let scoop;
+function resetScoop(){ scoop = {phase:'scoop', r:24, scooping:false, x:CX, vx:0, y:150, vy:0, bumps:[]}; }
+function makeBumps(r){
+  const err = Math.max(0, Math.abs(r-IDEAL_R)-R_TOL)/IDEAL_R;
+  return Array.from({length:18},()=>rand(-1,1)*err*.38);
+}
+// 次の段が乗る位置
+function stackTop(){
+  const s = G.item.scoops;
+  if(!s.length) return {x:CX, y:RIM+14, w:SHAPES[G.item.container].half};
+  const t = s[s.length-1]; return {x:t.x, y:t.y - t.r*.62, w:t.r};
+}
+// 画面の位置にある味のバット
+function tubAt(x,y){
+  const i = TUB_X.findIndex(tx=>Math.abs(x-tx)<52);
+  return i>=0 && y>350 && y<515 ? Object.keys(FLAVORS)[i] : null;
+}
+function pressIce(byKey){
+  if(trans) return;
+  if(G.item.scoops.length>=MAX_SCOOPS){ toast(`これ以上は積めません（最大${MAX_SCOOPS}段）`); return; }
+  if(scoop.phase==='scoop'){
+    const f = byKey ? G.item.flavor : tubAt(pointer.x,pointer.y);
+    if(!f){ toast('ケースの味をクリックしたまま、すくいます'); return; }
+    G.item.flavor = scoop.flavor = f; scoop.scooping = true;
+  }
+  else if(scoop.phase==='aim'){ scoop.phase = 'fall'; scoop.vy = 0; beep(500,.08); }
+}
+function releaseIce(){
+  if(scoop.phase!=='scoop' || !scoop.scooping) return;
+  scoop.scooping = false;
+  if(scoop.r<32){ toast('小さすぎます。もう少し長押ししよう'); scoop.r = 24; return; }
+  scoop.phase = 'aim'; scoop.x = clamp(pointer.x,380,880); scoop.vx = 0; sndClick();
+}
+function updateIce(dt){
+  const holding = pointer.down || keys.has(' ');
+  if(scoop.phase==='scoop'){
+    if(scoop.scooping){ if(Math.floor(scoop.r/3)!==Math.floor((scoop.r+22*dt)/3)) sndScrape(); scoop.r = Math.min(72, scoop.r + 22*dt); scoop.bumps = makeBumpsStable(scoop.r); if(!holding) releaseIce(); }
+  }else if(scoop.phase==='aim'){
+    if(keys.has('ArrowLeft')) pointer.x = clamp(scoop.x-70,380,880);
+    if(keys.has('ArrowRight')) pointer.x = clamp(scoop.x+70,380,880);
+    // 重みでゆれながらマウスについてくる
+    const tx = clamp(pointer.x,380,880);
+    scoop.vx += ((tx-scoop.x)*38 - scoop.vx*5.2)*dt; scoop.x += scoop.vx*dt;
+  }else if(scoop.phase==='fall'){
+    scoop.vy += 1600*dt; scoop.y += scoop.vy*dt; scoop.x += scoop.vx*dt*.15;
+    const top = stackTop(), landY = top.y - scoop.r*.55;
+    if(scoop.y>=landY){
+      const dx = scoop.x - top.x;
+      const limit = G.item.scoops.length ? (top.w+scoop.r)*.42 : top.w*.75;
+      if(Math.abs(dx)>limit){ scoop.phase = 'tumble'; scoop.vx = Math.sign(dx)*220; scoop.vy = -200; G.item.dropped++; sndBad(); toast('落ちてしまった！ 真ん中をねらおう'); }
+      else {
+        G.item.scoops.push({x:scoop.x, y:landY, r:scoop.r, dx, bumps:scoop.bumps, flavor:scoop.flavor});
+        sndDrop(); resetScoop(); uiIce();
+      }
+    }
+  }else if(scoop.phase==='tumble'){
+    scoop.vy += 1400*dt; scoop.y += scoop.vy*dt; scoop.x += scoop.vx*dt;
+    if(scoop.y>800) resetScoop();
+  }
+}
+// すくっている間は形がちらつかないように固定の凹凸を使う
+const NOISE = Array.from({length:18},(_,i)=>Math.sin(i*7.3)*.7+Math.cos(i*3.1)*.3);
+function makeBumpsStable(r){
+  const err = Math.max(0, Math.abs(r-IDEAL_R)-R_TOL)/IDEAL_R;
+  return NOISE.map(n=>n*err*.38);
+}
+function drawScoop(x,y,r,flavor,bumps,z=0){
+  const f = FLAVORS[flavor];
+  const k = (i,t) => 1 + (bumps[(i*2+Math.round(t*7)*5)%18]||0) * Math.sin(t*Math.PI);
+  // 上の丸いところ → すその平たいところ
+  ball(x,y,z, r,r*.92,r*.96, f.c, 11,6, k, 0,.62);
+  ball(x,y,z, r,r*.74,r*.96, f.c, 11,4, k, .62,1);
+  // すそのひだ
+  for(let i=0;i<9;i++){
+    const a = i/9*TAU + .2, rr = r*.15*(i%2?1:1.2);
+    ball(x+Math.sin(a)*r*.82, y+r*.43, z+Math.cos(a)*r*.8, rr,rr*.85,rr, f.c, 6,4);
+  }
+}
+function uiIce(){
+  const n = G.item.scoops.length;
+  $('side').innerHTML = `<h3>アイスを盛る</h3>
+    <p><b>① すくう</b><br>注文票の<b>1段目の味から順に</b>、ケースを長押し。<b>緑</b>ではなします。</p>
+    <p><b>② のせる</b><br>左右にうごかして、クリックで落とします。</p>
+    <p>いま <b style="font-size:24px">${n}</b> 段</p>
+    <div class="actions">
+      <button class="big" id="bDone" ${n?'':'disabled'}>盛り終わり</button>
+      <button id="bRedo">作り直す</button>
+      <button id="bBack">容器えらびに戻る</button>
+    </div>`;
+  $('bDone').onclick = () => { sndClick(); go('topping'); };
+  $('bRedo').onclick = () => { sndClick(); G.item.scoops = []; G.item.dropped = 0; resetScoop(); uiIce(); };
+  $('bBack').onclick = () => { sndClick(); go('select'); };
+}
+
+/* ========== ソフトクリーム ========== */
+const TURN_SEC = 2.4, LAYER_H = 34, PAD = {x:285, y:590, scale:1.4};
+let soft;
+function resetSoft(){
+  G.item.soft = soft = {pts:[], p:0, off:{x:0,z:0}, acc:0, starts:0, flowing:false};
+}
+// p = 何巻き目か。巻くほど内側へ
+function guideAt(p, turns){
+  const R = 48*Math.max(0, 1-p/turns), a = p*TAU;
+  return {x:Math.cos(a)*R, z:Math.sin(a)*R};
+}
+function updateSoft(dt){
+  const s = soft, turns = order().turns;
+  let tx = (pointer.x-PAD.x)/PAD.scale, tz = (pointer.y-PAD.y)/PAD.scale;
+  const len = Math.hypot(tx,tz); if(len>66){ tx *= 66/len; tz *= 66/len; }
+  const k = Math.min(1, dt*18);
+  s.off.x += (tx-s.off.x)*k; s.off.z += (tz-s.off.z)*k;
+  const flow = (pointer.down || keys.has(' ')) && s.p<5.5;
+  if(flow && !s.flowing){ s.starts++; }
+  s.flowing = flow;
+  if(!flow){ setMotor(false); return; }
+  const before = s.p;
+  s.p = Math.min(5.5, s.p + dt/TURN_SEC);
+  s.acc += s.p-before;
+  while(s.acc>=.018){
+    s.acc -= .018;
+    const p = s.p - s.acc;
+    // 容器が右にあれば、クリームは中心より左に落ちる
+    const x = -s.off.x, z = -s.off.z, g = guideAt(p, turns);
+    // ガイドは「手を置く位置」なので、落ちる位置の理想は反対側
+    const err = Math.hypot(x+g.x, z+g.z);
+    s.pts.push({p, x, z, err, fall: Math.hypot(x,z) > 48*Math.max(0,1-p/turns)+30});
+  }
+  if(order().who.rare) spawnSplash();
+  setMotor(true, s.p);
+  const full = s.p>=5.5; if(full) toast('機械が止まりました');
+}
+function drawSoftCream(x0, rimY, flavor, z0=0, list=G.item.soft.pts){
+  const f = FLAVORS[flavor];
+  if(!list.length) return;
+  const ring = q => {
+    const spread = q.fall ? 1.35 : 1;
+    return {x:x0+q.x*spread, y:rimY+4-q.p*LAYER_H+(q.fall?34:0), z:z0+q.z*spread, r:Math.max(6,24-q.p*3.5)};
+  };
+  const path = [];
+  for(let i=0;i<list.length;i+=4) path.push(ring(list[i]));
+  path.push(ring(list[list.length-1]));
+  // 中身の芯(すきま埋め)
+  const h = Math.min(list[list.length-1].p, 4.6)*LAYER_H;
+  tube(x0,z0,rimY+10,56,rimY-h*.45,28,8,f.c); tube(x0,z0,rimY-h*.45,28,rimY-h*.8,2,8,f.c);
+  // 星形の口金から出た帯
+  const N = 8;
+  const rings = path.map((c,i)=>{
+    const a = path[Math.max(0,i-1)], b = path[Math.min(path.length-1,i+1)];
+    let tx = b.x-a.x, ty = b.y-a.y, tz = b.z-a.z; const tl = Math.hypot(tx,ty,tz)||1; tx/=tl; ty/=tl; tz/=tl;
+    let sx = tz, sz = -tx; const sl = Math.hypot(sx,sz)||1; sx/=sl; sz/=sl;
+    const ux = ty*sz, uy = tz*sx-tx*sz, uz = -ty*sx;
+    return Array.from({length:N},(_,j)=>{
+      const an = j/N*TAU + i*.22, r = c.r*(j%2?.74:1), co = Math.cos(an)*r, si = Math.sin(an)*r*.82;
+      return [c.x+sx*co+ux*si, c.y+uy*si, c.z+sz*co+uz*si];
+    });
+  });
+  for(let i=1;i<rings.length;i++) for(let j=0;j<N;j++)
+    quad(rings[i-1][j], rings[i][j], rings[i][(j+1)%N], rings[i-1][(j+1)%N], f.c);
+  // 両端をとがらせてふさぐ
+  const cap = (i,lift) => { const c = path[i]; for(let j=0;j<N;j++) tri([c.x,c.y-lift,c.z], rings[i][j], rings[i][(j+1)%N], f.c); };
+  cap(0,0); cap(path.length-1, path[path.length-1].r*.9);
+}
+function softPose(){ return {x: CX + soft.off.x, y: RIM, z: soft.off.z}; }
+function drawSoftScene(){
+  const pose = softPose(), o = order(), fl = FLAVORS[G.item.flavor];
+  drawMachineHead();
+  text(fl.name, 640, 125, 19);
+  // 目標の高さ(中心に合わせて固定)
+  const goal = project(640, RIM + 4 - o.turns*LAYER_H - 10, 0).y;
+  ctx.setLineDash([9,8]); ctx.strokeStyle = '#e46a97'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(490,goal); ctx.lineTo(790,goal); ctx.stroke(); ctx.setLineDash([]);
+  text('目標の高さ', 535, goal-10, 15, '#c0395c');
+  if(soft.flowing){
+    const landY = pose.y + 4 - soft.p*LAYER_H;
+    tube(640,0,194,10,Math.max(210,landY),9,6,fl.c);
+  }
+  drawContainer(G.item.container, pose.x, pose.y, pose.z);
+  drawSoftCream(pose.x, pose.y, G.item.flavor, pose.z);
+  drawSplash();
+  // 操作パッド
+  const S = PAD.scale;
+  ctx.fillStyle = '#fffaf6ee'; ctx.beginPath(); ctx.arc(PAD.x,PAD.y,94,0,TAU); ctx.fill();
+  ctx.strokeStyle = '#c98a8f'; ctx.lineWidth = 3; ctx.stroke();
+  const g = guideAt(soft.p, o.turns);
+  ctx.strokeStyle = '#e8c3c8'; ctx.setLineDash([4,6]); ctx.beginPath();
+  for(let i=0;i<=60;i++){ const q = guideAt(soft.p+i/60, o.turns); ctx[i?'lineTo':'moveTo'](PAD.x+q.x*S, PAD.y+q.z*S); }
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = '#2fa56a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(PAD.x+g.x*S, PAD.y+g.z*S, 17, 0, TAU); ctx.stroke();
+  const near = Math.hypot(soft.off.x-g.x, soft.off.z-g.z) < 14;
+  ctx.fillStyle = near ? '#2fa56a' : '#e2557a'; ctx.beginPath(); ctx.arc(PAD.x+soft.off.x*S, PAD.y+soft.off.z*S, 9, 0, TAU); ctx.fill();
+  text('緑の輪を追いかける', PAD.x, 705, 15);
+  text(`${soft.p.toFixed(1)} 巻き`, PAD.x, 482, 26);
+}
+
+function uiSoft(){
+  $('side').innerHTML = `<h3>クリームを巻く</h3>
+    <p>左下の<b>緑の輪</b>にマウスを合わせ、<b>押したまま</b>追いかけます。(スペースキーでも出ます)</p>
+    <p><b>点線の高さ</b>(${order().turns}巻き)ではなします。</p>
+    <div class="actions">
+      <button class="big" id="bDone">巻き終わり</button>
+      <button id="bRedo">作り直す</button>
+      <button id="bBack">機械を選び直す</button>
+    </div>`;
+  $('bDone').onclick = () => {
+    if(soft.p<.5){ toast('まだクリームが足りません'); return; }
+    sndClick(); go('topping');
+  };
+  $('bRedo').onclick = () => { sndClick(); resetSoft(); };
+  $('bBack').onclick = () => { sndClick(); go('machine'); };
+  pointer.x = PAD.x + guideAt(0,order().turns).x*PAD.scale; pointer.y = PAD.y;
+}
+
+// レア客のしぶき: 飛びちる粒と、画面に付くよごれ
+let drops = [], splats = [];
+function spawnSplash(){
+  if(Math.random()<.09) sndSplat();
+  const f = G.item.flavor, y = RIM - soft.p*LAYER_H;
+  if(Math.random()<.75) drops.push({x:640, y, z:0, vx:rand(-420,420), vy:rand(-560,-120), vz:rand(-80,220), r:rand(5,12), f, age:0});
+  if(Math.random()<.06 && splats.length<14) splats.push({x:rand(420,880), y:rand(90,470), r:rand(10,30), f, age:0, bits:Array.from({length:6},()=>[rand(-1.8,1.8),rand(-1.8,1.8),rand(.12,.38)])});
+}
+function updateSplash(dt){
+  for(const d of drops){ d.age += dt; d.vy += 1300*dt; d.x += d.vx*dt; d.y += d.vy*dt; d.z += d.vz*dt; }
+  for(const q of splats){ q.age += dt; q.y += 14*dt; }
+  drops = drops.filter(d=>d.age<1.4); splats = splats.filter(q=>q.age<2.6);
+}
+function drawSplash(){
+  for(const d of drops) ball(d.x,d.y,d.z,d.r,d.r*1.2,d.r,FLAVORS[d.f].c,6,4);
+  for(const q of splats){
+    ctx.save(); ctx.globalAlpha = Math.min(.85, 2.6-q.age); ctx.fillStyle = FLAVORS[q.f].c;
+    ctx.beginPath(); ctx.ellipse(q.x,q.y,q.r,q.r*.8,0,0,TAU); ctx.fill();
+    for(const [dx,dy,k] of q.bits){ ctx.beginPath(); ctx.arc(q.x+dx*q.r,q.y+dy*q.r,q.r*k,0,TAU); ctx.fill(); }
+    ctx.beginPath(); ctx.ellipse(q.x,q.y+q.r*.8+q.age*9,q.r*.18,q.r*.5+q.age*9,0,0,TAU); ctx.fill();
+    ctx.restore();
+  }
+}
+
+/* ========== トッピング ========== */
+let tool = null, drawing = null;
+// 完成品を球の集まりとして扱う(トッピング判定用)
+function creamSpheres(){
+  const it = G.item;
+  if(it.type==='ice') return it.scoops.map(s=>({x:s.x, y:s.y, z:0, r:s.r}));
+  return it.soft.pts.filter((_,i)=>i%5===0).map(q=>{
+    const k = q.fall?1.35:1;
+    return {x:CX+q.x*k, y:RIM+4-q.p*LAYER_H+(q.fall?34:0), z:q.z*k, r:Math.max(6,24-q.p*3.5)};
+  });
+}
+// 画面上の形
+function creamBounds(){
+  const ice = G.item.type==='ice';
+  return creamSpheres().map(s=>{
+    const c = project(s.x,s.y,s.z), pad = ice?8:12;
+    return {x:c.x, y:c.y, rx:(s.r+pad)/c.w, ry:(s.r*(ice?.95:1)+pad)/c.w};
+  });
+}
+// 画面の点の奥にあるクリームの表面を探す
+function surfaceAt(sx,sy){
+  const e = [EYE.x,EYE.y,EYE.d], d = [sx-EYE.x, sy-EYE.y, -EYE.d];
+  const dd = d[0]*d[0]+d[1]*d[1]+d[2]*d[2];
+  let best = Infinity;
+  const list = creamSpheres();
+  for(const s of list){
+    const o = [e[0]-s.x, e[1]-s.y, e[2]-s.z];
+    const b = o[0]*d[0]+o[1]*d[1]+o[2]*d[2], c = o[0]*o[0]+o[1]*o[1]+o[2]*o[2]-s.r*s.r;
+    const h = b*b-dd*c;
+    if(h>0) best = Math.min(best, (-b-Math.sqrt(h))/dd);
+  }
+  if(best===Infinity){
+    // はずれた所は、いちばん近いクリームの手前の面に置く
+    let near = null, nd = Infinity;
+    for(const s of list){ const c = project(s.x,s.y,s.z), q = Math.hypot(c.x-sx,c.y-sy); if(q<nd){ nd = q; near = s; } }
+    const z = near ? near.z + (nd<near.r+20 ? near.r*.5 : 40) : 0;
+    best = (EYE.d-z)/EYE.d;
+  }
+  const t = best - 4/Math.sqrt(dd);
+  return [e[0]+d[0]*t, e[1]+d[1]*t, e[2]+d[2]*t];
+}
+const onCream = (x,y) => creamBounds().some(b => ((x-b.x)/b.rx)**2 + ((y-b.y)/b.ry)**2 <= 1);
+function creamTop(){
+  let best = {x:CX, y:RIM};
+  for(const b of creamBounds()){ const y = b.y-b.ry+8; if(y<best.y) best = {x:b.x, y}; }
+  return best;
+}
+// カウンターに並ぶトッピングの入れ物
+const BIN_X = {spray:240, nuts:350, chocoS:460, berryS:820, cherry:930, wafer:1040};
+function binAt(x,y){ return y>500 ? Object.keys(BIN_X).find(k=>Math.abs(x-BIN_X[k])<54) : null; }
+function pressTopping(x,y){
+  if(trans) return;
+  const bin = binAt(x,y);
+  if(bin){ tool = bin; sndClick(); uiTopping(); return; }
+  if(!tool){ toast('カウンターの入れ物をクリックして選んでください'); return; }
+  if(x<500 || x>780 || y<70) return;
+  const def = TOPPINGS[tool], list = G.item.toppings;
+  if(def.sauce){ drawing = {k:tool, line:[[x,y]], line3:[surfaceAt(x,y)]}; list.push(drawing); }
+  else {
+    const bits = Array.from({length: tool==='spray'?14:tool==='nuts'?7:0},()=>({
+      dx:rand(-24,24), dy:rand(-17,17), a:rand(0,TAU), c:pick(['#ff4f7b','#ffd23f','#3fc1ff','#69d36e','#b26bff'])}));
+    for(const b of bits) b.p = surfaceAt(x+b.dx, y+b.dy);
+    // さくらんぼ・ウエハースは1個まで。もう一度置くと移動
+    if(def.max===1){ const i = list.findIndex(t=>t.k===tool); if(i>=0) list.splice(i,1); }
+    list.push({k:tool, x, y, bits, p:surfaceAt(x,y)});
+  }
+  beep(880,.06,'triangle');
+}
+function moveTopping(x,y){
+  if(!drawing) return;
+  const last = drawing.line[drawing.line.length-1];
+  if(Math.hypot(x-last[0],y-last[1])>6){ drawing.line.push([x,y]); drawing.line3.push(surfaceAt(x,y)); }
+}
+function drawTopping(t){
+  const def = TOPPINGS[t.k];
+  if(def.sauce){
+    const l = t.line3;
+    for(let i=1;i<l.length;i++) rod(l[i-1], l[i], 4.5, def.sauce);
+    l.forEach((p,i)=>{ if(i%7===0) ball(p[0],p[1]+5,p[2], 5.5,7,5.5, def.sauce, 6,4); });
+    return;
+  }
+  if(t.k==='spray') for(const b of t.bits){ const [x,y,z] = b.p; rod([x-Math.cos(b.a)*5,y-Math.sin(b.a)*5,z+1],[x+Math.cos(b.a)*5,y+Math.sin(b.a)*5,z+1], 2.4, b.c); }
+  if(t.k==='nuts') for(const b of t.bits){ const [x,y,z] = b.p; withXform(spin(x,z,b.a), ()=>ball(x,y,z, 7,5,6, '#c98a42', 5,3)); }
+  const [x,y,z] = t.p;
+  if(t.k==='cherry'){
+    ball(x,y,z, 15,15,15, '#d3153c', 9,6);
+    rod([x,y-12,z],[x+5,y-28,z],2,'#5b7a2a'); rod([x+5,y-28,z],[x+18,y-35,z],2,'#5b7a2a');
+  }
+  if(t.k==='wafer'){
+    // 斜めに差した板
+    const c = Math.cos(.45), s = Math.sin(.45);
+    withXform(p=>[x+(p[0]-x)*c-(p[1]-y)*s, y+(p[0]-x)*s+(p[1]-y)*c, p[2]], ()=>box(x,y-9,z,28,66,9,'#ffffff','cone'));
+  }
+}
+function uiTopping(){
+  $('side').innerHTML = `<h3>トッピング</h3><p><b>${tool?TOPPINGS[tool].name:'入れ物を選ぶ'}</b></p><p id="tHint">${toolHint()}</p>
+    <div class="actions">
+      <button id="bUndo">ひとつ戻す</button>
+      <button id="bClear">全部はずす</button>
+      <button class="big" id="bServe">お客さんに渡す</button>
+    </div>`;
+  $('bUndo').onclick = () => { G.item.toppings.pop(); sndClick(); };
+  $('bClear').onclick = () => { G.item.toppings = []; sndClick(); };
+  $('bServe').onclick = () => { serve(); };
+}
+function toolHint(){
+  if(!tool) return 'カウンターの入れ物をクリックしてから、商品の上に載せます。';
+  if(TOPPINGS[tool].sauce) return 'クリームの上を<b>ドラッグ</b>して線を描きます。かけすぎ注意。';
+  if(TOPPINGS[tool].max===1) return '<b>てっぺん</b>の近くをクリック。もう一度クリックすると移動します。';
+  return 'クリームの上を何回か<b>クリック</b>。3〜4回くらいがきれいです。';
+}
+
+/* ========== 採点 ========== */
+function craftScore(){
+  const it = G.item, o = order();
+  if(it.type==='ice'){
+    const s = it.scoops, n = s.length;
+    const shape = s.reduce((a,c)=>a+clamp(1-Math.max(0,Math.abs(c.r-IDEAL_R)-R_TOL)/16,0,1),0)/n;
+    const off = s.reduce((a,c)=>a+Math.abs(c.dx),0)/n;
+    const lean = Math.abs(s[n-1].x-CX);
+    const bal = clamp(1-Math.max(0,off-5)/30,0,1)*.6 + clamp(1-Math.max(0,lean-8)/50,0,1)*.4;
+    const countOk = clamp(1-Math.abs(n-o.layers)*.5,0,1);
+    return [
+      ['段数', Math.round(countOk*10), 10, `${n}段（注文は${o.type==='ice'?o.layers+'段':'—'}）`],
+      ['段の形', Math.round(shape*15), 15, shape>.85?'まんまる！':shape>.5?'少しふぞろい':'大きさがばらばら'],
+      ['安定感', Math.max(0,Math.round(bal*15)-it.dropped*3), 15, it.dropped?`${it.dropped}回落とした`:bal>.85?'まっすぐ！':bal>.5?'少し傾いている':'ぐらぐら']
+    ];
+  }
+  const pts = it.soft.pts, turns = o.turns, h = it.soft.p;
+  const err = pts.reduce((a,q)=>a+q.err,0)/pts.length;
+  const shape = clamp(1-Math.max(0,err-9)/30,0,1) * clamp(h/turns,0,1);
+  const height = clamp(1-Math.max(0,Math.abs(h-turns)-.2)/1.1,0,1);
+  // 半巻きごとの中心のずれ = 傾き
+  const mx = pts.reduce((a,q)=>a+q.x,0)/pts.length, mz = pts.reduce((a,q)=>a+q.z,0)/pts.length;
+  const fall = pts.filter(q=>q.fall).length/pts.length;
+  const stable = clamp(1-Math.max(0,Math.hypot(mx,mz)-6)/24,0,1) * clamp(1-fall*3,0,1) * clamp(h/turns,0,1);
+  return [
+    ['巻きの高さ', Math.round(height*10), 10, `${h.toFixed(1)}巻き（目標${turns}巻き）`],
+    ['巻きの形', Math.max(0,Math.round(shape*15)-Math.max(0,it.soft.starts-2)), 15, shape>.8?'きれいな渦！':shape>.45?'少しいびつ':'形がくずれている'],
+    ['安定感', Math.round(stable*15), 15, fall>.05?'たれてしまった':stable>.8?'まっすぐ！':'少し傾いている']
+  ];
+}
+function toppingScore(){
+  const o = order(), list = G.item.toppings;
+  const used = [...new Set(list.map(t=>t.k))];
+  if(!o.toppings.length) return [
+    ['トッピングの種類', Math.max(0,10-used.length*5), 10, used.length?'注文外あり':'注文どおり'],
+    ['仕上がり', Math.max(0,15-used.length*5), 15, used.length?'よけいなものが付いた':'ばっちり！']
+  ];
+  const extra = used.filter(k=>!o.toppings.includes(k));
+  let total = 0; const notes = [];
+  const top = creamTop();
+  for(const k of o.toppings){
+    const mine = list.filter(t=>t.k===k), def = TOPPINGS[k];
+    if(!mine.length){ notes.push(`${def.name}なし`); continue; }
+    let amount, place;
+    if(def.sauce){
+      let len = 0, on = 0, n = 0;
+      for(const t of mine) t.line.forEach((p,i)=>{ n++; if(onCream(...p)) on++; if(i) len += Math.hypot(p[0]-t.line[i-1][0], p[1]-t.line[i-1][1]); });
+      amount = len<def.min ? len/def.min : len>def.max ? clamp(1-(len-def.max)/500,0,1) : 1;
+      place = on/n;
+    }else{
+      const c = mine.length;
+      amount = c<def.min ? c/def.min : c>def.max ? clamp(1-(c-def.max)*.2,0,1) : 1;
+      if(def.max===1){
+        const t = mine[0], d = Math.hypot(t.x-top.x, t.y-top.y);
+        place = clamp(1-Math.max(0,d-35)/60,0,1);
+      }else place = mine.filter(t=>onCream(t.x,t.y)).length/c;
+    }
+    total += amount*.45 + place*.55;
+    if(amount<.8) notes.push(`${def.name}の量`);
+    if(place<.8) notes.push(`${def.name}の位置`);
+  }
+  const frac = total/o.toppings.length;
+  const match = o.toppings.filter(k=>used.includes(k)).length/o.toppings.length;
+  const matchPts = Math.max(0, Math.round(match*10) - extra.length*5);
+  const lookPts = Math.max(0, Math.round(frac*15) - extra.length*4);
+  return [
+    ['トッピングの種類', matchPts, 10, extra.length?'注文外あり':match===1?'注文どおり':'足りない'],
+    ['仕上がり', lookPts, 15, notes.length?notes[0]+(notes.length>1?' ほか':'')+'が惜しい':'ばっちり！']
+  ];
+}
+function evaluate(){
+  const it = G.item, o = order();
+  const m = (label,key,data,pts) => [label, it[key]===o[key]?pts:0, pts, it[key]===o[key]?'○ 注文どおり':`× ${data[it[key]]}（注文は${data[o[key]]}）`];
+  const names = Object.fromEntries(Object.entries(FLAVORS).map(([k,v])=>[k,v.name]));
+  // アイスは段ごとに味を見る
+  let taste;
+  if(it.type==='ice'){
+    // 下の段から順に、味と順番の両方が合っているかを見る
+    const want = iceFlavors(o), n = Math.max(it.scoops.length, o.type==='ice'?want.length:1);
+    const ok = it.scoops.filter((c,i)=>c.flavor===(o.type==='ice'?want[i]:o.flavor)).length;
+    taste = ['味', Math.round(15*ok/n), 15, ok===n?'○ 注文どおり':`× ${n-ok}段 味か順番がちがう`];
+  }else if(o.type==='ice') taste = ['味', 0, 15, '× 商品ちがい'];
+  else taste = m('味','flavor',names,15);
+  const rows = [m('容器','container',CONTAINERS,10), m('商品','type',TYPES,10), taste];
+  let craft = craftScore();
+  if(it.type!==o.type) craft = craft.map(r=>[r[0], Math.round(r[1]*.3), r[2], '商品ちがい']);
+  rows.push(...craft, ...toppingScore());
+  const score = rows.reduce((a,r)=>a+r[1],0);
+  const perfectOrder = rows.slice(0,3).every(r=>r[1]===r[2]) && rows[6][1]===10 &&
+    (it.type==='ice' ? it.scoops.length===o.layers : rows[3][1]>=7);
+  return {rows, score, perfectOrder, stars: score>=90?5:score>=75?4:score>=60?3:score>=40?2:1,
+          pay: Math.round(score*(o.type==='ice'?4+o.layers:4+o.turns)/10)*10};
+}
+function serve(){
+  drawing = null;
+  const r = evaluate();
+  // 完成品の写真を残す
+  const shot = document.createElement('canvas'); shot.width = 300; shot.height = 560;
+  draw(true);
+  shot.getContext('2d').drawImage(glc,490-160,150,300,560,0,0,300,560);
+  r.photo = shot.toDataURL();
+  G.sales += r.pay; G.results.push(r); tool = null;
+  const jingle = r.stars>=3 ? sndGood : sndBad;
+  setTimeout(()=>{ jingle(); setTimeout(sndCoin, 450); }, 750);   // 渡し終わるころに鳴らす
+  go('result');
+}
+function uiResult(){
+  const r = G.results[G.results.length-1], who = order().who;
+  const voice = r.score>=90?'すごい！ 最高です！':r.score>=75?'おいしそう！ ありがとう！':r.score>=60?'うん、ありがとう。':r.score>=40?'ちょっとちがうかも…':'これ、頼んだのと違いますよ…';
+  const last = G.no===ORDER_COUNT-1;
+  $('modal').innerHTML = `<div style="display:flex;gap:30px;width:100%;align-items:center">
+    <img src="${r.photo}" width="168" height="314" style="border-radius:16px;border:4px solid #e7b7a1;flex:none">
+    <div style="flex:1">
+      <h2>${r.score}点</h2><div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <p>${r.perfectOrder?'<b style="color:#2a9460">注文どおりに作れました！</b>':'<b style="color:#c0395c">注文とちがう所があります</b>'}<br>${who.n}「${voice}」</p>
+      <table>${r.rows.map(x=>`<tr><th>${x[0]}</th><td>${x[3]}</td><td class="n">${x[1]} / ${x[2]}</td></tr>`).join('')}</table>
+      <p>お代 <b>${r.pay}円</b></p>
+    </div></div>
+    <button class="big" id="bNext">${last?'今日の結果を見る':'次のお客さんへ'}</button>`;
+  $('hSales').textContent = `売上 ${G.sales.toLocaleString()}円`;
+  $('bNext').onclick = () => { sndClick(); if(last) go('summary'); else { G.no++; newItem(); } };
+}
+function uiSummary(){
+  const total = G.results.reduce((a,r)=>a+r.score,0), avg = total/ORDER_COUNT;
+  let best = 0; try{ best = +localStorage.getItem(STORE_KEY) || 0; if(total>best) localStorage.setItem(STORE_KEY,total); }catch(e){}
+  const rank = avg>=90?'名人':avg>=75?'一人前':avg>=60?'見習い卒業':'見習い';
+  $('modal').innerHTML = `<h2>本日の営業終了！</h2>
+    <table style="width:480px">${G.results.map((r,i)=>`<tr><th>${i+1}. ${G.orders[i].who.n}</th><td>${'★'.repeat(r.stars)}</td><td class="n">${r.score}点 ／ ${r.pay}円</td></tr>`).join('')}</table>
+    <p>合計 <b>${total} / ${ORDER_COUNT*100}点</b>　売上 <b>${G.sales.toLocaleString()}円</b><br>称号：<b style="font-size:26px">${rank}</b>${total>best?'<br>🎉 最高得点を更新！':''}</p>
+    <div style="display:flex;gap:16px"><button class="big" id="bAgain">もう一度開店</button><button id="bTitle">タイトルへ</button></div>`;
+  $('bAgain').onclick = () => { sndGood(); startGame(); };
+  $('bTitle').onclick = () => go('title');
+}
+
+/* ========== 描画 ========== */
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function text(s,x,y,size=18,color='#5a4258'){ ctx.font = `bold ${size}px "Yu Gothic UI",Meiryo,sans-serif`; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#fffaf6dd'; ctx.strokeText(s,x,y); ctx.fillStyle = color; ctx.fillText(s,x,y); }
+const COUNTER_Y = 690, COUNTER_BACK = -900, WALL_Z = -1150, GUEST_Z = -340;
+// 画面の位置(sx,sy)に見える、奥行き z の 3D 座標
+function at(sx,sy,z){ const w = (EYE.d-z)/EYE.d; return [EYE.x+(sx-EYE.x)*w, EYE.y+(sy-EYE.y)*w, z]; }
+// 画面座標で指定した、奥行き z の板(大きい板は分割してゆがみを抑える)
+function plate(x0,y0,x1,y1,z,color,tex,rx=1,ry=1,nx=1,ny=1){
+  for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){
+    const a = x0+(x1-x0)*i/nx, b = x0+(x1-x0)*(i+1)/nx, c = y0+(y1-y0)*j/ny, d = y0+(y1-y0)*(j+1)/ny;
+    const u = rx/nx, v = ry/ny;
+    quad(at(a,c,z),at(b,c,z),at(b,d,z),at(a,d,z),color,tex,[[i*u,j*v],[(i+1)*u,j*v],[(i+1)*u,(j+1)*v],[i*u,(j+1)*v]],true);
+  }
+}
+// 画面座標で大きさを決める直方体
+function block(sx0,sy0,sx1,sy1,z,depth,color,tex){
+  const a = at(sx0,sy0,z), b = at(sx1,sy1,z);
+  box((a[0]+b[0])/2,(a[1]+b[1])/2,z,b[0]-a[0],b[1]-a[1],depth,color,tex);
+}
+// 壁と調理台。1つの場面は横幅 2500 (画面の外まで)
+function drawRoom(wallColor, counterBack){
+  plate(-48,-40,1328,365,WALL_Z,wallColor,'wall',16,5,10,5);
+  for(let i=0;i<14;i++){
+    const x = -610+i*2500/14, w = 2500/14, n = 8, d = (180-counterBack)/n;
+    for(let j=0;j<n;j++){
+      const z = counterBack+j*d;
+      quad([x,COUNTER_Y,z],[x+w,COUNTER_Y,z],[x+w,COUNTER_Y,z+d],[x,COUNTER_Y,z+d],'#ffffff','plank',[[0,0],[1,0],[1,d/170],[0,d/170]],true);
+    }
+    quad([x,COUNTER_Y,180],[x+w,COUNTER_Y,180],[x+w,990,180],[x,990,180],'#ffc9dc','panel',[[0,0],[2,0],[2,3],[0,3]]);
+    // カウンターより奥の床
+    quad([x,990,WALL_Z],[x+w,990,WALL_Z],[x+w,990,counterBack],[x,990,counterBack],'#f4ddea','wood',[[0,0],[1,0],[1,4],[0,4]],true);
+  }
+  box(640,COUNTER_Y-2,counterBack,2500,26,36,'#ffb7cd');
+}
+function shelf(x0,x1,y,shift){
+  block(x0,y,x1,y+13,WALL_Z+40,60,'#ffffff','wood');
+  const n = Math.floor((x1-x0)/52);
+  for(let i=0;i<n;i++){
+    const [x,by,z] = at(x0+28+i*52,y,WALL_Z+45), c = ['#ffd79a','#a8e0d6','#ffb3c9','#cdbcf0'][(i+shift)%4];
+    if((i+shift)%2){ tube(x,z,by-86,26,by,26,8,c); disc(x,by-86,z,26,8,'#fff6e6'); }
+    else { tube(x,z,by-52,34,by,24,8,['#ffffff',c]); ball(x,by-60,z,30,26,30,c,8,5); }
+  }
+}
+function lamp(sx,sy,color){
+  const [x,y,z] = at(sx,sy,WALL_Z+130);
+  rod([x,y-110,z],[x,y-40,z],5,'#b59ab0');
+  ball(x,y,z,50,44,50,color,10,5,null,0,.55); disc(x,y+6,z,44,10,'#fff6c8');
+}
+// お客さん側: 大きな窓と町並み、ひさし
+function drawFront(){
+  drawRoom('#ffd6e4', -250);
+  plate(300,95,980,370,WALL_Z+12,'#ffffff','sky');
+  [[320,215,90,'#ffe3cf'],[420,180,80,'#d9e6fb'],[510,245,100,'#ffd5e2'],[620,200,76,'#daf3e4'],[705,255,110,'#eadcfb'],[825,190,86,'#fff0bf'],[915,230,60,'#d9e6fb']]
+    .forEach(([x,top,w,c])=>plate(x,top,x+w,370,WALL_Z+24,c,'office',w/60,(370-top)/60));
+  for(let i=0;i<7;i++){
+    const [x,y,z] = at(340+i*100, 352+(i%2)*8, WALL_Z+50);
+    ball(x,y,z,62,50,40,i%2?'#a9dfa0':'#c1ecaf',7,4);
+  }
+  for(const x of [296,640,984]) block(x-9,90,x+9,375,WALL_Z+80,24,'#ffffff');
+  block(287,360,993,384,WALL_Z+90,40,'#ffffff');
+  // しま模様のひさし
+  for(let i=0;i<10;i++){
+    const x0 = 280+i*72, c = i%2?'#ffffff':'#ff9fbd';
+    block(x0,62,x0+72,108,WALL_Z+120,50,c);
+    const [x,y,z] = at(x0+36,108,WALL_Z+146);
+    ball(x,y,z,64,38,10,c,10,4,null,.5,1);
+  }
+  for(const [a,b] of [[40,255],[1025,1240]]){ shelf(a,b,195,0); shelf(a,b,295,2); }
+}
+// アイスのコーナー: 味の看板
+function drawIceWall(){
+  drawRoom('#cdeee4', -900);
+  block(320,62,960,196,WALL_Z+30,20,'#ffffff');
+  block(332,72,948,186,WALL_Z+45,12,'#fff3d6');
+  Object.values(FLAVORS).forEach((f,i)=>{
+    const [x,y,z] = at(390+i*125, 146, WALL_Z+70);
+    ball(x,y,z,66,58,30,f.c,10,6);
+    tri([x-48,y+34,z+20],[x+48,y+34,z+20],[x,y+130,z+20],'#f1c887');
+  });
+  for(const [a,b] of [[40,260],[1020,1240]]){ shelf(a,b,190,1); shelf(a,b,300,3); }
+  for(const x of [150,1130]) lamp(x,100,'#ffc6a8');
+}
+// 味の入ったケース。選んだ味を左はし(すくう場所)に置く
+const TUB_X = [325,430,535,745,850];
+function drawCooler(){
+  const sel = G.item.flavor;
+  block(262,300,913,318,-520,20,'#ffffff');
+  for(const x of [270,905]) block(x-8,300,x+8,470,-480,20,'#ffffff');
+  block(262,428,913,505,-340,200,'#a9dcf0');
+  Object.entries(FLAVORS).forEach(([k,f],i)=>{
+    const [x,y,z] = at(TUB_X[i],408,-290), w = 49*(EYE.d-z)/EYE.d;
+    tube(x,z,y,w,y+60,w*.9,10,'#e9f2f7','metal'); disc(x,y+2,z,w-5,10,f.d);
+    ball(x,y+4,z,w-8,30,w-14,f.c,10,3,(j)=>1+NOISE[(j*3)%18]*.14,0,.5);
+    if(k===sel) tube(x,z,y-4,w+7,y+6,w+7,12,'#ffe066');
+  });
+  block(255,446,920,512,-215,24,'#bfe9dd','panel');
+  block(255,440,920,452,-205,34,'#ffffff');
+  if(G.screen==='ice') Object.entries(FLAVORS).forEach(([k,f],i)=>text(f.name, TUB_X[i], 486, k===sel?19:15));
+}
+// 味ごとの小さな機械が並ぶ
+function drawMachines(){
+  Object.entries(FLAVORS).forEach(([k,f],i)=>{
+    const x = MACHINE_X[i], over = G.screen==='machine' && Math.abs(pointer.x-x)<75 && pointer.y>320 && pointer.y<680;
+    const lift = over ? 14 : 0;
+    withXform(p=>[p[0],p[1]-lift,p[2]], ()=>{
+      box(x,500,-110,138,270,110,'#ffffff','metal');
+      box(x,405,-50,118,64,16,f.c);
+      box(x,355,-110,150,28,130,over?'#ffe066':'#ffb7cd');
+      tube(x,-30,455,24,490,10,8,'#aab6c0','metal');
+      for(const q of [-1,1]){ rod([x+q*46,455,-50],[x+q*46,490,-28],5,'#8f9ba6'); ball(x+q*46,494,-26,10,10,10,'#e2557a',7,4); }
+      box(x,642,-60,132,18,130,'#c9d6e2');
+      tube(x,-30,570,34,634,5,8,'#ffffff','cone',5);
+      ball(x,318,-110,44,40,40,f.c,9,6); ball(x,280,-110,26,26,26,f.c,8,5);
+    });
+    if(G.screen==='machine') text(f.name, x, 412-lift, over?21:18);
+  });
+}
+// トッピングのコーナー
+function drawToppingWall(){
+  drawRoom('#fff0c2', -900);
+  block(300,70,980,86,WALL_Z+40,50,'#ffffff','wood');
+  for(let i=0;i<13;i++){
+    const [x,y,z] = at(320+i*54,112+(i%2)*10,WALL_Z+60);
+    ball(x,y,z,38,38,14,['#ff9fbd','#ffd35e','#a8e0d6','#cdbcf0'][i%4],8,5);
+  }
+  for(const [a,b] of [[240,500],[780,1040]]){ shelf(a,b,230,1); shelf(a,b,330,3); }
+  for(const x of [170,1110]) lamp(x,110,'#ffd08a');
+}
+function drawBins(){
+  for(const [k,x] of Object.entries(BIN_X)){
+    const on = tool===k, y = on?-26:0, def = TOPPINGS[k];
+    withXform(q=>[q[0],q[1]+y,q[2]], ()=>{
+      if(def.sauce){
+        tube(x,0,572,36,682,40,10,def.sauce); tube(x,0,548,12,572,36,10,def.sauce); tube(x,0,520,4,548,10,8,'#ffffff');
+        box(x,628,42,52,44,8,'#ffffff');
+      }else if(k==='cherry'){
+        tube(x,0,628,52,682,30,10,['#ffffff','#a8e0d6']); disc(x,634,0,48,10,'#e8f6f2');
+        for(const [dx,dy,dz] of [[-22,0,14],[22,0,14],[0,0,-16],[0,-22,6]]){ ball(x+dx,618+dy,dz,16,16,16,'#d3153c',8,5); rod([x+dx,606+dy,dz],[x+dx+9,588+dy,dz],2,'#5b7a2a'); }
+      }else if(k==='wafer'){
+        box(x,650,0,86,64,56,'#cdbcf0');
+        for(let i=-1;i<=1;i++) withXform(spin(x+i*24,0,i*.4), ()=>box(x+i*24,592-Math.abs(i)*-6,0,20,70,8,'#ffffff','cone'));
+      }else{
+        const bits = k==='spray' ? ['#ff4f7b','#ffd23f','#3fc1ff','#69d36e','#b26bff'] : ['#c98a42','#a86c2c','#dca05a'];
+        tube(x,0,576,42,682,38,10,bits,null); tube(x,0,556,45,576,45,10,k==='spray'?'#ff9fbd':'#d9a066'); disc(x,556,0,45,10,'#fff6e6');
+        for(let i=0;i<7;i++){ const a = i*2.4; ball(x+Math.cos(a)*(i*4),550,Math.sin(a)*(i*4),8,6,8,bits[i%bits.length],5,3); }
+      }
+    });
+    if(on) disc(x,686,0,60,14,'#ffe066');
+    if(G.screen==='topping') text(def.name.replace('カラースプレー','スプレー').replace('ソース','ソース'), x, 506+y, on?17:13);
+  }
+}
+// ソフトクリームのコーナー: 大きな機械
+function drawSoftWall(){
+  drawRoom('#e3d8fa', -900);
+  block(465,40,815,520,-420,140,'#ffd0de','metal');
+  block(488,190,792,470,-340,24,'#fff6fa','panel');
+  block(455,500,825,540,-300,220,'#c9d6e2','metal');
+  for(const x of [478,802]) block(x-12,40,x+12,520,-335,40,'#ffffff','metal');
+  // コーンとカップの置き場
+  for(const [sx,cone] of [[345,true],[935,false]]){
+    for(let i=0;i<4;i++){
+      const [x,y,z] = at(sx, 470-i*34, -520+i*2);
+      if(cone) tube(x,z,y,56,y+96,5,10,'#ffffff','cone',6);
+      else tube(x,z,y,58,y+66,40,10,['#ffffff','#a8e0d6']);
+    }
+    block(sx-62,490,sx+62,520,-500,110,'#ffffff','wood');
+  }
+  for(const [a,b] of [[40,250],[1030,1240]]){ shelf(a,b,190,2); shelf(a,b,300,0); }
+  for(const x of [150,1130]) lamp(x,100,'#b7e3ff');
+}
+// クリームが出てくる部分
+function drawMachineHead(){
+  const fl = FLAVORS[G.item.flavor];
+  box(640,104,-30,280,112,130,'#ffffff','metal');
+  box(640,114,40,112,42,14,fl.c);
+  box(640,44,-110,300,20,180,'#ffb7cd');
+  for(const x of [545,735]){ rod([x,120,40],[x,150,62],6,'#8f9ba6'); ball(x,154,64,13,13,13,'#e2557a',8,5); }
+  tube(640,0,160,30,196,13,8,'#aab6c0','metal');
+}
+// 振り返る途中に見える家具。画面正面(角度0)の位置に置く形で書き、回して配置する
+function decor(kind){
+  const z = EYE.d-2600;
+  if(kind===0){  // ドア
+    box(640,560,z,430,900,40,'#ffffff','panel'); box(640,575,z+30,350,850,30,'#a8dcd0','panel');
+    ball(640,380,z+55,110,110,18,'#dff4ff',12,6); ball(765,610,z+70,22,22,22,'#ffd35e',8,5);
+    box(640,92,z+60,300,90,24,'#ffb7cd');
+  }else if(kind===1){  // 丸いテーブルといす
+    disc(640,760,z+200,230,14,'#ffffff'); tube(640,z+200,760,230,792,230,14,'#ffb7cd'); tube(640,z+200,792,26,1000,60,8,'#c9d6e2');
+    for(const q of [-1,1]){ const x = 640+q*340; tube(x,z+200,860,95,900,95,10,'#ffe08a'); disc(x,860,z+200,95,10,'#fff0b8'); tube(x,z+200,900,20,1000,45,8,'#c9d6e2'); }
+    tube(640,z+200,700,42,758,30,10,['#ffffff','#a8e0d6']); ball(640,675,z+200,52,46,52,'#ffa9bd',9,6); ball(640,625,z+200,38,34,38,'#fff0bd',9,6);
+  }else{  // 大きなアイスの絵と植木
+    box(640,430,z,520,400,30,'#ffffff'); box(640,430,z+22,460,340,20,'#fff3d6');
+    ball(640,390,z+50,90,85,30,'#ffa9bd',10,6); ball(640,300,z+50,70,64,30,'#b4d478',10,6); tri([560,440,z+60],[720,440,z+60],[640,580,z+60],'#f1c887');
+    for(const x of [260,1020]){ tube(x,z+120,860,85,1000,60,10,'#ffc6a8'); ball(x,800,z+120,115,100,100,'#a9dfa0',8,5); ball(x,690,z+120,80,80,75,'#c1ecaf',8,5); }
+  }
+}
+function drawSurround(angle){
+  const R = 2900, n = 36, c = ['#ffe3ee','#fff4d9','#ddf3ec','#ece3fb'];
+  const v = (a,r,y) => [640+Math.sin(a)*r, y, EYE.d-Math.cos(a)*r];
+  [[-3,0],[-2,2],[-1,1],[1,0],[2,2],[3,1]].forEach(([q,kind])=>withXform(spin(640,EYE.d,-(angle+q*Math.PI/4)), ()=>decor(kind)));
+  for(let i=0;i<n;i++){
+    const a = angle+i/n*TAU, b = angle+(i+1)/n*TAU;
+    quad(v(a,R,-900),v(b,R,-900),v(b,R,1200),v(a,R,1200),c[(i>>1)%4],'wall',[[0,0],[3,0],[3,14],[0,14]],true);
+    tri(v(a,R,1000),v(b,R,1000),v(0,0,1000),i%2?'#f6d9c9':'#fbe8d8',null,null,null,null,true);
+  }
+}
+
+// sx: 画面の横位置
+function drawCustomer(who, sx, mood, turn=0, hop=0){
+  const z = GUEST_Z, [x,hy] = at(sx, 250-hop, z), K = 1.18;
+  const base = p => [x+(p[0]-x)*K, hy+(p[1]-hy)*K, z+(p[2]-z)*K];
+  withXform(spin(x,z,turn), ()=>withXform(base, ()=>{
+    const y = hy;
+    tube(x,z,y+68,36,y+90,40,8,'#f0c4a8');
+    tube(x,z,y+84,46,y+122,114,10,who.body); tube(x,z,y+122,114,y+330,96,10,who.body); disc(x,y+84,z,46,10,who.body);
+    tri([x-34,y+86,z+52],[x,y+132,z+108],[x-4,y+88,z+60],'#ffffff'); tri([x+34,y+86,z+52],[x,y+132,z+108],[x+4,y+88,z+60],'#ffffff');
+    ball(x,y,z, 82,84,76, mood===-2?'#ff9f8c':'#ffdcc2', 12,9);
+    // 顔(頭の前面にテクスチャを貼る)
+    const fv = (i,j) => {
+      const lon = (i/6-.5)*1.9, lat = (.29+j/6*.54)*Math.PI;
+      return [x+Math.sin(lat)*Math.sin(lon)*85, y-Math.cos(lat)*87, z+Math.sin(lat)*Math.cos(lon)*79];
+    };
+    for(let i=0;i<6;i++) for(let j=0;j<6;j++)
+      quad(fv(i,j),fv(i+1,j),fv(i+1,j+1),fv(i,j+1),'#ffffff',mood===-2?'faceAngry':mood<0?'faceSad':'faceHappy',[[i/6,j/6],[(i+1)/6,j/6],[(i+1)/6,(j+1)/6],[i/6,(j+1)/6]]);
+    // 髪: 上と後ろをおおう
+    ball(x,y-8,z-6, 92,86,86, who.hair, 12,5, null, 0,.33);
+    ball(x,y+2,z-28, 94,92,68, who.hair, 12,8);
+    for(const q of [-1,1]){
+      ball(x+q*80,y+8,z, 12,18,10, '#f4c0a4', 6,4);
+      rod([x+q*100,y+130,z],[x+q*142,y+235,z+30],22,who.body,6);
+    }
+    if(who.wear==='snot'){
+      // ぼさぼさ頭と、たれる鼻水
+      for(let i=0;i<7;i++){ const a = (i-3)*.34; tri([x+Math.sin(a)*66-16,y-66,z+20],[x+Math.sin(a)*66+16,y-66,z+20],[x+Math.sin(a)*126,y-Math.cos(a)*128,z+10],who.hair); }
+      const len = 30+Math.sin(clock*2.2)*14;
+      for(const q of [-1,1]){
+        const l = len*(q<0?1:.6);
+        rod([x+q*9,y+15,z+92],[x+q*12,y+15+l,z+96],4.5,'#b6e86a');
+        ball(x+q*12,y+19+l,z+96, 8,10,8, '#d4f58a',6,4);
+      }
+    }
+    if(who.wear==='cap'){ ball(x,y-34,z-4, 96,68,90, who.hat, 12,4, null, 0,.5); box(x,y-38,z+98,92,12,56,who.hat); }
+    if(who.wear==='straw'){ tube(x,z,y-44,142,y-58,92,14,'#e8c470'); tube(x,z,y-58,92,y-100,74,14,'#e8c470'); disc(x,y-100,z,74,14,'#d8b058'); tube(x,z,y-58,94,y-70,89,14,'#c9491f'); }
+    if(who.wear==='bun'){ ball(x,y-100,z-30, 42,38,42, who.hair, 9,6); }
+    if(who.wear==='band'){ tube(x,z,y-44,93,y-64,86,14,who.hat); }
+    if(who.wear==='glasses'||who.wear==='bun'){
+      for(const q of [-1,1]){
+        const cx = x+q*30, cy = y+2, cz = z+92;
+        const c = [[cx-22,cy-16,cz],[cx+22,cy-16,cz],[cx+22,cy+16,cz],[cx-22,cy+16,cz]];
+        c.forEach((v,i)=>rod(v,c[(i+1)%4],2.6,'#3a2a2a'));
+      }
+      rod([x-8,y-2,z+94],[x+8,y-2,z+94],2.6,'#3a2a2a');
+    }
+  }));
+  // 調理台にのせた手
+  for(const q of [-1,1]) ball(x+q*168,COUNTER_Y-26,-262, 30,20,26, '#ffdcc2', 7,4);
+  // 枝を使う前は、手に持っている
+  if(who.rare && ['order','select'].includes(G.screen) && G.item.container!=='branch'){
+    const hx = x+172, hy = COUNTER_Y-190;
+    rod([x+150,COUNTER_Y-120,-320],[hx,hy+90,-250],15,'#ffdcc2',6);
+    withXform(spin(hx,-240,.3), ()=>drawBranch(hx,hy,-240,170));
+    ball(hx,hy+100,-236, 26,24,24, '#ffdcc2', 7,4);
+  }
+}
+// お客さんの頭の横に出す注文の札
+function orderBubble(sx){
+  const o = order(), bx = sx-62, by = 56, f = FLAVORS[o.flavor];
+  ctx.save();
+  ctx.fillStyle = '#fff6e0'; ctx.strokeStyle = '#7a4a28'; ctx.lineWidth = 4;
+  roundRect(bx,by,124,72,12); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx-9,by+73); ctx.lineTo(sx,by+86); ctx.lineTo(sx+9,by+73); ctx.fillStyle = '#7a4a28'; ctx.fill();
+  const mx = sx;
+  ctx.fillStyle = o.container==='cup'?'#ff93ab':'#d99a48'; ctx.beginPath();
+  if(o.container==='branch'){ ctx.rect(mx-3,by+28,6,22); ctx.rect(mx-12,by+34,12,4); }
+  else if(o.container==='cup'){ ctx.moveTo(mx-15,by+29); ctx.lineTo(mx+15,by+29); ctx.lineTo(mx+11,by+46); ctx.lineTo(mx-11,by+46); }
+  else { ctx.moveTo(mx-13,by+28); ctx.lineTo(mx+13,by+28); ctx.lineTo(mx,by+50); }
+  ctx.fill();
+  ctx.fillStyle = f.c; ctx.strokeStyle = f.d; ctx.lineWidth = 2;
+  if(o.type==='ice'){
+    iceFlavors(o).forEach((k,i)=>{ ctx.fillStyle = FLAVORS[k].c; ctx.strokeStyle = FLAVORS[k].d; ctx.beginPath(); ctx.ellipse(mx,by+25-i*6.4,8.5-i*.4,5.6,0,0,TAU); ctx.fill(); ctx.stroke(); });
+  }else for(const [dx,dy,r] of [[0,26,13],[0,18,9],[0,11,5]]){ ctx.beginPath(); ctx.ellipse(mx+dx,by+dy,r,r*.55,0,0,TAU); ctx.fill(); ctx.stroke(); }
+  ctx.font = 'bold 15px "MS Gothic",Meiryo,sans-serif'; ctx.fillStyle = '#4a2a18'; ctx.textAlign = 'center';
+  ctx.fillText(o.type==='ice'?`アイス${o.layers}段`:`ソフト${o.turns}巻`, mx, by+65);
+  ctx.restore();
+}
+// 調理中もカウンターの向こうで待つ
+function waiting(sx){
+  const t = clock;
+  drawCustomer(order().who, sx, 1, Math.sin(t*.9)*.14, Math.max(0,Math.sin(t*2.1))*5);
+  orderBubble(sx);
+}
+function drawProduct(){
+  const it = G.item;
+  if(!it.container) return;
+  drawContainer(it.container, CX, RIM);
+  if(it.type==='ice') for(const s of it.scoops) drawScoop(s.x,s.y,s.r,s.flavor,s.bumps);
+  else if(it.type==='soft' && it.soft) drawSoftCream(CX, RIM, it.flavor);
+}
+function drawIceScene(){
+  drawHolder(CX); drawProduct();
+  const f = scoop.flavor;
+  if(scoop.phase==='scoop'){
+    if(scoop.scooping){
+      // ケースの中からすくい上げる
+      const [x,y,z] = at(TUB_X[Object.keys(FLAVORS).indexOf(f)], 390-scoop.r*.55, -230);
+      drawScoop(x,y,scoop.r*(EYE.d-z)/EYE.d,f,scoop.bumps,z);
+    }else if(G.item.scoops.length<MAX_SCOOPS) text('味を長押しですくう',640,250,20);
+    // 大きさメーター
+    const y = r => 360 - (r-24)/48*240, gx = 848;
+    ctx.fillStyle = '#fff'; roundRect(gx,120,30,240,10); ctx.fill();
+    ctx.fillStyle = '#8fdca8'; ctx.fillRect(gx,y(IDEAL_R+R_TOL),30,y(IDEAL_R-R_TOL)-y(IDEAL_R+R_TOL));
+    ctx.fillStyle = '#e2557a'; ctx.fillRect(gx-8,y(scoop.r)-3,46,6);
+    ctx.strokeStyle = '#d9a6c2'; ctx.lineWidth = 3; roundRect(gx,120,30,240,10); ctx.stroke();
+    text('大きさ',gx+15,104,15);
+  }else{
+    if(scoop.phase==='aim'){
+      const top = stackTop();
+      ctx.setLineDash([5,8]); ctx.strokeStyle = '#c0395c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(scoop.x,scoop.y+scoop.r); ctx.lineTo(scoop.x,top.y-8); ctx.stroke(); ctx.setLineDash([]);
+      text('クリックで落とす',scoop.x,scoop.y-scoop.r-14,18);
+    }
+    drawScoop(scoop.x,scoop.y,scoop.r,f,scoop.bumps);
+  }
+}
+
+/* ---------- タイトル画面 ---------- */
+// 手描き風の立体文字。線を少しずつ変えた3枚を用意して、ゆれる鉛筆線にする
+const TITLE = 'くるくるアイス店';
+const TITLE_COLORS = [['#ffb3cb','#e57fa2'],['#ffd8a0','#e5a966'],['#bfe8a8','#86bd78'],['#a8dcf5','#6fabd0'],['#d3c0f7','#a38ad6']];
+let titleSprites = null;
+function makeTitleSprites(){
+  const font = '900 100px "HGP創英角ﾎﾟｯﾌﾟ体","HG丸ｺﾞｼｯｸM-PRO","BIZ UDPGothic","Yu Gothic UI",Meiryo,sans-serif';
+  let seed = 7; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647 - .5;
+  const canvas = () => { const c = document.createElement('canvas'); c.width = c.height = 180; const g = c.getContext('2d'); g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = g.lineCap = 'round'; return [c,g]; };
+  titleSprites = [...TITLE].map((ch,i)=>{
+    const [face,side] = TITLE_COLORS[i%TITLE_COLORS.length];
+    return [0,1,2].map(()=>{
+      const [c,g] = canvas();
+      // ふんわりした白いふち
+      g.strokeStyle = '#ffffff'; g.lineWidth = 24; g.strokeText(ch,98,102); g.strokeText(ch,84,86);
+      // 厚み
+      for(let d=15; d>0; d--){ g.fillStyle = side; g.fillText(ch,84+d*.75,86+d); }
+      g.strokeStyle = '#7a557088'; g.lineWidth = 1.6; g.strokeText(ch,95+rnd()*3,101+rnd()*3);
+      // 正面: 色えんぴつの斜線
+      const [fc,fg] = canvas();
+      fg.fillStyle = face; fg.fillText(ch,84,86); fg.globalCompositeOperation = 'source-atop';
+      for(let k=-180;k<180;k+=6){
+        fg.strokeStyle = k%12?'#ffffff88':'#ffffff44'; fg.lineWidth = 1.5+rnd();
+        fg.beginPath(); fg.moveTo(k+rnd()*5,180); fg.lineTo(k+120+rnd()*8,0); fg.stroke();
+      }
+      const light = fg.createLinearGradient(0,30,0,140); light.addColorStop(0,'#ffffffaa'); light.addColorStop(.55,'#ffffff00');
+      fg.fillStyle = light; fg.fillRect(0,0,180,180);
+      g.drawImage(fc,0,0);
+      // 重ねた下がき線
+      for(let k=0;k<3;k++){
+        g.save(); g.translate(84+rnd()*3.5,86+rnd()*3.5); g.rotate(rnd()*.035); g.scale(1+rnd()*.025,1+rnd()*.025);
+        g.strokeStyle = k?'#7a557077':'#6a4560cc'; g.lineWidth = k?1:1.8; g.strokeText(ch,0,0); g.restore();
+      }
+      return c;
+    });
+  });
+}
+function drawTitleText(t){
+  if(!titleSprites) makeTitleSprites();
+  const step = 108, x0 = 640 - step*(TITLE.length-1)/2, frame = Math.floor(t*5)%3;
+  titleSprites.forEach((v,i)=>{
+    ctx.save();
+    ctx.translate(x0+i*step, 138 + Math.sin(t*2+i*.75)*8 + Math.abs(i-3.5)*5);
+    ctx.rotate(Math.sin(t*1.4+i)*.05 + (i-3.5)*.018);
+    ctx.drawImage(v[frame],-90,-94);
+    ctx.restore();
+  });
+}
+// 次々と積まれるアイス
+function titleIce(x,t){
+  const flavors = ['berry','matcha','soda','vanilla'], r = 54, cycle = t%7.5;
+  const leave = Math.max(0,cycle-6.6)/.9;   // 最後は横へ送り出す
+  withXform(p=>[p[0]-leave*leave*520,p[1],p[2]], ()=>withXform(spin(x,0,t*.6), ()=>{
+    drawContainer('waffle',x,RIM);
+    let y = RIM+14-r*.55;
+    flavors.forEach((f,i)=>{
+      const k = (cycle-.4-i*1.15)/.65;
+      if(k>0){
+        const fall = Math.min(1,k), cy = y - (1-fall*fall)*520;
+        const squash = k>1 && k<1.7 ? Math.sin((k-1)/.7*Math.PI)*.18 : 0;
+        withXform(p=>[x+(p[0]-x)*(1+squash), cy+(p[1]-cy)*(1-squash)+squash*r*.5, p[2]*(1+squash)], ()=>drawScoop(x,cy,r,f,[]));
+      }
+      y -= r*.62+r*.55;
+    });
+    const c = (cycle-5.2)/.55;
+    if(c>0){ const top = y+r*.62+r*.55-r*.9, cy = top - (1-Math.min(1,c)**2)*420; ball(x,cy,0,17,17,17,'#ff6f92',9,6); rod([x,cy-14,0],[x+16,cy-38,0],2.5,'#8fbf6a'); }
+  }));
+}
+// ぐるぐる巻かれるソフトクリーム
+let titlePts = null;
+function titleSoft(x,t){
+  if(!titlePts) titlePts = Array.from({length:223},(_,i)=>{ const p = i*.018, g = guideAt(p,4); return {p, x:-g.x, z:-g.z, fall:false}; });
+  const cycle = t%7.5, p = Math.min(4, Math.max(0,cycle-.5)*.85), flavor = ['vanilla','berry','soda','matcha'][Math.floor(t/7.5)%4];
+  const leave = Math.max(0,cycle-6.6)/.9, n = Math.floor(p/.018);
+  const turn = cycle>5.3 ? (cycle-5.3)*2.4 : 0;
+  withXform(q=>[q[0]+leave*leave*520,q[1],q[2]], ()=>{
+    withXform(spin(x,0,turn), ()=>{
+      drawContainer('cone',x,RIM);
+      if(n>1) drawSoftCream(x,RIM,flavor,0,titlePts.slice(0,n));
+    });
+    if(p>0 && p<4){ const q = titlePts[Math.max(0,n-1)]; tube(x+q.x, q.z, 296, 9, RIM+4-p*LAYER_H, 8, 6, FLAVORS[flavor].c); }
+  });
+  // 上の口金
+  box(x,252,0,140,46,90,'#ffffff','metal'); tube(x,0,275,26,298,12,8,'#ffb7cd');
+}
+function drawTitle(){
+  const t = clock;
+  drawRoom('#ffe0ee', -900);
+  // ふわふわ浮かぶ水玉
+  const colors = ['#ffc3d6','#c3ecd9','#fff0b3','#cfe4ff','#e2d3ff'];
+  for(let i=0;i<22;i++){
+    const [x,y,z] = at((i*263)%1340-30, 40+(i*97)%300+Math.sin(t*.8+i)*12, WALL_Z+90+(i%3)*50);
+    ball(x,y,z,26+(i%4)*9,26+(i%4)*9,18,colors[i%5],8,5);
+  }
+  for(const [x,c] of [[295,'#c3ecd9'],[985,'#e2d3ff']]){ tube(x,0,662,112,690,124,14,c); disc(x,662,0,112,14,'#ffffff'); }
+  titleIce(295,t); titleSoft(985,t);
+  drawTitleText(t);
+}
+
+/* ---------- 場面 ---------- */
+let clock = 0;
+const ease = k => k*k*(3-2*k);
+function drawScene(s, forPhoto){
+  const station = stationOf(s) || 'front', t = clock;
+  if(station==='front') drawFront();
+  else if(station==='ice'){ drawIceWall(); drawCooler(); }
+  else if(station==='machine') drawRoom('#e3d8fa', -900);
+  else if(station==='soft') drawSoftWall();
+  else drawToppingWall();
+  if(s==='order'){
+    // 横から歩いて入ってくる
+    const k = Math.min(1,(clock-G.item.came)/.5), sx = -160+800*(1-(1-k)*(1-k));
+    drawCustomer(order().who, sx, 1, k<1?.5:Math.sin(t*1.1)*.18, k<1?Math.abs(Math.sin(t*11))*14:Math.max(0,Math.sin(t*2.4))*6);
+    if(k>=1) orderBubble(sx);
+  }else if(s==='select'){
+    const it = G.item, mood = customerMood(), mad = clock - (it.shake??-9);
+    drawCustomer(order().who, 640, mood, mad<1?Math.sin(mad*26)*.3*(1-mad):Math.sin(t*.9)*.12, mood>0&&it.container?Math.abs(Math.sin(t*5))*8:0);
+    if(mood<0){
+      text('それじゃない！', 800, 150, 24, '#d42a2a');
+      ctx.strokeStyle = '#e02828'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      for(let i=0;i<4;i++){ ctx.save(); ctx.translate(530,185); ctx.rotate(i*TAU/4); ctx.beginPath(); ctx.moveTo(7,23); ctx.quadraticCurveTo(7,7,23,7); ctx.stroke(); ctx.restore(); }
+      ctx.lineCap = 'butt';
+    }else orderBubble(640);
+    for(const c of choices()){
+      const on = it.container===c.k, over = Math.abs(pointer.x-c.x)<70 && pointer.y>470;
+      const h = SHAPES[c.k].h, k = .68, lift = on?26:over?12:0;
+      // 足元を基準に小さくして、カウンターに置く
+      withXform(p=>[c.x+(p[0]-c.x)*k, 686-lift+(p[1]-686)*k, p[2]*k], ()=>drawContainer(c.k,c.x,686-h));
+      if(on) disc(c.x,686,0,66,14,'#ffe066');
+      text(CONTAINERS[c.k], c.x, 676-lift-h*k-18, on?20:16);
+    }
+  }else if(s==='ice') drawIceScene();
+  else if(s==='machine') drawMachines();
+  else if(s==='soft') drawSoftScene();
+  else if(s==='topping'){
+    drawHolder(CX); drawProduct(); G.item.toppings.forEach(drawTopping); drawBins();
+    if(!forPhoto && tool && pointer.x>500 && pointer.x<780) { ctx.strokeStyle = '#4a2f2a88'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pointer.x,pointer.y,TOPPINGS[tool].sauce?6:20,0,TAU); ctx.stroke(); }
+  }else if(s==='result') drawHandover();
+}
+// 商品をカウンターの向こうへ渡して、よろこぶ(がっかりする)
+function drawHandover(){
+  const t = clock, good = G.results[G.results.length-1].stars>=3, done = t>=G.handStart+HAND_SEC;
+  const product = () => { drawProduct(); G.item.toppings.forEach(drawTopping); };
+  if(!done){
+    const k = ease(clamp((t-G.handStart)/(HAND_SEC*.75),0,1)), react = t-G.handStart>HAND_SEC*.75;
+    drawCustomer(order().who, 640-k*130, react&&!good?-1:1, -.12*k, react&&good?Math.abs(Math.sin(t*9))*20:0);
+    withXform(p=>[p[0]+k*150, p[1]-Math.sin(k*Math.PI)*70, p[2]-k*200], product);
+  }else{
+    drawCustomer(order().who, 215, good?1:-1, .3 + (good?0:Math.sin(t*9)*.15), good?Math.abs(Math.sin(t*5))*22:0);
+    withXform(spin(1060,0,t), ()=>withXform(p=>[640+(p[0]-640)*.8+420, 468+(p[1]-468)*.8+90, p[2]*.8], product));
+  }
+}
+// 画面の切り替え: 横スライド(slide)と、後ろへの回転(turn)
+function drawTransition(){
+  const k = ease(clamp((clock-trans.t0)/trans.dur,0,1)), d = trans.dir;
+  const turned = a => { const c = Math.cos(a), q = Math.sin(a); return p => { const x = p[0]-640, z = p[2]-EYE.d; return [640+x*c-z*q, p[1], EYE.d+x*q+z*c]; }; };
+  const slid = dx => p => [p[0]+dx, p[1], p[2]];
+  if(trans.kind==='turn') drawSurround(-d*Math.PI*k);
+  for(const [screen,share] of [[trans.from,-k],[trans.to,1-k]]){
+    view = trans.kind==='turn' ? turned(d*Math.PI*share) : slid(d*2500*share);
+    drawScene(screen,false);
+  }
+  view = null;
+  ctx.clearRect(0,0,1280,720);   // 移動中は目印や文字を出さない
+}
+function draw(forPhoto){
+  ctx.clearRect(0,0,1280,720);
+  if(!gl) { text('このブラウザでは3D表示(WebGL)が使えません。Chrome か Edge で開いてください。',640,30,22); return; }
+  if(trans && clock-trans.t0>=trans.dur) trans = null;
+  if(G.screen==='title') drawTitle();
+  else if(trans) drawTransition();
+  else drawScene(G.screen, forPhoto);
+  flush();
+}
+
+/* ========== 入力 ========== */
+const pointer = {x:640, y:360, down:false}, keys = new Set();
+function setPos(e){ const r = cv.getBoundingClientRect(); pointer.x = (e.clientX-r.left)*1280/r.width; pointer.y = (e.clientY-r.top)*720/r.height; }
+cv.addEventListener('pointerdown', e => {
+  if(e.button!==0) return;
+  e.preventDefault(); setPos(e); pointer.down = true;
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+  if(trans) return;
+  if(G.screen==='ice') pressIce();
+  else if(G.screen==='topping') pressTopping(pointer.x,pointer.y);
+  else if(G.screen==='select'){
+    const c = choices().find(c=>Math.abs(pointer.x-c.x)<70 && pointer.y>470);
+    if(c) chooseContainer(c.k);
+  }else if(G.screen==='machine'){
+    const i = MACHINE_X.findIndex(x=>Math.abs(pointer.x-x)<75);
+    if(i>=0 && pointer.y>320 && pointer.y<680) chooseMachine(Object.keys(FLAVORS)[i]);
+  }
+});
+cv.addEventListener('pointermove', e => { setPos(e); if(G.screen==='topping') moveTopping(pointer.x,pointer.y); });
+function up(){ pointer.down = false; drawing = null; if(G.screen==='ice') releaseIce(); }
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+addEventListener('blur', () => { keys.clear(); up(); });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => {
+  if(e.key===' ' || e.key.startsWith('Arrow')){
+    if(!['ice','soft'].includes(G.screen)) return;
+    e.preventDefault();
+    if(!keys.has(e.key)){ keys.add(e.key); if(e.key===' ' && G.screen==='ice') pressIce(true); }
+  }
+});
+addEventListener('keyup', e => { keys.delete(e.key); if(e.key===' ' && G.screen==='ice') releaseIce(); });
+// スペースキーで直前に押したボタンが反応しないようにする
+$('stage').addEventListener('click', e => { const b = e.target.closest('button'); if(b) b.blur(); });
+$('bMute').onclick = () => setMuted(!muted);
+$('bQuit').onclick = () => { if(confirm('今の営業を中断してタイトルに戻りますか？')){ tool = null; go('title'); } };
+
+const unlock = () => { if(!muted){ try{ audio(); }catch(e){} } };
+addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
+function fit(){ const k = Math.min(innerWidth/960, innerHeight/720); $('stage').style.transform = `translate(-50%,-50%) scale(${k})`; }
+addEventListener('resize', fit); fit();
+
+/* ========== ループ ========== */
+function step(dt){
+  if(trans) return;
+  updateSplash(dt);
+  if(G.screen==='ice') updateIce(dt);
+  else if(G.screen==='soft') updateSoft(dt);
+}
+let prev = 0;
+function loop(t){
+  const dt = Math.min(.05, (t-prev)/1000 || 0); prev = t;
+  clock += dt; step(dt); draw(); updateBusy();
+  requestAnimationFrame(loop);
+}
+if(gl){ initGL(); initTextures(); }
+go('title');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

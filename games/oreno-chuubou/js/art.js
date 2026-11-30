@@ -7,8 +7,9 @@ const back = document.getElementById('back').getContext('2d');
 const PLACES = ['homes', 'park', 'station', 'office', 'shrine', 'neon', 'space', 'lab', 'edo', 'jomon', 'heian', 'ship'];
 const CUSTOMERS = 54;   // 客の人数 (img/customer0～53)
 const ART_NAMES = [
-  'map', 'map_pre', 'map_pre_rain', 'map_pre_hot', 'map_pre_cold', 'bg_title', 'bg_shop', ...PLACES.map(p => `bg_${p}`),
-  ...Array.from({ length: CUSTOMERS }, (_, i) => ['normal', 'happy', 'angry'].map(m => `customer${i}_${m}`)).flat(),
+  'map', 'map_pre', 'bg_title', 'bg_homes',   // 体験版: 住宅街・晴れの分だけ
+  ...Array.from({ length: CUSTOMERS }, (_, i) => i).filter(i => i < 40 || (i >= 43 && i <= 46))
+    .map(i => ['normal', 'happy', 'angry'].map(m => `customer${i}_${m}`)).flat(),
 ];
 const ART = {}, CACHE = {};
 for (const name of ART_NAMES) {

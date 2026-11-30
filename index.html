@@ -189,9 +189,22 @@
     img.photo { object-fit: cover; }
     /* ゲーム一覧 */
     .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-    .game { display: block; width: 100%; padding: 6px; background: #c0c0c0; text-align: center; }
-    .game img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-    .game:hover { background: #ffff99; }
+    .game { padding: 6px; background: #c0c0c0; border: 3px outset #e0e0e0; text-align: center; }
+    .game a { display: block; }
+    .game img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+    /* パッケージ画像は文字がつぶれないようになめらかに縮小する */
+    html.retro img.package, img.package { image-rendering: auto; }
+    /* いいねボタン */
+    .like { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
+    .like svg { width: 20px; height: 20px; fill: #fff; stroke: #222; stroke-width: 1.5; stroke-linejoin: round; }
+    .like[aria-pressed="true"] { background: #ffff99; border-style: inset; color: #c00000; }
+    .like[aria-pressed="true"] svg { fill: #ffb000; }
+    /* ゲームの説明ページ */
+    .game-page > .package { display: block; width: min(100%, 440px); height: auto; margin: 8px auto; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35); }
+    .features { width: min(100%, 440px); margin: 14px auto; padding: 8px 12px 8px 32px; background: #e6f4ff; border: 3px double #1084d0; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 12px 0; }
+    .actions .like { margin-top: 0; }
+    .start { font-size: 1.15rem; }
     .soon {
       display: flex;
       align-items: center;
@@ -200,9 +213,9 @@
       border: 3px dashed #999;
       color: #777;
     }
+    .player[hidden] { display: none; }
     .player {
-      aspect-ratio: 16 / 9;
-      margin: 12px 0;
+      margin: 12px auto;
       background: #000;
       border: 4px inset #c0c0c0;
     }
@@ -214,7 +227,7 @@
     main:has(.page:target) #latest { display: none; }
     .back { display: inline-block; margin-top: 12px; }
     /* ゲームを開いているときは横幅を広げる */
-    body:has(#browser:target #play:not([hidden])) { max-width: 1160px; }
+    body:has(.game-page:target .player:not([hidden])) { max-width: 1160px; }
     footer { text-align: center; color: #fff; background: #000080; border: 3px ridge #c0c0c0; font-size: 0.85rem; padding: 4px 0; margin-bottom: 16px; }
     @media (max-width: 600px) {
       .frame { grid-template-columns: minmax(0, 1fr); }
@@ -249,7 +262,7 @@
     <p>～ ゲーム制作の記録と、作ったゲームを公開するサイト ～</p>
   </header>
 
-  <div class="ticker"><span>☆★☆ ようこそ MintenboOnline へ！ ブラウザゲーム「俺の厨房」公開中！ ゆっくりしていってね ☆★☆</span></div>
+  <div class="ticker"><span>☆★☆ ようこそ MintenboOnline へ！ ブラウザゲーム「俺の厨房 体験版」「くるくるアイス店 3D」公開中！ ゆっくりしていってね ☆★☆</span></div>
 
   <p class="counter" id="counter" hidden>あなたは <b id="count"></b> 回目の訪問です</p>
 
@@ -303,31 +316,85 @@
 
       <section id="browser" class="box page">
         <h2>ブラウザゲーム</h2>
-
-        <div id="list">
-          <p>遊びたいゲームの画像をクリックしてください。</p>
-          <div class="games">
-            <!-- ゲームを増やすときは、この button をコピーして data-src・data-title・画像・名前を書き換えます -->
-            <button type="button" class="game" data-src="games/oreno-chuubou/index.html" data-title="俺の厨房"
-                    data-info="屋台から始めて自分の店を目指す、3Dお料理経営アクションです。記録はお使いのブラウザに自動保存されます。">
-              <img src="img/thumb_oreno.png" alt="">
-              <b>俺の厨房</b><br>お料理経営アクション
-            </button>
-            <div class="soon">次回作 準備中</div>
+        <p>画像かタイトルをクリックすると、説明ページが開きます。</p>
+        <!-- ゲームを増やすときは、一覧の div.game と、下の説明ページ (section) を1組コピーします -->
+        <div class="games">
+          <div class="game">
+            <a href="#game-oreno">
+              <img class="package" src="img/package_oreno.png" alt="" width="540" height="420">
+              <b>俺の厨房 体験版</b><br>お料理経営アクション
+            </a>
+            <button type="button" class="like" data-like="oreno" aria-pressed="false" aria-label="俺の厨房 体験版にいいね"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c2 0 3 1 3 3l-1 3h6c2 0 2 2 1.5 3.5L19 19c-.5 1.5-1 2-3 2H8z"/></svg><span>いいね！</span></button>
           </div>
-          <p class="meta">パソコンの Chrome / Edge 推奨。</p>
+          <div class="game">
+            <a href="#game-ice">
+              <img class="package" src="img/package_ice.png" alt="" width="540" height="420">
+              <b>くるくるアイス店 3D</b><br>アイス・ソフトクリーム作り
+            </a>
+            <button type="button" class="like" data-like="ice" aria-pressed="false" aria-label="くるくるアイス店 3Dにいいね"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c2 0 3 1 3 3l-1 3h6c2 0 2 2 1.5 3.5L19 19c-.5 1.5-1 2-3 2H8z"/></svg><span>いいね！</span></button>
+          </div>
+          <div class="soon">次回作 準備中</div>
         </div>
-
-        <div id="play" hidden>
-          <h3 id="play-title"></h3>
-          <p id="play-info"></p>
-          <div id="player" class="player"></div>
-          <p class="meta">ゲーム内で F キーを押すと全画面になります。</p>
-          <p><a id="play-link" href="#browser">ゲームだけの画面で遊ぶ</a></p>
-          <button type="button" id="close">≪ ゲーム一覧にもどる</button>
-        </div>
-
+        <p class="meta">「いいね！」は、お使いのブラウザに記録されます。</p>
         <a class="back" href="#latest">≪ トップへもどる</a>
+      </section>
+
+      <section id="game-oreno" class="box page game-page">
+        <h2>俺の厨房 体験版</h2>
+        <img class="package" src="img/package_oreno.png" alt="俺の厨房 体験版のパッケージ画像" width="540" height="420">
+        <ul class="features">
+          <li>住宅街の屋台で1日だけ営業（120秒）</li>
+          <li>料理は瓶ビールとラーメンの2品</li>
+          <li>注文を見て調理場を切り替えて作る</li>
+          <li>PS1風の3Dポリゴン表現</li>
+          <li>記録は残らないので何度でも遊び直せる</li>
+        </ul>
+        <p>屋台一台から始める、3Dお料理経営アクション「俺の厨房」の体験版です。精算画面までが体験版の範囲です。</p>
+        <p>操作：数字キーで調理場の切り替え、Esc または P で一時停止、C で呼び込み、M で音の入切、F で全画面。</p>
+        <p class="meta">パソコンの Chrome / Edge 推奨。</p>
+        <div class="actions">
+          <button type="button" class="start" data-src="games/oreno-chuubou/index.html" data-title="俺の厨房 体験版">▶ ここで遊ぶ</button>
+          <button type="button" class="stop" hidden>■ ゲームを終了する</button>
+          <button type="button" class="like" data-like="oreno" aria-pressed="false" aria-label="俺の厨房 体験版にいいね"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c2 0 3 1 3 3l-1 3h6c2 0 2 2 1.5 3.5L19 19c-.5 1.5-1 2-3 2H8z"/></svg><span>いいね！</span></button>
+        </div>
+        <div class="player" style="aspect-ratio: 16 / 9; max-width: 100%" hidden></div>
+        <h3>関連ページ</h3>
+        <ul>
+          <li><a href="games/oreno-chuubou/index.html">ゲームだけの画面で遊ぶ</a></li>
+          <li><a href="#game-ice">くるくるアイス店 3D</a></li>
+          <li><a href="#browser">ブラウザゲーム一覧</a></li>
+          <li><a href="#blog">制作記事</a></li>
+        </ul>
+        <a class="back" href="#browser">≪ ゲーム一覧へもどる</a>
+      </section>
+
+      <section id="game-ice" class="box page game-page">
+        <h2>くるくるアイス店 3D</h2>
+        <img class="package" src="img/package_ice.png" alt="くるくるアイス店 3Dのパッケージ画像" width="540" height="420">
+        <ul class="features">
+          <li>注文どおりにアイスやソフトクリームを作る</li>
+          <li>味は5種類、トッピングは6種類</li>
+          <li>アイスは重ねて、ソフトクリームは巻いて仕上げる</li>
+          <li>お客さん6人で1日、時間制限なし</li>
+          <li>合計点で称号がつき、最高得点を保存</li>
+        </ul>
+        <p>注文を確認して、容器・商品・味を選び、作ってトッピングをして渡すゲームです。PS1風の3Dポリゴンで描いています。</p>
+        <p>マウスとキーボードで遊びます。音は画面を最初にクリックした後に鳴ります。</p>
+        <p class="meta">パソコンの Chrome / Edge 推奨。</p>
+        <div class="actions">
+          <button type="button" class="start" data-src="games/ice-cream/index.html" data-title="くるくるアイス店 3D">▶ ここで遊ぶ</button>
+          <button type="button" class="stop" hidden>■ ゲームを終了する</button>
+          <button type="button" class="like" data-like="ice" aria-pressed="false" aria-label="くるくるアイス店 3Dにいいね"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c2 0 3 1 3 3l-1 3h6c2 0 2 2 1.5 3.5L19 19c-.5 1.5-1 2-3 2H8z"/></svg><span>いいね！</span></button>
+        </div>
+        <div class="player" style="aspect-ratio: 4 / 3; max-width: 800px" hidden></div>
+        <h3>関連ページ</h3>
+        <ul>
+          <li><a href="games/ice-cream/index.html">ゲームだけの画面で遊ぶ</a></li>
+          <li><a href="#game-oreno">俺の厨房 体験版</a></li>
+          <li><a href="#browser">ブラウザゲーム一覧</a></li>
+          <li><a href="#blog">制作記事</a></li>
+        </ul>
+        <a class="back" href="#browser">≪ ゲーム一覧へもどる</a>
       </section>
 
       <section id="download" class="box page">
@@ -377,6 +444,8 @@
   <script>
     // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
     const UPDATES = [
+      ['2026-12-01', 'ブラウザゲーム「くるくるアイス店 3D」を追加しました'],
+      ['2026-12-01', '「俺の厨房」を体験版に差し替えました'],
       ['2026-11-30', 'ブラウザゲーム「俺の厨房」を公開しました'],
       ['2026-11-30', 'サイトを開設しました'],
     ];
@@ -500,27 +569,53 @@
     });
     label();
 
-    // サムネイルを押すとゲームを読み込む
-    document.querySelectorAll('.game').forEach(button => button.addEventListener('click', () => {
-      const frame = document.createElement('iframe');
-      frame.src = button.dataset.src;
-      frame.title = button.dataset.title;
-      frame.allow = 'fullscreen; autoplay';
-      frame.addEventListener('load', () => frame.contentWindow.focus());
-      $('play-title').textContent = button.dataset.title;
-      $('play-info').textContent = button.dataset.info;
-      $('play-link').href = button.dataset.src;
-      $('player').replaceChildren(frame);
-      $('list').hidden = true;
-      $('play').hidden = false;
-      $('play').scrollIntoView();
+    // いいね: このブラウザに記録する (一覧と説明ページのボタンは連動)
+    let likes = [];
+    try { likes = JSON.parse(localStorage.getItem('mintenbo-likes')) || []; } catch (e) {}
+    if (!Array.isArray(likes)) likes = [];
+    function showLikes() {
+      document.querySelectorAll('.like').forEach(b => {
+        const on = likes.includes(b.dataset.like);
+        b.setAttribute('aria-pressed', on);
+        b.querySelector('span').textContent = on ? 'いいね済み' : 'いいね！';
+      });
+    }
+    document.querySelectorAll('.like').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.like;
+      likes = likes.includes(id) ? likes.filter(x => x !== id) : [...likes, id];
+      try { localStorage.setItem('mintenbo-likes', JSON.stringify(likes)); } catch (e) {}
+      showLikes();
     }));
-    // 一覧にもどるときはゲームを終了する (音も止まります)
-    $('close').addEventListener('click', () => {
-      $('player').replaceChildren();
-      $('play').hidden = true;
-      $('list').hidden = false;
+    showLikes();
+
+    // 説明ページの「ここで遊ぶ」でゲームを読み込む
+    function stopGames() {
+      document.querySelectorAll('.game-page').forEach(page => {
+        const player = page.querySelector('.player');
+        player.replaceChildren();
+        player.hidden = true;
+        page.querySelector('.start').hidden = false;
+        page.querySelector('.stop').hidden = true;
+      });
+    }
+    document.querySelectorAll('.game-page').forEach(page => {
+      const start = page.querySelector('.start'), player = page.querySelector('.player');
+      start.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = start.dataset.src;
+        frame.title = start.dataset.title;
+        frame.allow = 'fullscreen; autoplay';
+        frame.addEventListener('load', () => frame.contentWindow.focus());
+        player.replaceChildren(frame);
+        player.hidden = false;
+        start.hidden = true;
+        page.querySelector('.stop').hidden = false;
+        player.scrollIntoView();
+      });
+      page.querySelector('.stop').addEventListener('click', stopGames);
     });
+    // 別のページへ移ったらゲームを終了する (音も止まります)
+    addEventListener('hashchange', stopGames);
   </script>
 </body>
 </html>
