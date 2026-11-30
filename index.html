@@ -102,6 +102,8 @@
     h3 { margin: 8px 0 2px; font-size: 1.05rem; color: #990000; border-bottom: 2px dotted #990000; }
     nav ul { list-style: none; margin: 0; padding: 0; }
     nav li { margin: 6px 0; }
+    /* 工事中のしま模様 */
+    .stripe { height: 14px; margin: 8px 0; background: repeating-linear-gradient(45deg, #ffd800 0 12px, #000 12px 24px); }
     .icon { width: 32px; height: 32px; margin-right: 6px; vertical-align: middle; }
     .new { color: #ff0000; font-size: 0.75rem; font-weight: bold; animation: blink 1.2s steps(2, start) infinite; }
     @keyframes blink { 50% { opacity: 0.25; } }
@@ -257,7 +259,7 @@
           <li><img class="icon" src="img/icon_home.png" alt=""><a href="#latest">トップ</a></li>
           <li><img class="icon" src="img/icon_blog.png" alt=""><a href="#blog">制作記事</a></li>
           <li><img class="icon" src="img/icon_game.png" alt=""><a href="#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
-          <li><img class="icon" src="img/icon_download.png" alt=""><a href="#download">ダウンロード版</a></li>
+          <li><img class="icon" src="img/icon_construction.png" alt=""><a href="#download">ダウンロード版</a></li>
         </ul>
       </nav>
       <aside class="box" aria-label="更新カレンダー">
@@ -328,8 +330,10 @@
 
       <section id="download" class="box page">
         <h2>ダウンロード版</h2>
-        <p>★ 準備中 ★</p>
-        <p>ダウンロードして遊べる版も、後日配布する予定です。</p>
+        <div class="stripe" aria-hidden="true"></div>
+        <p style="text-align: center"><img src="img/icon_construction.png" alt="" width="96" height="96"><br><b>ただいま工事中です</b></p>
+        <p>ダウンロード版は、まだ公開していません。後日配布する予定です。</p>
+        <div class="stripe" aria-hidden="true"></div>
         <a class="back" href="#latest">≪ トップへもどる</a>
       </section>
 

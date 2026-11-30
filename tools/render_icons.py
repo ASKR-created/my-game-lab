@@ -157,4 +157,12 @@ box(-0.3, -0.85, -0.79, 0.3, 0.5, -0.73, (255, 244, 212))
 for y in (0.12, -0.24, -0.6):
     box(-0.13, y, -0.82, 0.13, y + 0.18, -0.79, (40, 20, 16))
 render('omikuji', 0.38, 0.38, size=64)
-print('saved 5 icons')
+# 工事中 (しま模様のコーン)
+box(-1.15, -1.35, -1.15, 1.15, -1.05, 1.15, (235, 105, 20))
+bands = [(255, 120, 20), (250, 250, 245), (255, 120, 20), (250, 250, 245), (255, 120, 20)]
+for i, color in enumerate(bands):
+    r = lambda t: 0.9 - 0.74 * t / len(bands)
+    y = lambda t: -1.05 + 2.5 * t / len(bands)
+    column(r(i), r(i + 1), y(i), y(i + 1), color, sides=10)
+render('construction', 0.5, 0.4)
+print('saved 6 icons')
