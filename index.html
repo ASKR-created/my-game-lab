@@ -187,25 +187,11 @@
       color: #666;
     }
     img.photo { object-fit: cover; }
-    /* 写真の場所に出るマーモット (js/marmot.js) */
-    button.marmot { display: block; position: relative; overflow: hidden; padding: 0; cursor: pointer; background: #8fc4ee url("img/marmot/sky.png") center / 100% 100%; }
-    .marmot img { position: absolute; display: block; image-rendering: pixelated; pointer-events: none; }
-    .marmot .m-rock { left: 0; top: 0; width: 100%; height: 100%; z-index: 2; }
-    .marmot .m-body { left: 19.4%; top: 30%; width: 61.1%; height: 58.3%; z-index: 1; transform: translateY(125%); transition: transform 0.35s steps(6); }
-    .marmot[data-state="stand"] .m-body { transform: none; }
-    .marmot[data-state="scream"] .m-body { transform: none; animation: m-shake 0.12s steps(2) infinite; }
-    /* 歩くときは岩の手前を通って、左へ出ていく */
-    .marmot[data-state="walk"] .m-body { z-index: 3; transform: translate(-135%, 22%); transition: transform 2.3s steps(22); }
-    .marmot[data-state="hidden"] .m-body { transition: none; }
-    .m-voice { position: absolute; left: 50%; top: 7%; z-index: 4; padding: 4px 10px; font-size: 1.35rem; white-space: nowrap; color: #e00000; background: #fff; border: 3px solid #000; border-radius: 50%; transform: translateX(-50%) scale(0); }
-    .marmot[data-state="scream"] .m-voice { transform: translateX(-50%) scale(1); animation: m-voice 0.16s steps(2) infinite; }
-    @keyframes m-shake { 50% { transform: translate(2%, -1%); } }
-    @keyframes m-voice { 50% { transform: translateX(-47%) scale(1.12) rotate(3deg); } }
-    .m-hint { position: absolute; right: 4px; bottom: 3px; z-index: 4; padding: 0 4px; font-size: 0.7rem; color: #fff; background: rgba(0, 0, 0, 0.6); }
-    @media (prefers-reduced-motion: reduce) {
-      .marmot .m-body { transition: none !important; animation: none !important; }
-      .m-voice { animation: none !important; }
-    }
+    /* 写真の場所に出るマーモット (GIFアニメ。押すと声が出る: js/marmot.js) */
+    button.marmot { display: block; position: relative; padding: 0; cursor: pointer; }
+    .marmot img { display: block; width: 100%; height: 100%; }
+    html.retro .marmot img { image-rendering: auto; }
+    .m-hint { position: absolute; right: 4px; bottom: 3px; padding: 0 4px; font-size: 0.7rem; color: #fff; background: rgba(0, 0, 0, 0.6); }
     /* ゲーム一覧 */
     .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
     .game { padding: 6px; background: #c0c0c0; border: 3px outset #e0e0e0; text-align: center; }
@@ -490,10 +476,8 @@
             <!-- 写真を入れるときは、下の button を次の行に置きかえます
             <img class="photo" src="img/photo.jpg" alt="写真の説明">
             -->
-            <button type="button" id="marmot" class="photo marmot" data-state="hidden" aria-label="叫ぶマーモット。押すと声が出ます">
-              <img class="m-body" src="img/marmot/stand.png" alt="">
-              <img class="m-rock" src="img/marmot/rock.png" alt="">
-              <span class="m-voice" aria-hidden="true">アーーーッ！</span>
+            <button type="button" id="marmot" class="photo marmot" aria-label="叫ぶマーモット。押すと声が出ます">
+              <img src="img/marmot/marmot.gif" alt="">
               <span class="m-hint" aria-hidden="true">クリックで声</span>
             </button>
             <div class="profile-text">
