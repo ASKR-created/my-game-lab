@@ -120,6 +120,12 @@
     .meta { color: #555; font-size: 0.85rem; }
     hr { border: 0; height: 6px; margin: 12px 0; background: linear-gradient(90deg, #ff4040, #ffff00, #40ff40, #40c0ff, #d070ff); }
     .entry + .entry { margin-top: 16px; }
+    /* 記事のシリーズ分け */
+    .series { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .series button[aria-pressed="true"] { color: #fff; background: #000080; border-style: inset; }
+    .series-label { display: inline-block; margin-left: 8px; padding: 0 6px; font-size: 0.8rem; color: #fff; background: #1084d0; border: 2px outset #c0c0c0; }
+    .series-label[data-series="blender"] { background: #d96c00; }
+    .series-label[data-series="diary"] { background: #2e8b3d; }
     button { font: inherit; background: #c0c0c0; border: 3px outset #e0e0e0; padding: 4px 12px; cursor: pointer; }
     button:active { border-style: inset; }
     /* カレンダー */
@@ -363,9 +369,11 @@
     <main>
       <section id="blog" class="box page">
         <h2>制作記事</h2>
+        <div id="series" class="series" role="group" aria-label="シリーズで絞り込む"></div>
+        <p id="series-empty" hidden>このシリーズの記事は、まだありません。</p>
         <!-- 新しい記事は、この下の一番上に article を丸ごとコピーして追加します。
              トップ (下の latest) の「最新の記事」と、一番下の UPDATES も書き足します -->
-        <article class="entry">
+        <article class="entry" data-series="diary">
           <p class="meta">2026年11月30日</p>
           <h3>サイトを作りました</h3>
           <p>これからゲーム制作の様子を記事にしていきます。</p>
@@ -535,7 +543,7 @@
         </section>
         <section class="box">
           <h2>最新の記事</h2>
-          <article>
+          <article data-series="diary">
             <p class="meta">2026年11月30日</p>
             <h3>サイトを作りました</h3>
             <p>これからゲーム制作の様子を記事にしていきます。</p>
@@ -732,6 +740,40 @@
       bleedLabel();
     });
     bleedLabel();
+
+    // 記事のシリーズ分け
+    // ★ シリーズを増やすときは、ここに 名前: '表示する文字' を足します。記事は <article data-series="名前"> で指定します
+    const SERIES = { game: 'ゲーム制作', blender: 'Blender', diary: '日記' };
+    const entries = [...document.querySelectorAll('#blog article')];
+    // 日付の横にシリーズ名の札を付ける
+    document.querySelectorAll('#blog article, #latest article').forEach(article => {
+      const key = article.dataset.series, meta = article.querySelector('.meta');
+      if (!SERIES[key] || !meta) return;
+      const label = document.createElement('span');
+      label.className = 'series-label';
+      label.dataset.series = key;
+      label.textContent = SERIES[key];
+      meta.append(label);
+    });
+    function showSeries(selected) {
+      let shown = 0;
+      entries.forEach(article => {
+        article.hidden = selected !== '' && article.dataset.series !== selected;
+        if (!article.hidden) shown++;
+      });
+      $('series-empty').hidden = shown > 0;
+      $('series').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.series === selected));
+    }
+    [['', 'すべて'], ...Object.entries(SERIES)].forEach(([key, name]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.series = key;
+      const count = key ? entries.filter(a => a.dataset.series === key).length : entries.length;
+      button.textContent = `${name} (${count})`;
+      button.addEventListener('click', () => showSeries(key));
+      $('series').append(button);
+    });
+    showSeries('');
 
     // いいね
     // ★ みんなの合計を表示するには、tools/likes-worker.js を設置して、その URL を入れます。
