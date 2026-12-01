@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <!-- このページが通信できる相手は GitHub だけ -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>訪問記録の管理 - MintenboOnline</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 980px; margin: 0 auto; padding: 12px; background: #d4d0c8; color: #0b0b0b; font-family: "Yu Gothic UI", "Meiryo", sans-serif; font-size: 14px; line-height: 1.5; }
+    [hidden] { display: none !important; }
+    h1 { margin: 0 0 10px; font-size: 1.2rem; color: #000080; }
+    h2 { margin: 0 0 10px; font-size: 1rem; }
+    button, input, select { font: inherit; }
+    button { padding: 3px 12px; background: #eee; border: 2px outset #fff; cursor: pointer; }
+    button:active { border-style: inset; }
+    button:disabled { color: #888; cursor: default; }
+    input[type="text"], input[type="password"] { width: 100%; max-width: 420px; padding: 4px 6px; }
+    .card { margin-bottom: 10px; padding: 12px 14px; background: #fcfcfb; border: 2px solid #fff; border-right-color: #808080; border-bottom-color: #808080; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .spacer { flex: 1; }
+    .meta { color: #52514e; font-size: 0.85rem; }
+    #status { min-height: 1.5em; margin: 0 0 6px; color: #000080; }
+    #status.error { color: #c00000; font-weight: bold; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .tiles .card { margin: 0; }
+    .tiles b { display: block; font-size: 2rem; line-height: 1.2; }
+    .plot { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 170px; margin-top: 20px; border-bottom: 1px solid #898781; }
+    .plot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid #e1e0d9; }
+    .slot { position: relative; display: flex; flex: 1 1 0; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
+    .bar { width: 100%; max-width: 24px; background: #2a78d6; border-radius: 4px 4px 0 0; }
+    .slot:hover, .slot:focus { background: rgba(42, 120, 214, 0.12); outline: none; }
+    .slot:focus-visible { outline: 2px solid #000080; }
+    .plot.dense, .axis.dense { gap: 1px; }
+    .peak { font-size: 0.75rem; white-space: nowrap; }
+    .axis { display: flex; gap: 2px; height: 1.6em; color: #52514e; font-size: 0.75rem; }
+    .axis span { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; white-space: nowrap; }
+    #tip { position: fixed; z-index: 2; padding: 3px 8px; background: #0b0b0b; color: #fff; font-size: 0.8rem; pointer-events: none; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .grid .card { margin: 0; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 3px 8px; text-align: left; border-bottom: 1px solid #e1e0d9; }
+    th { color: #52514e; font-weight: bold; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; color: #000080; }
+    #log td { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>📊 訪問記録の管理</h1>
+
+  <form id="login" class="card">
+    <p>記録用の非公開リポジトリと、そのリポジトリを<b>読み取り専用</b>で開けるトークンを入力します。</p>
+    <p><label for="repo">リポジトリ (持ち主/名前)</label><br>
+      <input type="text" id="repo" placeholder="ASKR-created/blog-visits" autocomplete="username" required></p>
+    <p><label for="token">アクセストークン</label><br>
+      <input type="password" id="token" autocomplete="current-password" required></p>
+    <p><label><input type="checkbox" id="remember"> このブラウザにトークンを保存する (自分だけが使うパソコンのみ)</label></p>
+    <button type="submit">記録を開く</button>
+  </form>
+
+  <p id="status" role="status"></p>
+
+  <div id="main" hidden>
+    <div class="row">
+      <label for="range">期間</label>
+      <select id="range">
+        <option value="1">今日</option>
+        <option value="7" selected>最近7日間</option>
+        <option value="30">最近30日間</option>
+        <option value="90">最近90日間</option>
+      </select>
+      <button type="button" id="reload">最新の状態にする</button>
+      <button type="button" id="csv">CSVで保存</button>
+      <span class="spacer"></span>
+      <button type="button" id="logout">閉じる (トークンを消す)</button>
+    </div>
+
+    <div class="tiles">
+      <div class="card">訪問数<b id="n-visits">0</b><span class="meta">30分あくと別の訪問</span></div>
+      <div class="card">訪問した人<b id="n-people">0</b><span class="meta">ブラウザの数</span></div>
+      <div class="card">はじめての人<b id="n-new">0</b><span class="meta">期間内に初訪問</span></div>
+      <div class="card">表示されたページ<b id="n-views">0</b><span class="meta">画面の切り替えも数えます</span></div>
+    </div>
+
+    <section class="card"><h2>時間帯ごとの訪問数 (日本時間)</h2><div id="by-hour"></div></section>
+    <section class="card"><h2>日ごとの訪問数</h2><div id="by-day"></div></section>
+    <section class="card"><h2>曜日ごとの訪問数</h2><div id="by-week"></div></section>
+
+    <div class="grid">
+      <section class="card"><h2>よく見られたページ</h2><div id="t-page"></div></section>
+      <section class="card"><h2>どこから来たか</h2><div id="t-from"></div></section>
+      <section class="card"><h2>端末</h2><div id="t-device"></div></section>
+      <section class="card"><h2>ブラウザ</h2><div id="t-browser"></div></section>
+      <section class="card"><h2>国</h2><div id="t-country"></div></section>
+    </div>
+
+    <section class="card">
+      <h2>最近の記録 (新しい順・100件まで)</h2>
+      <div id="log" class="scroll"></div>
+    </section>
+
+    <p class="card"><label><input type="checkbox" id="notrack"> このブラウザで自分がブログを見ても記録しない</label></p>
+  </div>
+
+  <div id="tip" hidden></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const SAVE_KEY = 'mintenbo-admin';
+    const JST = 9 * 3600 * 1000, DAY = 24 * 3600 * 1000, GAP = 30 * 60 * 1000;
+    const PAGES = { latest: 'トップ', blog: '制作記事', browser: 'ブラウザゲーム一覧', download: 'ダウンロード版', 'game-oreno': '説明ページ「俺の厨房」', 'game-ice': '説明ページ「くるくるアイス店」', 'game:oreno-chuubou': 'ゲーム「俺の厨房」', 'game:ice-cream': 'ゲーム「くるくるアイス店」' };
+    const DEVICES = { pc: 'パソコン', mobile: 'スマホ', tablet: 'タブレット' };
+
+    let auth = null, records = [], shownRecords = [], loading = 0;
+
+    const say = (text, error) => { $('status').textContent = text; $('status').className = error ? 'error' : ''; };
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+    // 日本時間に直した Date (読むときは getUTC〜 を使う)
+    const jst = ms => new Date(ms + JST);
+    const dayKey = ms => jst(ms).toISOString().slice(0, 10);
+    const stamp = ms => jst(ms).toISOString().slice(0, 19).replace('T', ' ');
+    const pageName = p => PAGES[p] || p;
+    const countryName = c => { try { return c ? new Intl.DisplayNames(['ja'], { type: 'region' }).of(c) : '不明'; } catch (e) { return c; } };
+
+    // ───────── GitHub から読み込む ─────────
+    async function api(path, raw) {
+      const response = await fetch(`https://api.github.com/repos/${auth.repo}${path}`, {
+        cache: 'no-store',
+        headers: {
+          Authorization: `Bearer ${auth.token}`,
+          Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+      });
+      if (!response.ok) throw Object.assign(new Error(), { status: response.status });
+      return raw ? response.text() : response.json();
+    }
+
+    function parse(text) {
+      return text.split('\n').flatMap(line => {
+        try {
+          const r = JSON.parse(line);
+          const time = Date.parse(r.t);
+          if (!time || typeof r.v !== 'string' || typeof r.p !== 'string') return [];
+          return [{ time, v: r.v, isNew: r.new === true, p: r.p, r: String(r.r || ''), d: String(r.d || ''), b: String(r.b || ''), c: String(r.c || '') }];
+        } catch (e) { return []; }
+      });
+    }
+
+    async function load() {
+      const run = ++loading; // 読み込み中に期間を変えたら、古い結果は捨てる
+      const days = Number($('range').value);
+      const first = dayKey(Date.now() - (days - 1) * DAY);
+      say('読み込んでいます…');
+      $('reload').disabled = true;
+      try {
+        const info = await api('');
+        if (info.private !== true) throw new Error('このリポジトリは公開されています。GitHub の設定で非公開 (Private) にしてください。');
+        let files = [];
+        try { files = await api('/contents/visits'); } catch (e) { if (e.status !== 404) throw e; }
+        const wanted = files.map(f => f.name).filter(n => /^\d{4}-\d{2}-\d{2}\.jsonl$/.test(n) && n.slice(0, 10) >= first);
+        const result = [];
+        for (let i = 0; i < wanted.length; i += 6) {
+          const texts = await Promise.all(wanted.slice(i, i + 6).map(n => api('/contents/visits/' + n, true)));
+          texts.forEach(t => result.push(...parse(t)));
+        }
+        if (run !== loading) return;
+        records = result.sort((a, b) => a.time - b.time);
+        $('login').hidden = true;
+        $('main').hidden = false;
+        $('token').value = '';
+        draw(days, first);
+        say(records.length ? `${stamp(Date.now())} に読み込みました。` : 'この期間の記録はまだありません。');
+      } catch (e) {
+        if (run !== loading) return;
+        const reason = e.status === 401 ? 'トークンが正しくないか、期限が切れています。'
+          : e.status === 404 ? 'リポジトリが見つかりません。名前と、トークンで選んだリポジトリを確認してください。'
+          : e.status === 403 || e.status === 429 ? 'GitHub に断られました。トークンの権限を確認するか、しばらく待ってください。'
+          : e.status ? `GitHub から読み込めませんでした (${e.status})。`
+          : e.message || '通信に失敗しました。';
+        say(reason, true);
+        if ($('main').hidden) $('login').hidden = false;
+      } finally {
+        if (run === loading) $('reload').disabled = false;
+      }
+    }
+
+    // ───────── 集計と表示 ─────────
+    function toVisits(list) {
+      const lastSeen = new Map(), visits = [];
+      list.forEach(r => {
+        if (!lastSeen.has(r.v) || r.time - lastSeen.get(r.v) > GAP) visits.push(r);
+        lastSeen.set(r.v, r.time);
+      });
+      return visits;
+    }
+
+    function draw(days, first) {
+      shownRecords = records.filter(r => dayKey(r.time) >= first);
+      const visits = toVisits(shownRecords);
+      $('n-visits').textContent = visits.length.toLocaleString();
+      $('n-people').textContent = new Set(shownRecords.map(r => r.v)).size.toLocaleString();
+      $('n-new').textContent = new Set(shownRecords.filter(r => r.isNew).map(r => r.v)).size.toLocaleString();
+      $('n-views').textContent = shownRecords.length.toLocaleString();
+
+      const hours = Array.from({ length: 24 }, (_, h) => ({ label: `${h}時台`, tick: h % 3 ? '' : String(h), value: 0 }));
+      const week = [...'日月火水木金土'].map(w => ({ label: `${w}曜日`, tick: w, value: 0 }));
+      const dates = Array.from({ length: days }, (_, i) => {
+        const key = dayKey(Date.now() - (days - 1 - i) * DAY);
+        const short = `${Number(key.slice(5, 7))}/${Number(key.slice(8))}`;
+        const every = Math.ceil(days / 7);
+        return { key, label: short, tick: (days - 1 - i) % every ? '' : short, value: 0 };
+      });
+      const byDate = new Map(dates.map(d => [d.key, d]));
+      visits.forEach(v => {
+        hours[jst(v.time).getUTCHours()].value++;
+        week[jst(v.time).getUTCDay()].value++;
+        const d = byDate.get(dayKey(v.time));
+        if (d) d.value++;
+      });
+      chart($('by-hour'), '時間帯', hours);
+      chart($('by-day'), '日付', dates);
+      chart($('by-week'), '曜日', week);
+
+      ranking($('t-page'), 'ページ', '表示', shownRecords.map(r => pageName(r.p)));
+      ranking($('t-from'), '来た場所', '訪問', visits.map(v => v.r || '直接・不明'));
+      ranking($('t-device'), '端末', '訪問', visits.map(v => DEVICES[v.d] || '不明'));
+      ranking($('t-browser'), 'ブラウザ', '訪問', visits.map(v => v.b || '不明'));
+      ranking($('t-country'), '国', '訪問', visits.map(v => countryName(v.c)));
+
+      const recent = shownRecords.slice(-100).reverse();
+      $('log').replaceChildren(recent.length ? table(
+        ['日時 (日本時間)', '訪問者', 'ページ', '来た場所', '端末', 'ブラウザ', '国'],
+        recent.map(r => [stamp(r.time), r.v.slice(0, 6) + (r.isNew ? ' (はじめて)' : ''), pageName(r.p), r.r, DEVICES[r.d] || '不明', r.b, countryName(r.c)])
+      ) : el('p', '記録はありません', 'meta'));
+    }
+
+    function table(headers, rows, numeric = []) {
+      const t = el('table'), head = el('tr');
+      headers.forEach((h, i) => head.append(el('th', h, numeric.includes(i) ? 'num' : '')));
+      t.append(head);
+      rows.forEach(row => {
+        const tr = el('tr');
+        row.forEach((v, i) => tr.append(el('td', v, numeric.includes(i) ? 'num' : '')));
+        t.append(tr);
+      });
+      return t;
+    }
+
+    function ranking(box, name, unit, values) {
+      const count = new Map();
+      values.forEach(v => count.set(v, (count.get(v) || 0) + 1));
+      const rows = [...count].sort((a, b) => b[1] - a[1]).slice(0, 10)
+        .map(([k, n]) => [k, n.toLocaleString(), Math.round(n / values.length * 100) + '%']);
+      box.replaceChildren(rows.length ? table([name, unit, '割合'], rows, [1, 2]) : el('p', '記録はありません', 'meta'));
+    }
+
+    function tip(target, text) {
+      const box = target.getBoundingClientRect();
+      const t = $('tip');
+      t.textContent = text;
+      t.hidden = false;
+      t.style.left = Math.max(4, Math.min(innerWidth - t.offsetWidth - 4, box.left + box.width / 2 - t.offsetWidth / 2)) + 'px';
+      t.style.top = Math.max(4, box.top - t.offsetHeight - 4) + 'px';
+    }
+
+    function chart(box, name, items) {
+      const max = Math.max(...items.map(i => i.value));
+      const dense = items.length > 40 ? ' dense' : ''; // 本数が多いときは間隔をつめる
+      const plot = el('div', undefined, 'plot' + dense), axis = el('div', undefined, 'axis' + dense);
+      let labelled = false; // 数字を付けるのは一番多いところだけ
+      items.forEach(item => {
+        const slot = el('div', undefined, 'slot');
+        const text = `${item.label}：${item.value.toLocaleString()}件`;
+        slot.tabIndex = 0;
+        slot.setAttribute('role', 'img');
+        slot.setAttribute('aria-label', text);
+        if (item.value) {
+          if (item.value === max && !labelled) { slot.append(el('span', max.toLocaleString(), 'peak')); labelled = true; }
+          const bar = el('div', undefined, 'bar');
+          bar.style.height = `max(2px, ${item.value / max * 88}%)`;
+          slot.append(bar);
+        }
+        ['pointerenter', 'focus'].forEach(type => slot.addEventListener(type, () => tip(slot, text)));
+        ['pointerleave', 'blur'].forEach(type => slot.addEventListener(type, () => { $('tip').hidden = true; }));
+        plot.append(slot);
+        axis.append(el('span', item.tick));
+      });
+      const details = el('details');
+      details.open = box.querySelector('details')?.open || false;
+      details.append(el('summary', '表で見る'), table([name, '訪問'], items.map(i => [i.label, i.value.toLocaleString()]), [1]));
+      box.replaceChildren(plot, axis, details);
+    }
+
+    // ───────── 操作 ─────────
+    $('login').addEventListener('submit', async event => {
+      event.preventDefault();
+      const repo = $('repo').value.trim(), token = $('token').value.trim();
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say('リポジトリは「持ち主/名前」の形で入力してください。', true);
+      auth = { repo, token };
+      const remember = $('remember').checked;
+      await load();
+      if (!$('main').hidden) {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(remember ? auth : { repo })); } catch (e) {}
+      }
+    });
+    $('range').addEventListener('change', load);
+    $('reload').addEventListener('click', load);
+    $('logout').addEventListener('click', () => {
+      loading++;
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify({ repo: auth.repo })); } catch (e) {}
+      auth = null;
+      records = shownRecords = [];
+      location.reload();
+    });
+    $('csv').addEventListener('click', () => {
+      // 表計算ソフトで式として実行されないように、記号で始まる値には ' を付ける
+      const cell = v => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+      const rows = [['日時(日本時間)', '訪問者ID', 'はじめて', 'ページ', '来た場所', '端末', 'ブラウザ', '国'],
+        ...shownRecords.map(r => [stamp(r.time), r.v, r.isNew ? 'はい' : '', pageName(r.p), r.r, DEVICES[r.d] || r.d, r.b, r.c])];
+      const blob = new Blob(['﻿' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' });
+      const a = el('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `visits-${dayKey(Date.now())}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    addEventListener('scroll', () => { $('tip').hidden = true; });
+
+    try { $('notrack').checked = localStorage.getItem('mintenbo-notrack') === 'on'; } catch (e) {}
+    $('notrack').addEventListener('change', () => {
+      try { localStorage.setItem('mintenbo-notrack', $('notrack').checked ? 'on' : 'off'); }
+      catch (e) { say('このブラウザには設定を保存できません。', true); }
+    });
+
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {}
+    if (saved?.repo) $('repo').value = saved.repo;
+    if (saved?.repo && saved.token) {
+      auth = saved;
+      $('remember').checked = true;
+      $('login').hidden = true;
+      load();
+    }
+  </script>
+</body>
+</html>
