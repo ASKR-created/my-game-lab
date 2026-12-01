@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MintenboOnline</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <meta name="description" content="ゲーム制作の記録と、作ったゲームの公開ページです。">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
   <style>
@@ -256,8 +258,19 @@
     /* ゲームを開いているときは横幅を広げる */
     body:has(.game-page:target .player:not([hidden])) { max-width: 1160px; }
     footer { text-align: center; color: #fff; background: #000080; border: 3px ridge #c0c0c0; font-size: 0.85rem; padding: 4px 0; margin-bottom: 16px; }
+    footer a:link, footer a:visited { color: #ffff66; }
+    footer a:hover { color: #ff0000; }
     @media (max-width: 600px) {
       .frame { grid-template-columns: minmax(0, 1fr); }
+      /* 左の列をほどいて、メニュー → 本文 → カレンダー・占い の順に並べる */
+      .frame > div:first-child { display: contents; }
+      .frame nav { order: 1; }
+      .frame main { order: 2; }
+      .frame aside { order: 3; }
+      /* メニューは2列にして、本文が早く見えるようにする */
+      nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+      .soon-tag { margin-left: 38px; }
+      nav .new { display: block; margin-left: 38px; }
     }
     /* 動く背景 (js/bg.js)。OFF にすると星とハートの壁紙になる */
     #bg { position: fixed; inset: 0; z-index: -1; display: none; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
@@ -469,6 +482,35 @@
         <a class="back" href="#latest">≪ トップへもどる</a>
       </section>
 
+      <section id="about" class="box page">
+        <h2>このサイトについて</h2>
+        <h3>利用条件</h3>
+        <ul>
+          <li>このサイトの文章・画像・ゲームの、無断での転載・再配布・販売はご遠慮ください。</li>
+          <li>素材の権利は、それぞれの権利者にあります。</li>
+          <li>このサイトへのリンクは自由です。</li>
+          <li>ゲームや掲載している情報のご利用は、ご自身の判断と責任でお願いします。</li>
+          <li>内容は、予告なく変更・終了することがあります。</li>
+        </ul>
+        <h3>プライバシー</h3>
+        <p>お名前やメールアドレスなどを入力していただく欄はありません。現在、このサイト独自のアクセス解析は行っていません。</p>
+        <p>次の内容は、お使いの<b>ブラウザの中に保存</b>します。このサイトから外部へは送りません。</p>
+        <ul>
+          <li>訪問回数、その日の占いの結果</li>
+          <li>表示の設定（フィルター、動く背景、にじみ）</li>
+          <li>「いいね！」の状態</li>
+          <li>ゲームの記録や設定</li>
+        </ul>
+        <p>保存した内容は、ブラウザのサイトデータの削除で消せます。</p>
+        <h3>外部のサービス</h3>
+        <ul>
+          <li>文字の表示に Google Fonts を使っています。読み込むときに、IPアドレスなどの接続情報が Google に送られます。</li>
+          <li>このサイトは GitHub Pages で公開しています。アクセスの情報が GitHub に記録されることがあります。</li>
+        </ul>
+        <p class="meta">2026年12月1日 作成</p>
+        <a class="back" href="#latest">≪ トップへもどる</a>
+      </section>
+
       <div id="latest">
         <section class="box">
           <h2>ごあいさつ</h2>
@@ -505,6 +547,7 @@
 
   <footer>
     <p>Copyright &copy; 2026 MintenboOnline All Rights Reserved.</p>
+    <p><a href="#about">このサイトについて（利用条件・プライバシー）</a></p>
   </footer>
 
   <div class="switches">
