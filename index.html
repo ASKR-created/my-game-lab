@@ -647,9 +647,11 @@
     drawCalendar();
 
     // 訪問回数（このブラウザで開いた回数。全体のアクセス数ではありません）
+    // 名前の末尾の数字を変えると、全員の回数が 1 から数え直しになります (一般公開にあわせて 2 にしました)
     try {
-      const n = (Number(localStorage.getItem('mintenbo-visits')) || 0) + 1;
-      localStorage.setItem('mintenbo-visits', n);
+      const n = (Number(localStorage.getItem('mintenbo-visits-2')) || 0) + 1;
+      localStorage.setItem('mintenbo-visits-2', n);
+      localStorage.removeItem('mintenbo-visits'); // 公開前の回数は消す
       $('count').textContent = String(n).padStart(6, '0');
       $('counter').hidden = false;
     } catch (e) {}
