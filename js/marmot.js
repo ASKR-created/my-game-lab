@@ -4,7 +4,7 @@
   if (!button) return;
   const image = button.querySelector('img');
   const GIF = 'img/marmot/marmot.gif', STILL = 'img/marmot/still.png';
-  const SCREAM_AT = 2100, LENGTH = 8140; // tools/render_marmot.py が表示する時間 (ミリ秒)
+  const SCREAM_AT = 800, LENGTH = 3520; // 立ち上がって叫ぶ時刻と、GIF 1周の長さ (ミリ秒)
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   if (still.matches) image.src = STILL;
 
@@ -15,7 +15,7 @@
     try {
       audio ||= new AudioContext();
       audio.resume();
-      const t = audio.currentTime, length = 1.5;
+      const t = audio.currentTime, length = 1.2;
       const voice = audio.createOscillator(), wobble = audio.createOscillator(), depth = audio.createGain();
       const mouth = audio.createBiquadFilter(), volume = audio.createGain();
       voice.type = 'sawtooth';
