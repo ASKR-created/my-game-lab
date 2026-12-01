@@ -120,6 +120,14 @@
     .meta { color: #555; font-size: 0.85rem; }
     hr { border: 0; height: 6px; margin: 12px 0; background: linear-gradient(90deg, #ff4040, #ffff00, #40ff40, #40c0ff, #d070ff); }
     .entry + .entry { margin-top: 16px; }
+    /* 記事の一覧と、記事ごとのページ */
+    h3 a:link, h3 a:visited { color: inherit; }
+    h3 a:hover { color: #ff0000; }
+    .excerpt { overflow: hidden; }
+    .more { font-size: 0.9rem; }
+    .post-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 8px; border-top: 2px dotted #999; }
+    .post-nav a { max-width: 100%; }
+    .post-nav .newer { margin-left: auto; }
     /* 記事のシリーズ分け */
     .series { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .series button[aria-pressed="true"] { color: #fff; background: #000080; border-style: inset; }
@@ -375,8 +383,8 @@
              トップ (下の latest) の「最新の記事」と、一番下の UPDATES も書き足します -->
         <article class="entry" data-series="diary">
           <p class="meta">2026年11月30日</p>
-          <h3>サイトを作りました</h3>
-          <p>これからゲーム制作の様子を記事にしていきます。</p>
+          <h3>ブログはじめました</h3>
+          <p>これから、いろいろな制作記事や日記を書いていきたいと思います。<br>よろしくお願いします！</p>
         </article>
         <a class="back" href="#latest">≪ トップへもどる</a>
       </section>
@@ -545,8 +553,8 @@
           <h2>最新の記事</h2>
           <article data-series="diary">
             <p class="meta">2026年11月30日</p>
-            <h3>サイトを作りました</h3>
-            <p>これからゲーム制作の様子を記事にしていきます。</p>
+            <h3>ブログはじめました</h3>
+            <p>これから、いろいろな制作記事や日記を書いていきたいと思います。<br>よろしくお願いします！</p>
           </article>
         </section>
       </div>
@@ -775,6 +783,81 @@
       $('series').append(button);
     });
     showSeries('');
+
+    // 記事ごとのページ: 一覧は書き出しだけにして、タイトルを押すとその記事のページが開く
+    // 記事は今まで通り「制作記事」の欄に全文を書けば、ページは自動で作られます
+    const EXCERPT = 60; // 一覧に出す書き出しの文字数
+    // 古い記事から順に番号を付けるので、新しい記事を足しても URL は変わらない
+    const sameDay = {}, posts = [];
+    [...entries].reverse().forEach(article => {
+      const meta = article.querySelector('.meta'), head = article.querySelector('h3');
+      if (!meta || !head) return;
+      const date = meta.firstChild.textContent.match(/(\d+)年(\d+)月(\d+)日/);
+      const day = date ? date[1] + date[2].padStart(2, '0') + date[3].padStart(2, '0') : 'post';
+      sameDay[day] = (sameDay[day] || 0) + 1;
+      posts.unshift({ id: `post-${day}-${sameDay[day]}`, article, meta, head, title: head.textContent.trim(), key: meta.firstChild.textContent + head.textContent });
+    });
+    const postLink = (post, text) => {
+      const a = document.createElement('a');
+      a.href = '#' + post.id;
+      a.textContent = text;
+      return a;
+    };
+    posts.forEach((post, i) => {
+      const page = document.createElement('section');
+      page.id = post.id;
+      page.className = 'box page post-page';
+      const heading = document.createElement('h2');
+      heading.textContent = '制作記事';
+      const full = document.createElement('article');
+      if (post.article.dataset.series) full.dataset.series = post.article.dataset.series;
+      full.append(post.meta.cloneNode(true), post.head.cloneNode(true));
+      // 本文は記事のページへ移し、一覧には書き出しを残す
+      const body = [...post.article.childNodes].filter(node => node !== post.meta && node !== post.head);
+      const holder = document.createElement('div');
+      body.forEach(node => holder.append(node.cloneNode(true)));
+      holder.querySelectorAll('br, p, li').forEach(el => el.after(' '));
+      const text = holder.textContent.replace(/\s+/g, ' ').trim();
+      full.append(...body);
+      const excerpt = document.createElement('p');
+      excerpt.className = 'excerpt';
+      excerpt.textContent = text.length > EXCERPT ? text.slice(0, EXCERPT) + '…' : text;
+      const more = document.createElement('p');
+      more.className = 'more';
+      more.append(postLink(post, '続きを読む ≫'));
+      post.article.append(excerpt, more);
+      post.head.replaceChildren(postLink(post, post.title));
+
+      const nav = document.createElement('div');
+      nav.className = 'post-nav';
+      const older = posts[i + 1], newer = posts[i - 1];
+      if (older) nav.append(postLink(older, '≪ 前の記事: ' + older.title));
+      if (newer) {
+        const a = postLink(newer, '次の記事: ' + newer.title + ' ≫');
+        a.className = 'newer';
+        nav.append(a);
+      }
+      const back = document.createElement('a');
+      back.className = 'back';
+      back.href = '#blog';
+      back.textContent = '≪ 記事一覧へもどる';
+      page.append(heading, full);
+      if (nav.children.length) page.append(nav);
+      page.append(back);
+      $('blog').before(page);
+    });
+    // トップの「最新の記事」のタイトルからも、記事のページを開けるようにする
+    document.querySelectorAll('#latest article').forEach(article => {
+      const meta = article.querySelector('.meta'), head = article.querySelector('h3');
+      const post = meta && head && posts.find(x => x.key === meta.firstChild.textContent + head.textContent);
+      if (post) head.replaceChildren(postLink(post, post.title));
+    });
+    // 記事の URL を直接開いたときは、作ったページを表示し直す
+    if (location.hash.startsWith('#post-')) {
+      const hash = location.hash;
+      location.replace('#');
+      location.replace($(hash.slice(1)) ? hash : '#blog');
+    }
 
     // いいね
     // ★ みんなの合計を表示するには、tools/likes-worker.js を設置して、その URL を入れます。
