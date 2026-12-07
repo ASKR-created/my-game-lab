@@ -247,6 +247,20 @@
     .features { width: min(100%, 440px); margin: 14px auto; padding: 8px 12px 8px 32px; background: #e6f4ff; border: 3px double #1084d0; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 12px 0; }
     .actions .like { margin-top: 0; }
+    /* 共有ボタン (紙飛行機) と共有の小ウィンドウ */
+    .share { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; vertical-align: top; }
+    .actions .share { margin-top: 0; }
+    .share svg { width: 20px; height: 20px; fill: #fff; stroke: #222; stroke-width: 1.5; stroke-linejoin: round; }
+    .share svg .fold { fill: none; }
+    .share:hover svg { fill: #7fd0ff; }
+    #share { width: min(94vw, 420px); padding: 4px; color: #000; background: #c0c0c0; border: 4px outset #e0e0e0; }
+    #share::backdrop { background: rgba(0, 0, 40, 0.65); }
+    .share-body { padding: 8px; }
+    #share-url { width: 100%; font: inherit; padding: 4px; border: 3px inset #c0c0c0; }
+    .share-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .share-buttons a { padding: 4px 12px; color: #000; background: #c0c0c0; border: 3px outset #e0e0e0; text-decoration: none; }
+    .share-buttons a:visited { color: #000; }
+    #share-status { min-height: 1.6em; color: #000080; }
     .start { font-size: 1.15rem; }
     .soon {
       display: flex;
@@ -521,6 +535,7 @@
         <h3>外部のサービス</h3>
         <ul>
           <li>文字の表示に Google Fonts を使っています。読み込むときに、IPアドレスなどの接続情報が Google に送られます。</li>
+          <li>共有の小ウィンドウから SNS を選ぶと、そのサービスのページが開きます。選ぶまでは何も送りません。</li>
           <li>このサイトは GitHub Pages で公開しています。アクセスの情報が GitHub に記録されることがあります。</li>
         </ul>
         <p class="meta">2026年12月1日 作成</p>
@@ -587,6 +602,27 @@
     </filter>
   </svg>
   <div id="bleed-layer" aria-hidden="true"></div>
+
+  <dialog id="share" aria-labelledby="share-title">
+    <div class="viewer-head">
+      <span id="share-title"></span>
+      <button type="button" id="share-close" aria-label="閉じる">×</button>
+    </div>
+    <div class="share-body">
+      <input type="text" id="share-url" readonly aria-label="共有するリンク">
+      <div class="share-buttons">
+        <button type="button" id="share-copy">リンクをコピー</button>
+      </div>
+      <p>SNSに投稿する</p>
+      <div class="share-buttons">
+        <a id="share-x" target="_blank" rel="noopener noreferrer">X（旧Twitter）</a>
+        <a id="share-line" target="_blank" rel="noopener noreferrer">LINE</a>
+        <a id="share-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <button type="button" id="share-other">ほかのアプリ</button>
+      </div>
+      <p id="share-status" role="status"></p>
+    </div>
+  </dialog>
 
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-head">
@@ -998,6 +1034,7 @@
   </script>
   <script src="js/bg.js"></script>
   <script src="js/marmot.js"></script>
+  <script src="js/share.js"></script>
   <script src="js/click.js"></script>
 </body>
 </html>
