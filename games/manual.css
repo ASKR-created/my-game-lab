@@ -1,0 +1,56 @@
+/* ゲームの説明書 (レトロな冊子風。画面では本文16px以上、印刷は A5 縦) */
+* { box-sizing: border-box; }
+body { margin: 0; background: #3a3a46; color: #1c1c1c; font-family: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif; font-size: 16px; line-height: 1.8; }
+a { color: #0033cc; }
+.top { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; padding: 10px 16px; }
+.top a { color: #ffff99; }
+.sheet { max-width: 720px; margin: 0 auto 16px; padding: 24px; background: #fffdf4; border: 4px solid #222; }
+.cover { text-align: center; }
+.cover h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1.3; color: var(--key); }
+.cover .kind { margin: 0 0 16px; letter-spacing: 4px; }
+.cover img { width: 100%; max-width: 480px; height: auto; border: 3px solid #222; }
+.cover dl { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 16px; margin: 16px 0 0; text-align: left; }
+.cover dt { font-weight: bold; }
+.cover dd { margin: 0; }
+h2 { margin: 0 0 14px; padding: 6px 12px; font-size: 1.25rem; color: #fff; background: var(--key); border: 2px solid #222; }
+h2 span { display: inline-block; min-width: 1.8em; margin-right: 8px; text-align: center; color: #222; background: #fff; }
+h3 { margin: 18px 0 8px; padding-left: 8px; font-size: 1.05rem; border-left: 8px solid var(--key); }
+.toc ol { margin: 0; padding-left: 1.6em; }
+.toc li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 2px solid #222; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #eee7d0; }
+td:first-child { width: 36%; font-weight: bold; }
+ol.flow { padding-left: 1.6em; }
+/* 画面の図: 番号は画像の外の余白に置き、画面を隠さない */
+.screen { position: relative; margin: 0; padding: 36px; border: 3px solid #222; background: #e9e4d2; }
+.screen img { display: block; width: 100%; height: auto; border: 2px solid #222; }
+.pin, .legend li::before { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; background: var(--key); border: 2px solid #222; font-weight: bold; font-size: 0.85rem; line-height: 1; }
+.pin { position: absolute; }
+.pin.t { top: 5px; transform: translateX(-50%); }
+.pin.b { bottom: 5px; transform: translateX(-50%); }
+.pin.l { left: 5px; transform: translateY(-50%); }
+.pin.r { right: 5px; transform: translateY(-50%); }
+.area { position: absolute; inset: 36px; pointer-events: none; }
+.area .t { top: -31px; } .area .b { bottom: -31px; } .area .l { left: -31px; } .area .r { right: -31px; }
+.legend { list-style: none; counter-reset: pin; margin: 12px 0 0; padding: 0; }
+.legend li { counter-increment: pin; position: relative; padding-left: 36px; margin: 8px 0; }
+.legend li::before { content: counter(pin); position: absolute; left: 0; top: 1px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border: 2px solid #222; }
+.shots figcaption { font-size: 0.85rem; text-align: center; }
+.page-no { margin: 16px 0 0; text-align: right; font-size: 0.85rem; color: #555; }
+@media (max-width: 520px) {
+  .sheet { padding: 14px; border-width: 3px; }
+  .shots { grid-template-columns: minmax(0, 1fr); }
+}
+@page { size: A5 portrait; margin: 12mm; }
+@media print {
+  body { background: #fff; font-size: 10.5pt; line-height: 1.6; }
+  .top { display: none; }
+  .sheet { max-width: none; margin: 0; padding: 0; border: 0; break-after: page; }
+  h2, h3 { break-after: avoid; }
+  .screen, table, .shots figure { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

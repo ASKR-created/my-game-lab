@@ -247,6 +247,7 @@
     .features { width: min(100%, 440px); margin: 14px auto; padding: 8px 12px 8px 32px; background: #e6f4ff; border: 3px double #1084d0; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 12px 0; }
     .actions .like { margin-top: 0; }
+    .manual-link { display: block; width: fit-content; margin: 12px auto; padding: 4px 16px; background: #fff; border: 3px double #000080; }
     /* 共有ボタン (紙飛行機) と共有の小ウィンドウ */
     .share { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; vertical-align: top; }
     .actions .share { margin-top: 0; }
@@ -640,6 +641,7 @@
   <script>
     // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
     const UPDATES = [
+      ['2026-12-24', 'ゲームの説明書を公開しました'],
       ['2026-12-01', 'ブラウザゲーム「くるくるアイス店 3D」を公開しました'],
       ['2026-12-01', 'ブラウザゲーム「俺の厨房 体験版」を公開しました'],
       ['2026-11-30', 'ブラウザゲーム「俺の厨房」を公開しました'],
@@ -1035,6 +1037,7 @@
   <script src="js/bg.js"></script>
   <script src="js/marmot.js"></script>
   <script src="js/share.js"></script>
+  <script src="js/manual-link.js"></script>
   <script src="js/click.js"></script>
 </body>
 </html>
