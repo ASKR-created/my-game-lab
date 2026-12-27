@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO:start -->
+  <title>懐かしのゲームといえば？｜MintenboOnline</title>
+  <meta name="description" content="初代『クラッシュ・バンディクー』のダイヤを全部集めた思い出。クリアしたステージに戻ると新しい道が開く楽しさと、自分でも作ってみたいゲームについて書きました。">
+  <link rel="canonical" href="https://askr-created.github.io/my-game-lab/blog/20261226-1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://askr-created.github.io/my-game-lab/blog/20261226-1.html">
+  <meta property="og:title" content="懐かしのゲームといえば？｜MintenboOnline">
+  <meta property="og:description" content="初代『クラッシュ・バンディクー』のダイヤを全部集めた思い出。クリアしたステージに戻ると新しい道が開く楽しさと、自分でも作ってみたいゲームについて書きました。">
+  <meta property="og:site_name" content="MintenboOnline">
+  <meta property="og:locale" content="ja_JP">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://askr-created.github.io/my-game-lab/blog/20261226-1.html","description":"初代『クラッシュ・バンディクー』のダイヤを全部集めた思い出。クリアしたステージに戻ると新しい道が開く楽しさと、自分でも作ってみたいゲームについて書きました。","inLanguage":"ja","headline":"懐かしのゲームといえば？","datePublished":"2026-12-26","mainEntityOfPage":"https://askr-created.github.io/my-game-lab/blog/20261226-1.html","isPartOf":{"@type":"Blog","name":"MintenboOnline","url":"https://askr-created.github.io/my-game-lab/"}}</script>
+  <!-- SEO:end -->
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    /* サイト全体で使うドット文字 */
+    :root { --retro-font: "DotGothic16", "MS Gothic", "ＭＳ ゴシック", monospace; }
+    /* 2000年代風の敷き詰め壁紙 (星とハート) */
+    html {
+      background: #bfe6ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='%23fff27a' stroke='%23ffb000' d='M20 8l3.5 8 8.5.8-6.5 5.7 2 8.5-7.5-4.5-7.5 4.5 2-8.5L8 16.800l8.500-.8z'/%3E%3Cpath fill='%23ffb3d1' d='M60 66c-14-9-12-20-5-20 3 0 5 3 5 4 0-1 2-4 5-4 7 0 9 11-5 20z'/%3E%3Ccircle cx='62' cy='16' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='60' r='4' fill='%23fff'/%3E%3C/svg%3E") repeat;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 860px;
+      padding: 12px;
+      color: #000;
+      font-family: var(--retro-font);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a:link { color: #0000ee; }
+    a:visited { color: #551a8b; }
+    a:hover { color: #ff0000; background: #ffff99; }
+    p { margin: 6px 0; }
+    h1, h2, h3, h4, b, th { font-synthesis: none; }
+    header {
+      text-align: center;
+      background: #000080;
+      border: 6px ridge #c0c0c0;
+      padding: 14px 8px;
+    }
+    /* チープな3Dタイトル: 虹色の表面の下に、同じ文字の影を重ねて厚みを出し、左右に首をふる */
+    header { perspective: 500px; }
+    h1 {
+      display: inline-block;
+      position: relative;
+      margin: 4px 0 14px;
+      font-family: var(--retro-font);
+      font-size: clamp(1.9rem, 9vw, 3.6rem);
+      line-height: 1.2;
+      animation: swing 3.2s steps(16) infinite alternate;
+    }
+    h1 span {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff, #ffff33 30%, #ff9900 55%, #ff2a00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: #00c8c8;
+      text-shadow:
+        1px 1px 0 #00b4b4, 2px 2px 0 #00a0a0, 3px 3px 0 #008c8c, 4px 4px 0 #007878,
+        5px 5px 0 #006464, 6px 6px 0 #005050, 7px 7px 0 #003c3c, 8px 8px 0 #002828,
+        12px 12px 2px rgba(0, 0, 0, 0.6);
+    }
+    @keyframes swing {
+      from { transform: rotateY(-24deg) rotateX(8deg); }
+      to { transform: rotateY(24deg) rotateX(8deg); }
+    }
+    header p { color: #ffff66; }
+    /* 流れる文字 */
+    .ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      margin: 8px 0;
+      padding: 4px 0;
+      background: #000;
+      color: #00ff66;
+      border: 3px inset #c0c0c0;
+    }
+    .ticker span { display: inline-block; padding-left: 100%; animation: flow 18s linear infinite; }
+    .ticker:hover span { animation-play-state: paused; }
+    @keyframes flow { to { transform: translateX(-100%); } }
+    .counter { width: fit-content; margin: 8px auto; padding: 2px 10px; color: #fff; background: #000080; border: 3px ridge #c0c0c0; }
+    .counter b {
+      display: inline-block;
+      background: #000;
+      color: #33ff33;
+      border: 2px inset #888;
+      padding: 0 6px;
+      font-family: var(--retro-font);
+      letter-spacing: 3px;
+    }
+    .frame { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px; align-items: start; }
+    .box { background: #fffff0; border: 4px outset #c0c0c0; padding: 10px 12px; margin-bottom: 8px; }
+    h2 {
+      margin: 0 0 10px;
+      padding: 3px 8px;
+      font-size: 1.1rem;
+      color: #fff;
+      background: linear-gradient(90deg, #000080, #1084d0);
+    }
+    h3 { margin: 8px 0 2px; font-size: 1.05rem; color: #990000; border-bottom: 2px dotted #990000; }
+    nav ul { list-style: none; margin: 0; padding: 0; }
+    nav li { margin: 6px 0; }
+    /* 工事中のしま模様 */
+    .stripe { height: 14px; margin: 8px 0; background: repeating-linear-gradient(45deg, #ffd800 0 12px, #000 12px 24px); }
+    .soon-tag { display: block; width: fit-content; margin: 2px 0 0 38px; padding: 0 6px; font-size: 0.75rem; color: #000; background: #ffd800; border: 2px solid #000; }
+    .soon-big { margin: 4px 0; font-size: 2rem; color: #e00000; text-align: center; letter-spacing: 6px; }
+    .icon { width: 32px; height: 32px; margin-right: 6px; vertical-align: middle; }
+    .new { color: #ff0000; font-size: 0.75rem; font-weight: bold; animation: blink 1.2s steps(2, start) infinite; }
+    @keyframes blink { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker span { animation: none; padding-left: 8px; white-space: normal; }
+      .ticker { white-space: normal; }
+      .new { animation: none; }
+      h1 { animation: none; transform: rotateY(-14deg) rotateX(8deg); }
+    }
+    .meta { color: #555; font-size: 0.85rem; }
+    hr { border: 0; height: 6px; margin: 12px 0; background: linear-gradient(90deg, #ff4040, #ffff00, #40ff40, #40c0ff, #d070ff); }
+    .entry + .entry { margin-top: 16px; }
+    /* 記事の一覧と、記事ごとのページ */
+    h3 a:link, h3 a:visited { color: inherit; }
+    h3 a:hover { color: #ff0000; }
+    .excerpt { overflow: hidden; }
+    .more { font-size: 0.9rem; }
+    .post-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 8px; border-top: 2px dotted #999; }
+    .post-nav a { max-width: 100%; }
+    .post-nav .newer { margin-left: auto; }
+    /* 記事のシリーズ分け */
+    .series { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .series button[aria-pressed="true"] { color: #fff; background: #000080; border-style: inset; }
+    .series-label { display: inline-block; margin-left: 8px; padding: 0 6px; font-size: 0.8rem; color: #fff; background: #1084d0; border: 2px outset #c0c0c0; }
+    .series-label[data-series="blender"] { background: #d96c00; }
+    .series-label[data-series="diary"] { background: #2e8b3d; }
+    button { font: inherit; background: #c0c0c0; border: 3px outset #e0e0e0; padding: 4px 12px; cursor: pointer; }
+    button:active { border-style: inset; }
+    /* カレンダー */
+    .cal-head { display: flex; justify-content: space-between; align-items: center; }
+    .cal-head button { padding: 0 6px; }
+    #cal { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: 0.85rem; background: #fff; }
+    #cal th, #cal td { border: 1px solid #999; padding: 0; height: 26px; }
+    #cal th { background: #dde; }
+    #cal .sun { color: #d00000; }
+    #cal .sat { color: #0040d0; }
+    #cal .today { background: #ffff99; }
+    #cal .updated span {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 18px;
+      border: 2px solid #ff0000;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+    /* 今日の占い */
+    .fortune { text-align: center; }
+    .fortune h2 { text-align: left; }
+    .fortune p { margin: 4px 0; }
+    #luck { font-size: 1.8rem; font-weight: bold; color: #e00000; }
+    #result { background: #fff; border: 3px inset #c0c0c0; padding: 6px; }
+    /* おみくじのアニメーション: 箱を振る → 結果が回りながら飛び出す → 星が散る */
+    #box { display: block; width: 96px; margin: 10px auto; transform-origin: 50% 70%; image-rendering: pixelated; }
+    #box[hidden] { display: none; }
+    #box.shaking { animation: shake 0.25s linear infinite; }
+    @keyframes shake {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      25% { transform: translateY(-8px) rotate(-18deg); }
+      75% { transform: translateY(-3px) rotate(18deg); }
+    }
+    #result { position: relative; }
+    #result.reveal { animation: pop 0.5s ease-out; }
+    #result.reveal #luck { animation: flash 0.3s steps(2, start) 4; }
+    @keyframes pop {
+      0% { transform: scale(0.2) rotate(-180deg); opacity: 0; }
+      70% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+      100% { transform: none; }
+    }
+    @keyframes flash { 50% { color: #ffb000; } }
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 24px;
+      color: #ffb000;
+      pointer-events: none;
+      animation: fly 0.9s ease-out forwards;
+    }
+    @keyframes fly { to { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; } }
+    /* ごあいさつ: 左に写真、右に文章 (狭い画面では縦に並ぶ) */
+    .profile { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+    .profile-text { flex: 1 1 220px; }
+    .photo {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 240px);
+      aspect-ratio: 3 / 4;
+      margin: 0;
+      background: #e8e8e8;
+      border: 6px ridge #c0c0c0;
+      color: #666;
+    }
+    img.photo { object-fit: cover; }
+    /* 写真の場所に出るマーモット (GIFアニメ。押すと声が出る: js/marmot.js) */
+    button.marmot { display: block; position: relative; padding: 0; cursor: pointer; }
+    .marmot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    html.retro .marmot img { image-rendering: auto; }
+    .m-hint { position: absolute; right: 4px; bottom: 3px; padding: 0 4px; font-size: 0.7rem; color: #fff; background: rgba(0, 0, 0, 0.6); }
+    /* ゲーム一覧 */
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .game { padding: 6px; background: #c0c0c0; border: 3px outset #e0e0e0; text-align: center; }
+    .game a { display: block; }
+    .game img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+    /* パッケージ画像は文字がつぶれないようになめらかに縮小する */
+    html.retro img.package, img.package { image-rendering: auto; }
+    /* いいねボタン */
+    .like { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
+    .like svg { width: 20px; height: 20px; fill: #fff; stroke: #222; stroke-width: 1.5; stroke-linejoin: round; }
+    .like[aria-pressed="true"] { background: #ffff99; border-style: inset; color: #c00000; }
+    .like[aria-pressed="true"] svg { fill: #ffb000; }
+    /* プレイ画像 (5枚横並び) */
+    .shots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 14px 0 0; }
+    .shots a { display: flex; align-items: center; background: #000; border: 3px outset #c0c0c0; }
+    .shots img { display: block; width: 100%; height: auto; }
+    html.retro .shots img { image-rendering: auto; }
+    .shots-note { text-align: center; }
+    /* プレイ画像を大きく表示する小ウィンドウ */
+    #viewer { width: min(94vw, 720px); max-height: 94vh; overflow-x: hidden; padding: 4px; color: #000; background: #c0c0c0; border: 4px outset #e0e0e0; }
+    #viewer::backdrop { background: rgba(0, 0, 40, 0.65); }
+    .viewer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 4px 2px 8px; color: #fff; background: linear-gradient(90deg, #000080, #1084d0); }
+    .viewer-head button { padding: 0 8px; }
+    #viewer-image { display: block; width: auto; max-width: 100%; max-height: 55vh; margin: 4px auto; background: #000; }
+    html.retro #viewer-image { image-rendering: auto; }
+    .viewer-nav { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 2px; }
+    .viewer-nav button { min-width: 64px; font-size: 1.2rem; }
+    /* いいねの数と、人気の札 */
+    .like b { min-width: 1.5em; font-weight: normal; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+    .badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px 1px 4px; font-size: 0.85rem; color: #000; background: #ffd800; border: 2px solid #000; }
+    .badge.rising { color: #fff; background: #e02020; }
+    .badge img { width: 28px; height: 28px; margin: 0; }
+    .game .badge img { display: inline-block; width: 28px; margin: 0; }
+    /* ゲームの説明ページ */
+    .game-page > .package { display: block; width: min(100%, 440px); height: auto; margin: 8px auto; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35); }
+    .features { width: min(100%, 440px); margin: 14px auto; padding: 8px 12px 8px 32px; background: #e6f4ff; border: 3px double #1084d0; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 12px 0; }
+    .actions .like { margin-top: 0; }
+    .manual-link { display: block; width: fit-content; margin: 12px auto; padding: 4px 16px; background: #fff; border: 3px double #000080; }
+    /* 共有ボタン (紙飛行機) と共有の小ウィンドウ */
+    .share { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; vertical-align: top; }
+    .actions .share { margin-top: 0; }
+    .share svg { width: 20px; height: 20px; fill: #fff; stroke: #222; stroke-width: 1.5; stroke-linejoin: round; }
+    .share svg .fold { fill: none; }
+    .share:hover svg { fill: #7fd0ff; }
+    #share { width: min(94vw, 420px); padding: 4px; color: #000; background: #c0c0c0; border: 4px outset #e0e0e0; }
+    #share::backdrop { background: rgba(0, 0, 40, 0.65); }
+    .share-body { padding: 8px; }
+    #share-url { width: 100%; font: inherit; padding: 4px; border: 3px inset #c0c0c0; }
+    .share-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .share-buttons a { padding: 4px 12px; color: #000; background: #c0c0c0; border: 3px outset #e0e0e0; text-decoration: none; }
+    .share-buttons a:visited { color: #000; }
+    #share-status { min-height: 1.6em; color: #000080; }
+    .start { font-size: 1.15rem; }
+    .soon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      border: 3px dashed #999;
+      color: #777;
+    }
+    .player[hidden] { display: none; }
+    .player {
+      margin: 12px auto;
+      background: #000;
+      border: 4px inset #c0c0c0;
+    }
+    .player iframe { display: block; width: 100%; height: 100%; border: 0; }
+    /* メニューで選んだ画面だけを表示する。何も選んでいないときはトップ */
+    .page { display: none; }
+    .page:target { display: block; }
+    #latest { display: block; }
+    main:has(.page:target) #latest { display: none; }
+    .back { display: inline-block; margin-top: 12px; }
+    /* ゲームを開いているときは横幅を広げる */
+    body:has(.game-page:target .player:not([hidden])) { max-width: 1160px; }
+    footer { text-align: center; color: #fff; background: #000080; border: 3px ridge #c0c0c0; font-size: 0.85rem; padding: 4px 0; margin-bottom: 16px; }
+    footer a:link, footer a:visited { color: #ffff66; }
+    footer a:hover { color: #ff0000; }
+    @media (max-width: 600px) {
+      .frame { grid-template-columns: minmax(0, 1fr); }
+      /* 左の列をほどいて、メニュー → 本文 → カレンダー・占い の順に並べる */
+      .frame > div:first-child { display: contents; }
+      .frame nav { order: 1; }
+      .frame main { order: 2; }
+      .frame aside { order: 3; }
+      /* メニューは2列にして、本文が早く見えるようにする */
+      nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+      .soon-tag { margin-left: 38px; }
+      nav .new { display: block; margin-left: 38px; }
+    }
+    /* 動く背景 (js/bg.js)。OFF にすると星とハートの壁紙になる */
+    #bg { position: fixed; inset: 0; z-index: -1; display: none; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+    html.movingbg { background: #01020d; }
+    html.movingbg #bg { display: block; }
+    .switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+    .switches .filter-switch { margin: 0; }
+    /* にじみ: ブラウン管テレビのような色ずれと、ぼやけをページ全体にかける */
+    #bleed-layer { display: none; position: fixed; inset: 0; z-index: 11; pointer-events: none; }
+    html.bleed #bleed-layer { display: block; -webkit-backdrop-filter: blur(0.6px); backdrop-filter: blur(0.6px); }
+    /* 色ずれは、対応しているブラウザ (Chrome / Edge) だけにかかる */
+    @supports (backdrop-filter: url(#bleed)) { html.bleed #bleed-layer { backdrop-filter: url(#bleed); } }
+    /* ゲーム中は、操作しやすいように外す */
+    html.bleed body:has(.player iframe) #bleed-layer { display: none; }
+    /* 2000年代画質フィルター: 大きめの表示・色の網目・走査線 */
+    html.retro img { image-rendering: pixelated; }
+    /* 当時の 800×600 画面のように、広い画面では全体を拡大する */
+    @media (min-width: 1200px) { html.retro body { zoom: 1.25; } }
+    @media (min-width: 1700px) { html.retro body { zoom: 1.6; } }
+    html.retro::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none; /* クリックはそのまま下に届く */
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px),
+        repeating-conic-gradient(rgba(0, 0, 0, 0.07) 0 25%, rgba(255, 255, 255, 0.05) 0 50%) 0 0 / 4px 4px;
+    }
+    .filter-switch { display: block; margin: 0 auto 16px; font-size: 0.85rem; }
+      .download-list { list-style:none; margin:12px 0; padding:0; container-type:inline-size; }
+    .download-list > li { display:grid; grid-template-columns:34% minmax(0,1fr); gap:6px 14px; padding:14px 0; border-bottom:1px dashed #8796ad; align-items:start; }
+    .download-thumb { grid-row:1 / 3; border:2px solid #172545; background:#08091b; display:block; }
+    .download-thumb img { display:block; width:100%; height:auto; }
+    .download-list h3 { font:bold 17px/1.35 Arial,sans-serif; margin:0 0 3px; padding:0; background:none; border:0; }
+    .download-list small { display:block; font-size:13px; color:#36496b; }
+    .download-list p { margin:0; font-size:14px; line-height:1.55; }
+    .download-actions { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin-top:7px; font-size:14px; }
+    .download-status { display:inline-block; color:white!important; background:#102347; padding:4px 9px; border:2px outset #86e5ff; font-weight:bold; text-decoration:none; }
+    @container (max-width:450px) {
+      .download-list > li { grid-template-columns:36% minmax(0,1fr); gap:9px; }
+      .download-thumb { grid-row:1; align-self:center; }
+      .download-list h3 { font-size:15px; }
+      .download-info { grid-column:1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // 画面が出る前に、前回のフィルター設定を反映する (初めての人はオン)
+    let retro = true;
+    try { retro = localStorage.getItem('mintenbo-retro') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('retro', retro);
+    let moving = true;
+    try { moving = localStorage.getItem('mintenbo-bg') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('movingbg', moving);
+    let bleed = true;
+    try { bleed = localStorage.getItem('mintenbo-bleed') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('bleed', bleed);
+  </script>
+  <header>
+    <h1 data-text="MintenboOnline"><span>MintenboOnline</span></h1>
+    <p>～ ゲーム制作の記録と、作ったゲームを公開するサイト ～</p>
+  </header>
+
+  <div class="ticker"><span>☆★☆ ようこそ MintenboOnline へ！ ブラウザゲーム「俺の厨房 体験版」「くるくるアイス店 3D」公開中！ ゆっくりしていってね ☆★☆</span></div>
+
+  <p class="counter" id="counter" hidden>あなたは <b id="count"></b> 回目の訪問です</p>
+
+  <div class="frame">
+    <div>
+      <nav class="box" aria-label="メニュー">
+        <h2>MENU</h2>
+        <ul>
+          <li><img class="icon" src="../img/icon_home.png" alt=""><a href="../index.html#latest">トップ</a></li>
+          <li><img class="icon" src="../img/icon_blog.png" alt=""><a href="../index.html#blog">制作記事</a></li>
+          <li><img class="icon" src="../img/icon_game.png" alt=""><a href="../index.html#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
+          <li><img class="icon" src="../img/icon_download.png" alt=""><a href="../index.html#download">ダウンロード版</a></li>
+        </ul>
+      </nav>
+      <aside class="box" aria-label="更新カレンダー">
+        <h2>更新カレンダー</h2>
+        <div class="cal-head">
+          <button type="button" id="prev" aria-label="前の月">≪</button>
+          <b id="month"></b>
+          <button type="button" id="next" aria-label="次の月">≫</button>
+        </div>
+        <table id="cal"></table>
+        <p class="meta">○＝更新した日</p>
+      </aside>
+      <aside class="box fortune" aria-label="今日の占い">
+        <h2>今日の占い</h2>
+        <img id="box" src="../img/icon_omikuji.png" alt="">
+        <button type="button" id="draw">おみくじを引く</button>
+        <div id="result" aria-live="polite" hidden>
+          <p id="luck"></p>
+          <p id="word"></p>
+          <p>ラッキーアイテム<br><b id="item"></b></p>
+        </div>
+        <button type="button" id="replay" hidden>もう一度アニメを見る</button>
+        <p class="meta">1日1回のお遊びです</p>
+      </aside>
+    </div>
+
+    <main>
+      <section class="box post-page">
+        <h2>制作記事</h2>
+        <article data-series="diary">
+          <p class="meta"><time datetime="2026-12-26">2026年12月26日</time><span class="series-label" data-series="diary">日記</span></p>
+          <h3>懐かしのゲームといえば？</h3>
+          <p>懐かしのゲームといえば、どんなゲームが思い浮かびますか？</p>
+          <p>自分は2Dゲームも好きだけど、特に好きだったのは3Dゲーム。<br>キャラクターを動かして、いろんなところを探索するのが楽しかったなあ。</p>
+          <p>「あの山の向こうには何があるんだろう？」<br>「ここ、もしかして登れるんじゃない？」</p>
+          <p>そんなことを考えながら、あちこち寄り道するのが好きでした。</p>
+          <p>中でも好きだったのが『クラッシュ・バンディクー』。<br>初代は難しかったなぁ。それでも頑張って、ダイヤも全部集めました！</p>
+          <p>カラーダイヤを手に入れてから、一度クリアしたステージにもう一度行ってみると、前は乗れなかったダイヤの足場に乗れるようになってるんですよね。</p>
+          <p><strong>「えっ、ここから先に行けるの！？」</strong></p>
+          <p>もうクリアしたはずのステージに、まだ知らない道がある。あれがよかったなぁ。</p>
+          <p>ステージは難しくても、ストーリーはシンプルで、すんなり入り込めたんですよね。そういうところも親しみやすくて好きでした。</p>
+          <p>昔遊んだゲームの、あの楽しさを自分でも再現してみたいなぁ。<br>自分で作るなら、ストーリーはシンプルで、操作は直感でわかるのがいいな。</p>
+          <p>一度通った場所に戻ってくると、今度は違う道に進める。そんな仕掛け、作ってみたいです。</p>
+        </article>
+        <div class="post-nav"><a class="" href="20261130-1.html">≪ 前の記事: ブログはじめました</a></div>
+        <a class="back" href="../index.html#blog">≪ 記事一覧へもどる</a>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>Copyright &copy; 2026 MintenboOnline All Rights Reserved.</p>
+    <p><a href="../index.html#about">このサイトについて（利用条件・プライバシー）</a></p>
+  </footer>
+
+  <div class="switches">
+    <button type="button" id="retro" class="filter-switch"></button>
+    <button type="button" id="movingbg" class="filter-switch"></button>
+    <button type="button" id="bleed-switch" class="filter-switch"></button>
+    <button type="button" id="sound" class="filter-switch"></button>
+  </div>
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <!-- 赤を右、青を左に少しずらしてから、横長にぼかす (数を大きくすると強くなる) -->
+    <filter id="bleed" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="r" dx="0.9" result="r2"/>
+      <feOffset in="b" dx="-0.7" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen" result="rgb"/>
+      <feGaussianBlur in="rgb" stdDeviation="0.6 0.3"/>
+    </filter>
+  </svg>
+  <div id="bleed-layer" aria-hidden="true"></div>
+
+  <script>
+    // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
+    const UPDATES = [
+      ['2026-12-27', '「NEON OVERDRIVE（夜間疾走）」Windows体験版 v73.1 の配布を開始しました'],
+      ['2026-12-26', '記事「懐かしのゲームといえば？」を追加しました'],
+      ['2026-12-24', 'ゲームの説明書を公開しました'],
+      ['2026-12-01', 'ブラウザゲーム「くるくるアイス店 3D」を公開しました'],
+      ['2026-12-01', 'ブラウザゲーム「俺の厨房 体験版」を公開しました'],
+      ['2026-11-30', 'ブラウザゲーム「俺の厨房」を公開しました'],
+      ['2026-11-30', 'サイトを開設しました'],
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    UPDATES.forEach(([date, text]) => {
+      const p = document.createElement('p');
+      p.textContent = date.replaceAll('-', '/') + '　' + text;
+      $('history')?.append(p);
+    });
+
+    const updated = new Set(UPDATES.map(u => u[0]));
+    const key = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const now = new Date();
+    let shown = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    function drawCalendar() {
+      const y = shown.getFullYear(), m = shown.getMonth();
+      $('month').textContent = `${y}年${m + 1}月`;
+      const color = i => i === 0 ? 'sun' : i === 6 ? 'sat' : '';
+      let html = '<tr>' + [...'日月火水木金土'].map((w, i) => `<th class="${color(i)}">${w}</th>`).join('') + '</tr><tr>';
+      let col = shown.getDay();
+      html += '<td></td>'.repeat(col);
+      const days = new Date(y, m + 1, 0).getDate();
+      for (let d = 1; d <= days; d++) {
+        const k = key(y, m, d);
+        const cls = [color(col)];
+        if (k === key(now.getFullYear(), now.getMonth(), now.getDate())) cls.push('today');
+        if (updated.has(k)) cls.push('updated');
+        html += `<td class="${cls.join(' ')}"${updated.has(k) ? ' title="更新しました"' : ''}><span>${d}</span></td>`;
+        if (++col === 7 && d < days) { html += '</tr><tr>'; col = 0; }
+      }
+      if (col < 7) html += '<td></td>'.repeat(7 - col);
+      $('cal').innerHTML = html + '</tr>';
+    }
+    $('prev').addEventListener('click', () => { shown.setMonth(shown.getMonth() - 1); drawCalendar(); });
+    $('next').addEventListener('click', () => { shown.setMonth(shown.getMonth() + 1); drawCalendar(); });
+    drawCalendar();
+
+    // 訪問回数（このブラウザで開いた回数。全体のアクセス数ではありません）
+    // 名前の末尾の数字を変えると、全員の回数が 1 から数え直しになります (一般公開にあわせて 2 にしました)
+    try {
+      const n = (Number(localStorage.getItem('mintenbo-visits-2')) || 0) + 1;
+      localStorage.setItem('mintenbo-visits-2', n);
+      localStorage.removeItem('mintenbo-visits'); // 公開前の回数は消す
+      $('count').textContent = String(n).padStart(6, '0');
+      $('counter').hidden = false;
+    } catch (e) {}
+
+    // 今日の占い: 引いた結果はその日のあいだ同じ (このブラウザに保存)
+    const FORTUNES = [
+      ['大吉', '新しいアイデアがひらめきそう！'],
+      ['中吉', '作業がすいすい進む一日です。'],
+      ['小吉', 'こまめな保存が吉。'],
+      ['吉', 'ゲームで一息つくと良いことが。'],
+      ['末吉', 'あせらず一歩ずつ進みましょう。'],
+      ['凶', 'バグに注意。早めに休むのも大切です。'],
+    ];
+    const ITEMS = ['フロッピーディスク', '提灯', 'ラーメン', 'ドット絵', 'ゲームパッド', '星のシール', 'ねぎ', 'MD (ミニディスク)'];
+    const today = key(now.getFullYear(), now.getMonth(), now.getDate());
+    const pick = list => Math.floor(Math.random() * list.length);
+    function showFortune(f) {
+      $('luck').textContent = FORTUNES[f.luck][0];
+      $('word').textContent = FORTUNES[f.luck][1];
+      $('item').textContent = ITEMS[f.item];
+      $('result').hidden = false;
+      $('draw').hidden = true;
+      $('box').setAttribute('hidden', '');
+      $('replay').hidden = false;
+      shownFortune = f;
+    }
+    let shownFortune = null;
+    // 箱を振ってから結果を出す
+    function animateFortune(f) {
+      $('result').hidden = true;
+      $('result').classList.remove('reveal');
+      $('replay').hidden = true;
+      $('box').removeAttribute('hidden');
+      $('box').classList.add('shaking');
+      setTimeout(() => {
+        $('box').classList.remove('shaking');
+        showFortune(f);
+        $('result').classList.add('reveal');
+        sparkle();
+      }, 1400);
+    }
+    // ボタンを押して見るので、「動きを減らす」設定でも再生する
+    $('replay').addEventListener('click', () => animateFortune(shownFortune));
+    function sparkle() {
+      for (let i = 0; i < 10; i++) {
+        const star = document.createElement('span');
+        const angle = Math.PI * 2 * i / 10;
+        star.className = 'spark';
+        star.textContent = i % 2 ? '★' : '☆';
+        star.setAttribute('aria-hidden', 'true');
+        star.style.setProperty('--x', Math.round(Math.cos(angle) * 80) + 'px');
+        star.style.setProperty('--y', Math.round(Math.sin(angle) * 60) + 'px');
+        setTimeout(() => star.remove(), 1000); // 星は飛び終わったら消す
+        $('result').append(star);
+      }
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem('mintenbo-fortune'));
+      if (saved && saved.date === today && FORTUNES[saved.luck] && ITEMS[saved.item]) showFortune(saved);
+    } catch (e) {}
+    $('draw').addEventListener('click', () => {
+      const f = { date: today, luck: pick(FORTUNES), item: pick(ITEMS) };
+      try { localStorage.setItem('mintenbo-fortune', JSON.stringify(f)); } catch (e) {}
+      // 「動きを減らす」設定の人には、すぐに結果を出す
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return showFortune(f);
+      $('draw').hidden = true;
+      animateFortune(f);
+    });
+
+    // 2000年代画質の切り替え
+    const label = () => { $('retro').textContent = 'フィルター：' + (retro ? 'ON' : 'OFF'); };
+    $('retro').addEventListener('click', () => {
+      retro = !retro;
+      document.documentElement.classList.toggle('retro', retro);
+      try { localStorage.setItem('mintenbo-retro', retro ? 'on' : 'off'); } catch (e) {}
+      label();
+    });
+    label();
+
+    // 動く背景の切り替え
+    const bgLabel = () => { $('movingbg').textContent = '動く背景：' + (moving ? 'ON' : 'OFF'); };
+    $('movingbg').addEventListener('click', () => {
+      moving = !moving;
+      document.documentElement.classList.toggle('movingbg', moving);
+      try { localStorage.setItem('mintenbo-bg', moving ? 'on' : 'off'); } catch (e) {}
+      bgLabel();
+      if (moving) dispatchEvent(new Event('movingbg'));
+    });
+    bgLabel();
+
+    // にじみの切り替え
+    const bleedLabel = () => { $('bleed-switch').textContent = 'にじみ：' + (bleed ? 'ON' : 'OFF'); };
+    $('bleed-switch').addEventListener('click', () => {
+      bleed = !bleed;
+      document.documentElement.classList.toggle('bleed', bleed);
+      try { localStorage.setItem('mintenbo-bleed', bleed ? 'on' : 'off'); } catch (e) {}
+      bleedLabel();
+    });
+    bleedLabel();
+
+  </script>
+  <script src="../js/bg.js"></script>
+  
+  
+  
+  <script src="../js/click.js"></script>
+
+</body>
+</html>

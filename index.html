@@ -3,10 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MintenboOnline</title>
+  <!-- SEO:start -->
+  <title>MintenboOnline｜自作ゲーム・Blender制作ブログ</title>
+  <meta name="description" content="ブラウザで遊べる「俺の厨房」「くるくるアイス店 3D」と、Windows体験版「NEON OVERDRIVE（夜間疾走）」を公開。Blenderを使ったゲーム制作の記録や、懐かしいゲームの思い出も綴ります。">
+  <link rel="canonical" href="https://askr-created.github.io/my-game-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://askr-created.github.io/my-game-lab/">
+  <meta property="og:title" content="MintenboOnline｜自作ゲーム・Blender制作ブログ">
+  <meta property="og:description" content="ブラウザで遊べる「俺の厨房」「くるくるアイス店 3D」と、Windows体験版「NEON OVERDRIVE（夜間疾走）」を公開。Blenderを使ったゲーム制作の記録や、懐かしいゲームの思い出も綴ります。">
+  <meta property="og:site_name" content="MintenboOnline">
+  <meta property="og:locale" content="ja_JP">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://askr-created.github.io/my-game-lab/","description":"ブラウザで遊べる「俺の厨房」「くるくるアイス店 3D」と、Windows体験版「NEON OVERDRIVE（夜間疾走）」を公開。Blenderを使ったゲーム制作の記録や、懐かしいゲームの思い出も綴ります。","inLanguage":"ja","name":"MintenboOnline"}</script>
+  <!-- SEO:end -->
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <meta name="description" content="ゲーム制作の記録と、作ったゲームの公開ページです。">
+  
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
   <style>
     * { box-sizing: border-box; }
@@ -413,7 +424,7 @@
              トップ (下の latest) の「最新の記事」と、一番下の UPDATES も書き足します -->
         <article class="entry" data-series="diary">
           <p class="meta">2026年12月26日</p>
-          <h3>懐かしのゲームといえば？</h3>
+          <h3><a href="blog/20261226-1.html">懐かしのゲームといえば？</a></h3>
           <p>懐かしのゲームといえば、どんなゲームが思い浮かびますか？</p>
           <p>自分は2Dゲームも好きだけど、特に好きだったのは3Dゲーム。<br>キャラクターを動かして、いろんなところを探索するのが楽しかったなあ。</p>
           <p>「あの山の向こうには何があるんだろう？」<br>「ここ、もしかして登れるんじゃない？」</p>
@@ -428,7 +439,7 @@
         </article>
         <article class="entry" data-series="diary">
           <p class="meta">2026年11月30日</p>
-          <h3>ブログはじめました</h3>
+          <h3><a href="blog/20261130-1.html">ブログはじめました</a></h3>
           <p>これから、いろいろな制作記事や日記を書いていきたいと思います。<br>よろしくお願いします！</p>
         </article>
         <a class="back" href="#latest">≪ トップへもどる</a>
@@ -607,7 +618,7 @@
           <h2>最新の記事</h2>
           <article data-series="diary">
             <p class="meta">2026年12月26日</p>
-            <h3>懐かしのゲームといえば？</h3>
+            <h3><a href="blog/20261226-1.html">懐かしのゲームといえば？</a></h3>
             <p>懐かしのゲームといえば、どんなゲームが思い浮かびますか？</p>
             <p>自分は2Dゲームも好きだけど、特に好きだったのは3Dゲーム。<br>キャラクターを動かして、いろんなところを探索するのが楽しかったなあ。</p>
             <p>「あの山の向こうには何があるんだろう？」<br>「ここ、もしかして登れるんじゃない？」</p>
@@ -885,11 +896,11 @@
       const date = meta.firstChild.textContent.match(/(\d+)年(\d+)月(\d+)日/);
       const day = date ? date[1] + date[2].padStart(2, '0') + date[3].padStart(2, '0') : 'post';
       sameDay[day] = (sameDay[day] || 0) + 1;
-      posts.unshift({ id: `post-${day}-${sameDay[day]}`, article, meta, head, title: head.textContent.trim(), key: meta.firstChild.textContent + head.textContent });
+      posts.unshift({ url: head.querySelector('a[href^="blog/"]')?.getAttribute('href'), id: `post-${day}-${sameDay[day]}`, article, meta, head, title: head.textContent.trim(), key: meta.firstChild.textContent + head.textContent });
     });
     const postLink = (post, text) => {
       const a = document.createElement('a');
-      a.href = '#' + post.id;
+      a.href = post.url || '#' + post.id;
       a.textContent = text;
       return a;
     };

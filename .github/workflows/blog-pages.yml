@@ -1,0 +1,33 @@
+name: Generate blog pages
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'tools/mintenbo_seo.py', '.github/workflows/blog-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: mintenbo-blog
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Generate articles and sitemap
+        run: |
+          python3 tools/mintenbo_seo.py
+          git add -- index.html blog/*.html sitemap.xml
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Generate article pages and sitemap'
+            git push origin HEAD:main
+            echo "rebuild=yes" >> "$GITHUB_ENV"
+          fi
+      - name: Request Pages build after bot commit
+        if: env.rebuild == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
