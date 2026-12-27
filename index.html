@@ -330,6 +330,21 @@
         repeating-conic-gradient(rgba(0, 0, 0, 0.07) 0 25%, rgba(255, 255, 255, 0.05) 0 50%) 0 0 / 4px 4px;
     }
     .filter-switch { display: block; margin: 0 auto 16px; font-size: 0.85rem; }
+      .download-list { list-style:none; margin:12px 0; padding:0; container-type:inline-size; }
+    .download-list > li { display:grid; grid-template-columns:34% minmax(0,1fr); gap:6px 14px; padding:14px 0; border-bottom:1px dashed #8796ad; align-items:start; }
+    .download-thumb { grid-row:1 / 3; border:2px solid #172545; background:#08091b; display:block; }
+    .download-thumb img { display:block; width:100%; height:auto; }
+    .download-list h3 { font:bold 17px/1.35 Arial,sans-serif; margin:0 0 3px; padding:0; background:none; border:0; }
+    .download-list small { display:block; font-size:13px; color:#36496b; }
+    .download-list p { margin:0; font-size:14px; line-height:1.55; }
+    .download-actions { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin-top:7px; font-size:14px; }
+    .download-status { display:inline-block; color:white!important; background:#102347; padding:4px 9px; border:2px outset #86e5ff; font-weight:bold; text-decoration:none; }
+    @container (max-width:450px) {
+      .download-list > li { grid-template-columns:36% minmax(0,1fr); gap:9px; }
+      .download-thumb { grid-row:1; align-self:center; }
+      .download-list h3 { font-size:15px; }
+      .download-info { grid-column:1 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -520,11 +535,19 @@
 
       <section id="download" class="box page">
         <h2>ダウンロード版</h2>
-        <a href="games/neon-overdrive/" style="display:block;background:#08091b">
-          <img class="package" style="display:block;width:100%;height:auto" src="img/neon-overdrive-trial.svg" width="960" height="540" alt="NEON OVERDRIVE（夜間疾走）01 SKY FALL Windows体験版 v73.1 のゲーム紹介を見る">
-        </a>
-        <p>屋上から夜の街へ飛び降り、追跡をかわして連絡橋を目指すアクションゲーム。体験版では第1ステージの全3区間が遊べます。</p>
-        <p><a href="games/neon-overdrive/">ゲーム紹介・操作方法を見る ≫</a></p><p><span id="neon-trial-download" style="display:inline-block;background:#102347;color:#fff;padding:10px 14px;border:3px outset #86e5ff;text-decoration:none;font-weight:bold">配布準備中</span><br><small>Windows ／ v73.1 ／ EXE形式 ／ 約213 MB</small></p>
+        <ul class="download-list" aria-label="ダウンロードゲーム一覧">
+          <li>
+            <a class="download-thumb" href="games/neon-overdrive/"><img class="package" src="img/neon-overdrive-trial.svg" width="960" height="540" alt="夜間疾走のゲーム紹介を見る"></a>
+            <div>
+              <h3><a href="games/neon-overdrive/">NEON OVERDRIVE（夜間疾走）</a></h3>
+              <small>Windows 体験版 v73.1 ／ EXE 約213 MB</small>
+            </div>
+            <div class="download-info">
+              <p>屋上から夜の街へ飛び降り、追跡をかわして連絡橋へ。第1ステージ「SKY FALL」の全3区間を収録。</p>
+              <div class="download-actions"><a href="games/neon-overdrive/">ゲーム紹介・操作方法 ≫</a><span id="neon-trial-download" class="download-status">配布準備中</span></div>
+            </div>
+          </li>
+        </ul>
         <a class="back" href="#latest">≪ トップへもどる</a>
       </section>
 
