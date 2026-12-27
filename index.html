@@ -525,7 +525,7 @@
           <b style="font:italic 900 clamp(19px,4vw,32px) Arial,sans-serif;color:#63fff3">NEON OVERDRIVE</b><br>夜間疾走　｜　01 SKY FALL
         </a>
         <p>屋上から夜の街へ飛び降り、追跡をかわして連絡橋を目指すアクションゲーム。体験版では第1ステージの全3区間が遊べます。</p>
-        <p><a href="games/neon-overdrive/">ゲーム紹介・操作方法を見る ≫</a>　配布準備中</p>
+        <p><a href="games/neon-overdrive/">ゲーム紹介・操作方法を見る ≫</a></p><p><span id="neon-trial-download" style="display:inline-block;background:#102347;color:#fff;padding:10px 14px;border:3px outset #86e5ff;text-decoration:none;font-weight:bold">配布準備中</span><br><small>Windows ／ v73.1 ／ EXE形式 ／ 約213 MB</small></p>
         <a class="back" href="#latest">≪ トップへもどる</a>
       </section>
 
@@ -1067,5 +1067,24 @@
   <script src="js/share.js"></script>
   <script src="js/manual-link.js"></script>
   <script src="js/click.js"></script>
+<script>
+(async function checkNeon(){
+  if(location.hash!=="#download"){addEventListener("hashchange",checkNeon,{once:true});return;}
+  const slot=document.getElementById('neon-trial-download');
+  if(!slot)return;
+  try {
+    const response=await fetch('https://api.github.com/repos/ASKR-created/my-game-lab/releases?per_page=30',{credentials:'omit'});
+    if(!response.ok)return;
+    const asset=(await response.json()).flatMap(r=>r.assets||[]).find(a=>a.name==='NEON_OVERDRIVE_TRIAL_v73_1.exe'&&a.state==='uploaded'&&a.size===213396992&&(!a.digest||a.digest==='sha256:6405c94ec7a8a5dab2bd37380edec82734779bfbaceec2ab9ec7205e0edce31d'));
+    if(!asset||!asset.browser_download_url.startsWith('https://github.com/ASKR-created/my-game-lab/releases/download/'))return;
+    const link=document.createElement('a');
+    link.className=slot.className;
+    link.style.cssText=slot.style.cssText;
+    link.href=asset.browser_download_url;
+    link.textContent='↓ Windows体験版をダウンロード';
+    slot.replaceWith(link);
+  } catch {}
+})();
+</script>
 </body>
 </html>
