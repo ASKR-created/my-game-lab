@@ -544,7 +544,7 @@
             </div>
             <div class="download-info">
               <p>屋上から夜の街へ飛び降り、追跡をかわして連絡橋へ。第1ステージ「SKY FALL」の全3区間を収録。</p>
-              <div class="download-actions"><a href="games/neon-overdrive/">ゲーム紹介・操作方法 ≫</a><span id="neon-trial-download" class="download-status">配布準備中</span></div>
+              <div class="download-actions"><a href="games/neon-overdrive/">ゲーム紹介・操作方法 ≫</a><a class="download-status" href="https://github.com/ASKR-created/my-game-lab/releases/download/neon-trial-v73.1/NEON_OVERDRIVE_TRIAL_v73_1.exe">↓ Windows体験版をダウンロード</a></div>
             </div>
           </li>
         </ul>
@@ -689,7 +689,7 @@
   <script>
     // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
     const UPDATES = [
-      ['2026-12-27', '「NEON OVERDRIVE（夜間疾走）」の紹介ページを公開しました'],
+      ['2026-12-27', '「NEON OVERDRIVE（夜間疾走）」Windows体験版 v73.1 の配布を開始しました'],
       ['2026-12-26', '記事「懐かしのゲームといえば？」を追加しました'],
       ['2026-12-24', 'ゲームの説明書を公開しました'],
       ['2026-12-01', 'ブラウザゲーム「くるくるアイス店 3D」を公開しました'],
@@ -1089,24 +1089,6 @@
   <script src="js/share.js"></script>
   <script src="js/manual-link.js"></script>
   <script src="js/click.js"></script>
-<script>
-(async function checkNeon(){
-  if(location.hash!=="#download"){addEventListener("hashchange",checkNeon,{once:true});return;}
-  const slot=document.getElementById('neon-trial-download');
-  if(!slot)return;
-  try {
-    const response=await fetch('https://api.github.com/repos/ASKR-created/my-game-lab/releases?per_page=30',{credentials:'omit'});
-    if(!response.ok)return;
-    const asset=(await response.json()).flatMap(r=>r.assets||[]).find(a=>a.name==='NEON_OVERDRIVE_TRIAL_v73_1.exe'&&a.state==='uploaded'&&a.size===213396992&&(!a.digest||a.digest==='sha256:6405c94ec7a8a5dab2bd37380edec82734779bfbaceec2ab9ec7205e0edce31d'));
-    if(!asset||!asset.browser_download_url.startsWith('https://github.com/ASKR-created/my-game-lab/releases/download/'))return;
-    const link=document.createElement('a');
-    link.className=slot.className;
-    link.style.cssText=slot.style.cssText;
-    link.href=asset.browser_download_url;
-    link.textContent='↓ Windows体験版をダウンロード';
-    slot.replaceWith(link);
-  } catch {}
-})();
-</script>
+
 </body>
 </html>
