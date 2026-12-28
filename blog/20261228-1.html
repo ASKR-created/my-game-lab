@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO:start -->
+  <title>まだ生きてる？ くねくね動くエビフライ｜MintenboOnline</title>
+  <meta name="description" content="しっぽをつまんだら、動き出した 昔作ったアニメを見つけました。指でしっぽをつままれたエビフライが、金魚鉢の横でくねくね動いています。 作ったのは、たぶん2018年2月ごろ。残っていたGIFの最終更新日は、2018年2月16日でした。 図 …">
+  <link rel="canonical" href="https://askr-created.github.io/my-game-lab/blog/20261228-1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://askr-created.github.io/my-game-lab/blog/20261228-1.html">
+  <meta property="og:title" content="まだ生きてる？ くねくね動くエビフライ｜MintenboOnline">
+  <meta property="og:description" content="しっぽをつまんだら、動き出した 昔作ったアニメを見つけました。指でしっぽをつままれたエビフライが、金魚鉢の横でくねくね動いています。 作ったのは、たぶん2018年2月ごろ。残っていたGIFの最終更新日は、2018年2月16日でした。 図 …">
+  <meta property="og:site_name" content="MintenboOnline">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://askr-created.github.io/my-game-lab/img/posts/c224/fly.gif">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://askr-created.github.io/my-game-lab/blog/20261228-1.html","description":"しっぽをつまんだら、動き出した 昔作ったアニメを見つけました。指でしっぽをつままれたエビフライが、金魚鉢の横でくねくね動いています。 作ったのは、たぶん2018年2月ごろ。残っていたGIFの最終更新日は、2018年2月16日でした。 図 …","inLanguage":"ja","headline":"まだ生きてる？ くねくね動くエビフライ","datePublished":"2026-12-28","mainEntityOfPage":"https://askr-created.github.io/my-game-lab/blog/20261228-1.html","isPartOf":{"@type":"Blog","name":"MintenboOnline","url":"https://askr-created.github.io/my-game-lab/"},"image":"https://askr-created.github.io/my-game-lab/img/posts/c224/fly.gif"}</script>
+  <!-- SEO:end -->
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    /* サイト全体で使うドット文字 */
+    :root { --retro-font: "DotGothic16", "MS Gothic", "ＭＳ ゴシック", monospace; }
+    /* 2000年代風の敷き詰め壁紙 (星とハート) */
+    html {
+      background: #bfe6ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='%23fff27a' stroke='%23ffb000' d='M20 8l3.5 8 8.5.8-6.5 5.7 2 8.5-7.5-4.5-7.5 4.5 2-8.5L8 16.800l8.500-.8z'/%3E%3Cpath fill='%23ffb3d1' d='M60 66c-14-9-12-20-5-20 3 0 5 3 5 4 0-1 2-4 5-4 7 0 9 11-5 20z'/%3E%3Ccircle cx='62' cy='16' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='60' r='4' fill='%23fff'/%3E%3C/svg%3E") repeat;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 860px;
+      padding: 12px;
+      color: #000;
+      font-family: var(--retro-font);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a:link { color: #0000ee; }
+    a:visited { color: #551a8b; }
+    a:hover { color: #ff0000; background: #ffff99; }
+    p { margin: 6px 0; }
+    h1, h2, h3, h4, b, th { font-synthesis: none; }
+    header {
+      text-align: center;
+      background: #000080;
+      border: 6px ridge #c0c0c0;
+      padding: 14px 8px;
+    }
+    /* チープな3Dタイトル: 虹色の表面の下に、同じ文字の影を重ねて厚みを出し、左右に首をふる */
+    header { perspective: 500px; }
+    h1 {
+      display: inline-block;
+      position: relative;
+      margin: 4px 0 14px;
+      font-family: var(--retro-font);
+      font-size: clamp(1.9rem, 9vw, 3.6rem);
+      line-height: 1.2;
+      animation: swing 3.2s steps(16) infinite alternate;
+    }
+    h1 span {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff, #ffff33 30%, #ff9900 55%, #ff2a00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: #00c8c8;
+      text-shadow:
+        1px 1px 0 #00b4b4, 2px 2px 0 #00a0a0, 3px 3px 0 #008c8c, 4px 4px 0 #007878,
+        5px 5px 0 #006464, 6px 6px 0 #005050, 7px 7px 0 #003c3c, 8px 8px 0 #002828,
+        12px 12px 2px rgba(0, 0, 0, 0.6);
+    }
+    @keyframes swing {
+      from { transform: rotateY(-24deg) rotateX(8deg); }
+      to { transform: rotateY(24deg) rotateX(8deg); }
+    }
+    header p { color: #ffff66; }
+    /* 流れる文字 */
+    .ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      margin: 8px 0;
+      padding: 4px 0;
+      background: #000;
+      color: #00ff66;
+      border: 3px inset #c0c0c0;
+    }
+    .ticker span { display: inline-block; padding-left: 100%; animation: flow 18s linear infinite; }
+    .ticker:hover span { animation-play-state: paused; }
+    @keyframes flow { to { transform: translateX(-100%); } }
+    .counter { width: fit-content; margin: 8px auto; padding: 2px 10px; color: #fff; background: #000080; border: 3px ridge #c0c0c0; }
+    .counter b {
+      display: inline-block;
+      background: #000;
+      color: #33ff33;
+      border: 2px inset #888;
+      padding: 0 6px;
+      font-family: var(--retro-font);
+      letter-spacing: 3px;
+    }
+    .frame { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px; align-items: start; }
+    .box { background: #fffff0; border: 4px outset #c0c0c0; padding: 10px 12px; margin-bottom: 8px; }
+    h2 {
+      margin: 0 0 10px;
+      padding: 3px 8px;
+      font-size: 1.1rem;
+      color: #fff;
+      background: linear-gradient(90deg, #000080, #1084d0);
+    }
+    h3 { margin: 8px 0 2px; font-size: 1.05rem; color: #990000; border-bottom: 2px dotted #990000; }
+    nav ul { list-style: none; margin: 0; padding: 0; }
+    nav li { margin: 6px 0; }
+    /* 工事中のしま模様 */
+    .stripe { height: 14px; margin: 8px 0; background: repeating-linear-gradient(45deg, #ffd800 0 12px, #000 12px 24px); }
+    .soon-tag { display: block; width: fit-content; margin: 2px 0 0 38px; padding: 0 6px; font-size: 0.75rem; color: #000; background: #ffd800; border: 2px solid #000; }
+    .soon-big { margin: 4px 0; font-size: 2rem; color: #e00000; text-align: center; letter-spacing: 6px; }
+    .icon { width: 32px; height: 32px; margin-right: 6px; vertical-align: middle; }
+    .new { color: #ff0000; font-size: 0.75rem; font-weight: bold; animation: blink 1.2s steps(2, start) infinite; }
+    @keyframes blink { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker span { animation: none; padding-left: 8px; white-space: normal; }
+      .ticker { white-space: normal; }
+      .new { animation: none; }
+      h1 { animation: none; transform: rotateY(-14deg) rotateX(8deg); }
+    }
+    .meta { color: #555; font-size: 0.85rem; }
+    hr { border: 0; height: 6px; margin: 12px 0; background: linear-gradient(90deg, #ff4040, #ffff00, #40ff40, #40c0ff, #d070ff); }
+    .entry + .entry { margin-top: 16px; }
+    /* 記事の一覧と、記事ごとのページ */
+    h3 a:link, h3 a:visited { color: inherit; }
+    h3 a:hover { color: #ff0000; }
+    .excerpt { overflow: hidden; }
+    .more { font-size: 0.9rem; }
+    .post-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 8px; border-top: 2px dotted #999; }
+    .post-nav a { max-width: 100%; }
+    .post-nav .newer { margin-left: auto; }
+    /* 記事のシリーズ分け */
+    .series { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .series button[aria-pressed="true"] { color: #fff; background: #000080; border-style: inset; }
+    .series-label { display: inline-block; margin-left: 8px; padding: 0 6px; font-size: 0.8rem; color: #fff; background: #1084d0; border: 2px outset #c0c0c0; }
+    .series-label[data-series="blender"] { background: #d96c00; }
+    .series-label[data-series="diary"] { background: #2e8b3d; }
+    button { font: inherit; background: #c0c0c0; border: 3px outset #e0e0e0; padding: 4px 12px; cursor: pointer; }
+    button:active { border-style: inset; }
+    /* カレンダー */
+    .cal-head { display: flex; justify-content: space-between; align-items: center; }
+    .cal-head button { padding: 0 6px; }
+    #cal { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: 0.85rem; background: #fff; }
+    #cal th, #cal td { border: 1px solid #999; padding: 0; height: 26px; }
+    #cal th { background: #dde; }
+    #cal .sun { color: #d00000; }
+    #cal .sat { color: #0040d0; }
+    #cal .today { background: #ffff99; }
+    #cal .updated span {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 18px;
+      border: 2px solid #ff0000;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+    /* 今日の占い */
+    .fortune { text-align: center; }
+    .fortune h2 { text-align: left; }
+    .fortune p { margin: 4px 0; }
+    #luck { font-size: 1.8rem; font-weight: bold; color: #e00000; }
+    #result { background: #fff; border: 3px inset #c0c0c0; padding: 6px; }
+    /* おみくじのアニメーション: 箱を振る → 結果が回りながら飛び出す → 星が散る */
+    #box { display: block; width: 96px; margin: 10px auto; transform-origin: 50% 70%; image-rendering: pixelated; }
+    #box[hidden] { display: none; }
+    #box.shaking { animation: shake 0.25s linear infinite; }
+    @keyframes shake {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      25% { transform: translateY(-8px) rotate(-18deg); }
+      75% { transform: translateY(-3px) rotate(18deg); }
+    }
+    #result { position: relative; }
+    #result.reveal { animation: pop 0.5s ease-out; }
+    #result.reveal #luck { animation: flash 0.3s steps(2, start) 4; }
+    @keyframes pop {
+      0% { transform: scale(0.2) rotate(-180deg); opacity: 0; }
+      70% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+      100% { transform: none; }
+    }
+    @keyframes flash { 50% { color: #ffb000; } }
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 24px;
+      color: #ffb000;
+      pointer-events: none;
+      animation: fly 0.9s ease-out forwards;
+    }
+    @keyframes fly { to { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; } }
+    /* ごあいさつ: 左に写真、右に文章 (狭い画面では縦に並ぶ) */
+    .profile { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+    .profile-text { flex: 1 1 220px; }
+    .photo {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 240px);
+      aspect-ratio: 3 / 4;
+      margin: 0;
+      background: #e8e8e8;
+      border: 6px ridge #c0c0c0;
+      color: #666;
+    }
+    img.photo { object-fit: cover; }
+    /* 写真の場所に出るマーモット (GIFアニメ。押すと声が出る: js/marmot.js) */
+    button.marmot { display: block; position: relative; padding: 0; cursor: pointer; }
+    .marmot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    html.retro .marmot img { image-rendering: auto; }
+    .m-hint { position: absolute; right: 4px; bottom: 3px; padding: 0 4px; font-size: 0.7rem; color: #fff; background: rgba(0, 0, 0, 0.6); }
+    /* ゲーム一覧 */
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .game { padding: 6px; background: #c0c0c0; border: 3px outset #e0e0e0; text-align: center; }
+    .game a { display: block; }
+    .game img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+    /* パッケージ画像は文字がつぶれないようになめらかに縮小する */
+    html.retro img.package, img.package { image-rendering: auto; }
+    /* いいねボタン */
+    .like { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
+    .like svg { width: 20px; height: 20px; fill: #fff; stroke: #222; stroke-width: 1.5; stroke-linejoin: round; }
+    .like[aria-pressed="true"] { background: #ffff99; border-style: inset; color: #c00000; }
+    .like[aria-pressed="true"] svg { fill: #ffb000; }
+    /* プレイ画像 (5枚横並び) */
+    .shots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 14px 0 0; }
+    .shots a { display: flex; align-items: center; background: #000; border: 3px outset #c0c0c0; }
+    .shots img { display: block; width: 100%; height: auto; }
+    html.retro .shots img { image-rendering: auto; }
+    .shots-note { text-align: center; }
+    /* プレイ画像を大きく表示する小ウィンドウ */
+    #viewer { width: min(94vw, 720px); max-height: 94vh; overflow-x: hidden; padding: 4px; color: #000; background: #c0c0c0; border: 4px outset #e0e0e0; }
+    #viewer::backdrop { background: rgba(0, 0, 40, 0.65); }
+    .viewer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 4px 2px 8px; color: #fff; background: linear-gradient(90deg, #000080, #1084d0); }
+    .viewer-head button { padding: 0 8px; }
+    #viewer-image { display: block; width: auto; max-width: 100%; max-height: 55vh; margin: 4px auto; background: #000; }
+    html.retro #viewer-image { image-rendering: auto; }
+    .viewer-nav { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 2px; }
+    .viewer-nav button { min-width: 64px; font-size: 1.2rem; }
+    /* いいねの数と、人気の札 */
+    .like b { min-width: 1.5em; font-weight: normal; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+    .badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px 1px 4px; font-size: 0.85rem; color: #000; background: #ffd800; border: 2px solid #000; }
+    .badge.rising { color: #fff; background: #e02020; }
+    .badge img { width: 28px; height: 28px; margin: 0; }
+    .game .badge img { display: inline-block; width: 28px; margin: 0; }
+    /* ゲームの説明ページ */
+    .game-page > .package { display: block; width: min(100%, 440px); height: auto; margin: 8px auto; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35); }
+    .features { width: min(100%, 440px); margin: 14px auto; padding: 8px 12px 8px 32px; background: #e6f4ff; border: 3px double #1084d0; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 12px 0; }
+    .actions .like { margin-top: 0; }
+    .manual-link { display: block; width: fit-content; margin: 12px auto; padding: 4px 16px; background: #fff; border: 3px double #000080; }
+    /* 共有ボタン (紙飛行機) と共有の小ウィンドウ */
+    .share { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; vertical-align: top; }
+    .actions .share { margin-top: 0; }
+    .share svg { width: 20px; height: 20px; fill: #fff; stroke: #222; stroke-width: 1.5; stroke-linejoin: round; }
+    .share svg .fold { fill: none; }
+    .share:hover svg { fill: #7fd0ff; }
+    #share { width: min(94vw, 420px); padding: 4px; color: #000; background: #c0c0c0; border: 4px outset #e0e0e0; }
+    #share::backdrop { background: rgba(0, 0, 40, 0.65); }
+    .share-body { padding: 8px; }
+    #share-url { width: 100%; font: inherit; padding: 4px; border: 3px inset #c0c0c0; }
+    .share-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .share-buttons a { padding: 4px 12px; color: #000; background: #c0c0c0; border: 3px outset #e0e0e0; text-decoration: none; }
+    .share-buttons a:visited { color: #000; }
+    #share-status { min-height: 1.6em; color: #000080; }
+    .start { font-size: 1.15rem; }
+    .soon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      border: 3px dashed #999;
+      color: #777;
+    }
+    .player[hidden] { display: none; }
+    .player {
+      margin: 12px auto;
+      background: #000;
+      border: 4px inset #c0c0c0;
+    }
+    .player iframe { display: block; width: 100%; height: 100%; border: 0; }
+    /* メニューで選んだ画面だけを表示する。何も選んでいないときはトップ */
+    .page { display: none; }
+    .page:target { display: block; }
+    #latest { display: block; }
+    main:has(.page:target) #latest { display: none; }
+    .back { display: inline-block; margin-top: 12px; }
+    /* ゲームを開いているときは横幅を広げる */
+    body:has(.game-page:target .player:not([hidden])) { max-width: 1160px; }
+    footer { text-align: center; color: #fff; background: #000080; border: 3px ridge #c0c0c0; font-size: 0.85rem; padding: 4px 0; margin-bottom: 16px; }
+    footer a:link, footer a:visited { color: #ffff66; }
+    footer a:hover { color: #ff0000; }
+    @media (max-width: 600px) {
+      .frame { grid-template-columns: minmax(0, 1fr); }
+      /* 左の列をほどいて、メニュー → 本文 → カレンダー・占い の順に並べる */
+      .frame > div:first-child { display: contents; }
+      .frame nav { order: 1; }
+      .frame main { order: 2; }
+      .frame aside { order: 3; }
+      /* メニューは2列にして、本文が早く見えるようにする */
+      nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+      .soon-tag { margin-left: 38px; }
+      nav .new { display: block; margin-left: 38px; }
+    }
+    /* 動く背景 (js/bg.js)。OFF にすると星とハートの壁紙になる */
+    #bg { position: fixed; inset: 0; z-index: -1; display: none; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+    html.movingbg { background: #01020d; }
+    html.movingbg #bg { display: block; }
+    .switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+    .switches .filter-switch { margin: 0; }
+    /* にじみ: ブラウン管テレビのような色ずれと、ぼやけをページ全体にかける */
+    #bleed-layer { display: none; position: fixed; inset: 0; z-index: 11; pointer-events: none; }
+    html.bleed #bleed-layer { display: block; -webkit-backdrop-filter: blur(0.6px); backdrop-filter: blur(0.6px); }
+    /* 色ずれは、対応しているブラウザ (Chrome / Edge) だけにかかる */
+    @supports (backdrop-filter: url(#bleed)) { html.bleed #bleed-layer { backdrop-filter: url(#bleed); } }
+    /* ゲーム中は、操作しやすいように外す */
+    html.bleed body:has(.player iframe) #bleed-layer { display: none; }
+    /* 2000年代画質フィルター: 大きめの表示・色の網目・走査線 */
+    html.retro img { image-rendering: pixelated; }
+    /* 当時の 800×600 画面のように、広い画面では全体を拡大する */
+    @media (min-width: 1200px) { html.retro body { zoom: 1.25; } }
+    @media (min-width: 1700px) { html.retro body { zoom: 1.6; } }
+    html.retro::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none; /* クリックはそのまま下に届く */
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px),
+        repeating-conic-gradient(rgba(0, 0, 0, 0.07) 0 25%, rgba(255, 255, 255, 0.05) 0 50%) 0 0 / 4px 4px;
+    }
+    .filter-switch { display: block; margin: 0 auto 16px; font-size: 0.85rem; }
+      .download-list { list-style:none; margin:12px 0; padding:0; container-type:inline-size; }
+    .download-list > li { display:grid; grid-template-columns:34% minmax(0,1fr); gap:6px 14px; padding:14px 0; border-bottom:1px dashed #8796ad; align-items:start; }
+    .download-thumb { grid-row:1 / 3; border:2px solid #172545; background:#08091b; display:block; }
+    .download-thumb img { display:block; width:100%; height:auto; }
+    .download-list h3 { font:bold 17px/1.35 Arial,sans-serif; margin:0 0 3px; padding:0; background:none; border:0; }
+    .download-list small { display:block; font-size:13px; color:#36496b; }
+    .download-list p { margin:0; font-size:14px; line-height:1.55; }
+    .download-actions { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin-top:7px; font-size:14px; }
+    .download-status { display:inline-block; color:white!important; background:#102347; padding:4px 9px; border:2px outset #86e5ff; font-weight:bold; text-decoration:none; }
+    @container (max-width:450px) {
+      .download-list > li { grid-template-columns:36% minmax(0,1fr); gap:9px; }
+      .download-thumb { grid-row:1; align-self:center; }
+      .download-list h3 { font-size:15px; }
+      .download-info { grid-column:1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // 画面が出る前に、前回のフィルター設定を反映する (初めての人はオン)
+    let retro = true;
+    try { retro = localStorage.getItem('mintenbo-retro') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('retro', retro);
+    let moving = true;
+    try { moving = localStorage.getItem('mintenbo-bg') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('movingbg', moving);
+    let bleed = true;
+    try { bleed = localStorage.getItem('mintenbo-bleed') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('bleed', bleed);
+  </script>
+  <header>
+    <h1 data-text="MintenboOnline"><span>MintenboOnline</span></h1>
+    <p>～ ゲーム制作の記録と、作ったゲームを公開するサイト ～</p>
+  </header>
+
+  <div class="ticker"><span>☆★☆ ようこそ MintenboOnline へ！ ブラウザゲーム「俺の厨房 体験版」「くるくるアイス店 3D」公開中！ ゆっくりしていってね ☆★☆</span></div>
+
+  <p class="counter" id="counter" hidden>あなたは <b id="count"></b> 回目の訪問です</p>
+
+  <div class="frame">
+    <div>
+      <nav class="box" aria-label="メニュー">
+        <h2>MENU</h2>
+        <ul>
+          <li><img class="icon" src="../img/icon_home.png" alt=""><a href="../index.html#latest">トップ</a></li>
+          <li><img class="icon" src="../img/icon_blog.png" alt=""><a href="../index.html#blog">制作記事</a></li>
+          <li><img class="icon" src="../img/icon_game.png" alt=""><a href="../index.html#browser">ブラウザゲーム</a> <span class="new">NEW!</span></li>
+          <li><img class="icon" src="../img/icon_download.png" alt=""><a href="../index.html#download">ダウンロード版</a></li>
+        </ul>
+      </nav>
+      <aside class="box" aria-label="更新カレンダー">
+        <h2>更新カレンダー</h2>
+        <div class="cal-head">
+          <button type="button" id="prev" aria-label="前の月">≪</button>
+          <b id="month"></b>
+          <button type="button" id="next" aria-label="次の月">≫</button>
+        </div>
+        <table id="cal"></table>
+        <p class="meta">○＝更新した日</p>
+      </aside>
+      <aside class="box fortune" aria-label="今日の占い">
+        <h2>今日の占い</h2>
+        <img id="box" src="../img/icon_omikuji.png" alt="">
+        <button type="button" id="draw">おみくじを引く</button>
+        <div id="result" aria-live="polite" hidden>
+          <p id="luck"></p>
+          <p id="word"></p>
+          <p>ラッキーアイテム<br><b id="item"></b></p>
+        </div>
+        <button type="button" id="replay" hidden>もう一度アニメを見る</button>
+        <p class="meta">1日1回のお遊びです</p>
+      </aside>
+    </div>
+
+    <main>
+      <section class="box post-page">
+        <h2>制作記事</h2>
+        <article data-series="blender">
+          <p class="meta"><time datetime="2026-12-28">2026年12月28日</time><span class="series-label" data-series="blender">Blender</span></p>
+          <h3>まだ生きてる？ くねくね動くエビフライ</h3>
+          <h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">しっぽをつまんだら、動き出した</h4>
+<p>昔作ったアニメを見つけました。指でしっぽをつままれたエビフライが、金魚鉢の横でくねくね動いています。</p>
+<p>作ったのは、たぶん2018年2月ごろ。残っていたGIFの最終更新日は、2018年2月16日でした。</p>
+<figure style="margin:1em 0 1.6em"><img src="../img/posts/c224/fly.gif" width="250" height="150" alt="当時のアニメ。金魚鉢はまだ空っぽで、エビフライもつるんとしています。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 01　当時のアニメ。金魚鉢はまだ空っぽで、エビフライもつるんとしています。</figcaption></figure>
+<p>久しぶりに見ていたら、このエビフライがまだ生きている感じを、もっと出したくなりました。</p>
+<p>そこで、しっぽをつまんでいるところはそのままにして、胴体がくねくね動くようにしてみました。</p>
+<p>もとのデータを開いてみると、エビフライの中には、動きを付けるための骨が9本も入っていました。この骨を少しずつタイミングをずらして曲げていきます。</p>
+<p>大きく身をよじったあと、ちょっとおとなしくなったかと思うと、またピクッと動く。これを4秒間で繰り返します。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/02.webp"><img src="../img/posts/c224/02.webp" width="384" height="216" alt="最初の試作の65コマ目。指先にしっぽを残し、身の先が右へ大きく振れています。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 02　最初の試作の65コマ目。指先にしっぽを残し、身の先が右へ大きく振れています。</figcaption></figure>
+<p>もう一つ、手を入れたのが衣です。</p>
+<p>Blenderのノードをつないで、揚げ色の濃いところと薄いところ、表面の細かいデコボコを作りました。横から見たときにも衣がサクサクして見えるように、小さなパン粉を立体で2,050個付けています。</p>
+<p>後ろの金魚鉢は、もとの波打った縁を残しました。底には砂と小石を敷き、水草を5か所に植えています。葉っぱは全部で45枚。エビフライがピクッと動く横で、こちらはゆっくり揺れます。水の中には、小さな泡も浮かべてみました。</p>
+<p>ところが、いざ画像にしてみると、せっかく入れた水草が画面の下で切れてしまいました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/03.webp"><img src="../img/posts/c224/03.webp" width="640" height="360" alt="初回の試し描き。左側の鉢が画面からはみ出し、水草の根元が見えません。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 03　初回の試し描き。左側の鉢が画面からはみ出し、水草の根元が見えません。</figcaption></figure>
+<p>そこで金魚鉢を少し奥に移動して、カメラに写る範囲も調整。今度は、指先でくねくね動くエビフライの横に、金魚鉢の底の小石まで収まりました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/04.webp"><img src="../img/posts/c224/04.webp" width="640" height="360" alt="鉢を奥へ移動。底石まで収まりましたが、ガラスのふちが真っ黒です。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 04　鉢を奥へ移動。底石まで収まりましたが、ガラスのふちが真っ黒です。</figcaption></figure>
+<p>これで鉢全体が見えるようになったものの、今度はガラスのふちが黒っぽく見えて、水草が隠れてしまいました。そこで、ガラスと水の反射を弱めて、鉢の中に光が届くように影の設定も変えました。緑の葉っぱの間を、泡が上がっていくのが見えるようになりました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/05.webp"><img src="../img/posts/c224/05.webp" width="768" height="432" alt="反射を弱めたところ。手前のガラス越しに水草と小石が見えてきました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 05　反射を弱めたところ。手前のガラス越しに水草と小石が見えてきました。</figcaption></figure>
+<p>最初の試作は、1秒に24コマ、全部で96コマです。</p>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">衣に油のツヤを付ける</h4>
+<p>最初の試作の動画を再生してみると、ノイズがひどい。衣のザクザクした感じは残したいけど、金魚鉢やテーブルまでザラザラしています。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/06.webp"><img src="../img/posts/c224/06.webp" width="384" height="216" alt="最初の試作の確認動画。テーブルにも細かい粒がびっしり。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 06　最初の試作の確認動画。テーブルにも細かい粒がびっしり。</figcaption></figure>
+<p>「これ、Blenderレンダーを使ってる？」</p>
+<p>設定を見直すと、昔のデータはBlenderレンダーで、リメイクは最初からCyclesでした。最初の試作の確認用動画は、動きを早く見るためにサンプル数を2まで下げて、ノイズ除去も切っていました。</p>
+<p>そこで、確認用動画にもノイズ除去をかけました。エビフライが動くところと、ほとんど動かない背景とで、前後のコマをどれくらい混ぜるかも変えています。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/07.webp"><img src="../img/posts/c224/07.webp" width="384" height="216" alt="ノイズ除去後の同じ17コマ目。テーブルの細かなざらつきが目立たなくなりました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 07　ノイズ除去後の同じ17コマ目。テーブルの細かなざらつきが目立たなくなりました。</figcaption></figure>
+<p>もう一つ気になったのが、揚げ物らしい油のツヤです。</p>
+<p>パン粉の出っ張ったところに、ところどころ光が当たってほしい。そこで衣とパン粉の両方に、薄い油の膜をイメージした光沢を加えました。表面の粗さもノードで少しずつ変えて、光を強く反射するところと、カラッとしたところを作っています。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/08.webp"><img src="../img/posts/c224/08.webp" width="896" height="504" alt="油のツヤを加えた静止画。身のカーブに沿って、パン粉の先がところどころ光ります。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 08　油のツヤを加えた静止画。身のカーブに沿って、パン粉の先がところどころ光ります。</figcaption></figure>
+<p>今回は動きを変えずに、同じ4秒間で衣の見え方を比べられるようにしました。</p>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">くねっと動いた拍子に、パン粉がポロッ</h4>
+<p>しっぽをつままれたエビフライが、これだけ勢いよく身を振ったら、衣も少し落ちそうです。</p>
+<p>そこで、身をよじった瞬間に、パン粉が2、3粒ずつ飛ぶようにしました。4秒の間に5回、合わせて12粒です。</p>
+<p>身が左に振れたらパン粉も左へ。エビフライが反対側に戻っても、飛び出したパン粉はそのままクルクル回りながら落ちていきます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/09.webp"><img src="../img/posts/c224/09.webp" width="896" height="504" alt="身の左側に注目。飛び出したパン粉が鉢との間に浮いています。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 09　身の左側に注目。飛び出したパン粉が鉢との間に浮いています。</figcaption></figure>
+<p>最初の1秒、エビフライと金魚鉢の間に注目してみてください。</p>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">飛び散るパン粉をフルHDで見る</h4>
+<p>前回の確認用動画は768×432ピクセルで、1秒に12コマ。今回は1920×1080ピクセルにして、4秒間の動きを全96コマで書き出しました。</p>
+<p>同じところで動画を止めてみると、くねっと曲がった衣の輪郭や、身から飛び出した小さなパン粉の形まで見えます。特に、エビフライが右に大きく身をよじるところが見どころです。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/10.webp"><img src="../img/posts/c224/10.webp" width="720" height="405" alt="確認動画から。身が右に曲がっても、先に飛び出した粒は下へ。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 10　確認動画から。身が右に曲がっても、先に飛び出した粒は下へ。</figcaption></figure>
+<p>静止画はBlenderのCyclesで描きました。確認用動画では、手や金魚鉢を先に描き、エビフライや水草などの動く部分を1コマずつ重ねています。光の反射や影は動画用に簡略化したので、静止画とは少し違う仕上がりです。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/11.webp"><img src="../img/posts/c224/11.webp" width="1280" height="720" alt="Cyclesで描いた静止画。衣の陰影と、金魚鉢越しの水草が見えます。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 11　Cyclesで描いた静止画。衣の陰影と、金魚鉢越しの水草が見えます。</figcaption></figure>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">目指していたのは、一昔前のCGの感じ</h4>
+<p>このエビフライで自分が目指していたのは、実写風というより、リアルなCGです。</p>
+<p>最近のゲームや映像作品には、ぱっと見ただけでは実写と区別がつかないようなものもありますよね。自分が今回作りたかったのは、もう少し前の時代のCGのような感じです。</p>
+<p>丸みのある指も、ひらひらした金魚鉢のふちも、見れば明らかにCG。でも、エビフライが身をよじったときに衣の油がキラッと光ったり、鉢の底に影が落ちていたりすると、なんだか本当にそこにあるように思えてくる。そういう感じを出したいんです。</p>
+<p>ここまでは、動きを確認するために動画の光沢や陰影を簡略化していました。今回は、静止画で見ていたあのツヤが、動いたときにどう変わるのかも見たい。</p>
+<p>そこで、手前のエビフライから奥の金魚鉢まで、ひとつのシーンに入ったまま、全96コマをCyclesでレンダリングすることにしました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/12.webp"><img src="../img/posts/c224/12.webp" width="1280" height="720" alt="Cyclesで試した17コマ目。鉢の口に沿って白い光が映っています。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 12　Cyclesで試した17コマ目。鉢の口に沿って白い光が映っています。</figcaption></figure>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">仕上げはBlenderレンダーで</h4>
+<p>まず17コマ目をCyclesで描いてみました。油のツヤやガラスの映り込みを確認したところで、いったん作業を止めました。</p>
+<p>やっぱり、このエビフライは昔のデータと同じBlenderレンダーで仕上げたい。</p>
+<p>Blender 2.79に戻って、衣の材質を組み直しました。揚げ色のムラと細かいデコボコを重ねて、パン粉の先に小さな光が当たるようにしています。</p>
+<p>最初の試し描きは、画面全体が白っぽく、金魚鉢の輪郭が背景に溶け込んでいました。そこで、全体を照らす光を弱めて、手前からは暖かい色、後ろからは青みを帯びた光を当てました。波打ったガラスのふちに、白い光がポツポツと並びます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/13.webp"><img src="../img/posts/c224/13.webp" width="1280" height="720" alt="Blenderレンダーに切り替えた17コマ目。しっぽの赤がくっきり出ました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 13　Blenderレンダーに切り替えた17コマ目。しっぽの赤がくっきり出ました。</figcaption></figure>
+<p>見比べてほしいのは、17コマ目と65コマ目です。下にぶら下がっていたエビフライが右にグッと身を曲げると、衣の上側に沿って油のツヤがスッと伸びます。その下をパン粉がポロポロと落ちていきます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/14.webp"><img src="../img/posts/c224/14.webp" width="1280" height="720" alt="65コマ目。体が右にしなると、衣の上側に細長いツヤが走ります。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 14　65コマ目。体が右にしなると、衣の上側に細長いツヤが走ります。</figcaption></figure>
+<p>今回は、金魚鉢も手もエビフライも一緒に、全96コマをBlenderレンダーで描きました。フルHDで4秒間。</p>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">エビフライを魚みたいに泳がせる</h4>
+<p>しっぽをつままれたまま、魚みたいに泳ごうとするエビフライ。そんな動きにしたくて、今回は骨の動かし方を変えました。</p>
+<p>指でつまんでいるところは動かさず、そのすぐ下から順番に曲げていきます。胴の真ん中が左に曲がっているとき、先のほうはまだ右を向いている。途中で止めると、エビフライがSの字になります。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/15.webp"><img src="../img/posts/c224/15.webp" width="1280" height="720" alt="55コマ目。身の真ん中と先端が反対側を向く瞬間です。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 15　55コマ目。身の真ん中と先端が反対側を向く瞬間です。</figcaption></figure>
+<p>衣も、パン粉を一粒ずつ大きくしました。大きさは前の約1.5〜1.9倍。身が反対側へ切り返すと、さっきまで進んでいた方向にパン粉がポロッと飛んでいきます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/16.webp"><img src="../img/posts/c224/16.webp" width="1280" height="720" alt="9コマ目。身を曲げると、大きくしたパン粉の角が輪郭から突き出します。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 16　9コマ目。身を曲げると、大きくしたパン粉の角が輪郭から突き出します。</figcaption></figure>
+<p>それから、金魚鉢の向こうに窓を作りました。窓の外には夏の青空と白い雲。鉢を置くところは木目のカウンターにして、端に小さなバジルの鉢を置いてみました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/17.webp"><img src="../img/posts/c224/17.webp" width="1280" height="720" alt="窓を付けたあとの全景。金魚鉢の向こうに夏の空、右端にはバジルの鉢を置きました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 17　窓を付けたあとの全景。金魚鉢の向こうに夏の空、右端にはバジルの鉢を置きました。</figcaption></figure>
+<p>水の中では水草がゆらゆら。すぐ横では、エビフライが空中を泳いでいます。</p>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">衣をまんべんなく、ふんわりと</h4>
+<p>「これ、エビフライに見えるかな？」</p>
+<p>前回の画像をよく見ると、しっぽの近くと丸い先のほうにはパン粉がたくさん付いているのに、胴の真ん中は下地が見えています。身をくねらせると、そこが余計に目立ちます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/18.webp"><img src="../img/posts/c224/18.webp" width="1280" height="720" alt="修正前の17コマ目。パン粉が両端に集まり、中央の下地が見えています。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 18　修正前の17コマ目。パン粉が両端に集まり、中央の下地が見えています。</figcaption></figure>
+<p>原因はパン粉を置く場所の決め方でした。エビフライの表面は、細かい面が集まっているところと、大きな面でできているところがあります。これまでは、どの面も同じ確率で選んでいました。それで、細かく分けたところにばかりパン粉が集まっていたんです。</p>
+<p>そこで、面積が広いところには、その分たくさんパン粉が付くようにしました。</p>
+<p>これで真ん中まで衣が付きました。ところが、粒を丸くそろえると、今度はお米をまぶしたみたいに見えます。</p>
+<p>パン粉らしく薄く欠けた形にして、寝ているものと先が立っているものを混ぜました。揚げ色も、明るいきつね色から少し濃いものまで3種類。全部で3,150粒です。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/19.webp"><img src="../img/posts/c224/19.webp" width="1280" height="720" alt="修正後の17コマ目。面積に合わせて配置し直し、曲がった部分にも衣が付きました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 19　修正後の17コマ目。面積に合わせて配置し直し、曲がった部分にも衣が付きました。</figcaption></figure>
+<p>修正前と修正後で、同じ17コマ目を見比べると、胴の真ん中の違いがよくわかります。</p>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">金魚鉢の中にもエビフライ</h4>
+<p>指でつまんでいるエビフライのほかに、もう2匹。今度は金魚鉢の中で泳がせてみました。</p>
+<p>大きいほうは水面の近くを、小さいほうは水草の間を泳ぎます。2匹の進む方向は逆。しっぽを振るタイミングも少しずらしました。</p>
+<p>一度、試しに画像にしてみたら、赤いしっぽと身だけが泳いで、その横を衣が別に泳いでいました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/20.webp"><img src="../img/posts/c224/20.webp" width="768" height="432" alt="失敗した試作。左の金魚鉢で、赤いしっぽの付いた身と衣が別々に泳いでいます。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 20　失敗した試作。左の金魚鉢で、赤いしっぽの付いた身と衣が別々に泳いでいます。</figcaption></figure>
+<p>もとのエビフライを小さくして向きを変えたときに、身と衣で動きの基準がずれてしまったんです。そこをそろえて、向きを変えても衣が付いてくるように直しました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/21.webp"><img src="../img/posts/c224/21.webp" width="1280" height="720" alt="修正後の同じ88コマ目。身と衣がくっついたまま、鉢の中を泳げるようになりました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 21　修正後の同じ88コマ目。身と衣がくっついたまま、鉢の中を泳げるようになりました。</figcaption></figure>
+<p>今度は、金魚鉢の手前ですれ違う2匹が、奥へ回ると水草に隠れます。右側で大きなエビフライがくねくねしている間も、左の鉢の中では小さな2匹がぐるっと一周。4秒で最初の位置に戻ります。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/22.webp"><img src="../img/posts/c224/22.webp" width="1280" height="720" alt="水草の上と底石のすぐそば。赤いしっぽの向きを見ると、2匹が逆向きに泳いでいます。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 22　水草の上と底石のすぐそば。赤いしっぽの向きを見ると、2匹が逆向きに泳いでいます。</figcaption></figure>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">金魚鉢へおかえり</h4>
+<p>金魚鉢の中には、もう2匹のエビフライが泳いでいます。そろそろ、指でつまんでいる大きなエビフライも戻してあげようと思います。</p>
+<p>まずは、しっぽをつまんだまま鉢の上まで持ち上げます。身の先が水に入ったら、親指と人さし指をそっと開く。ここで水面に丸い波紋を広げて、小さな泡も上がるようにしました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/23.webp"><img src="../img/posts/c224/23.webp" width="1280" height="720" alt="57コマ目。指を開くと、水面に細い輪が広がります。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 23　57コマ目。指を開くと、水面に細い輪が広がります。</figcaption></figure>
+<p>難しかったのが、指を離してから泳ぎ始めるまでです。</p>
+<p>つままれている間は縦向き。泳ぐときは横向き。しかも、ほかの2匹よりずっと大きいので、そのまま向きを変えると身の先がガラスにぶつかりそうになります。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/24.webp"><img src="../img/posts/c224/24.webp" width="576" height="324" alt="カメラ調整前。潜った拍子に、エビフライの先が画面の下で切れました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 24　カメラ調整前。潜った拍子に、エビフライの先が画面の下で切れました。</figcaption></figure>
+<p>そこで、一度鉢の真ん中に潜って、体を曲げながら横を向くようにしました。手が離れたあとは、カメラもエビフライを追って金魚鉢に近づきます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/25.webp"><img src="../img/posts/c224/25.webp" width="1280" height="720" alt="カメラを直したあとの同じ68コマ目。潜っていく大きなエビフライも、仲間の2匹も画面に収まりました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 25　カメラを直したあとの同じ68コマ目。潜っていく大きなエビフライも、仲間の2匹も画面に収まりました。</figcaption></figure>
+<p>今までの4秒だと、ようやく仲間と泳ぎ始めたところで終わってしまいます。今回は少し延ばして6秒半。最後は大きな1匹と小さな2匹が、同じ鉢の中を泳いでいます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/26.webp"><img src="../img/posts/c224/26.webp" width="1280" height="720" alt="最後のコマ。カメラを鉢に寄せ、3匹が一緒に泳ぐ姿まで収めました。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 26　最後のコマ。カメラを鉢に寄せ、3匹が一緒に泳ぐ姿まで収めました。</figcaption></figure>
+<h4 style="margin:1.8em 0 .65em;padding:.25em .6em;border-left:4px solid currentColor;font-size:1.08em">戻したばかりなのに、もうひと跳ね</h4>
+<p>やっと金魚鉢に戻ったエビフライ。今度は自分から水の上に飛び出します。</p>
+<p>一度少し深く潜ってから、勢いをつけてピョン。空中では赤いしっぽまで水面から離れて、身の先からまた水の中へ。跳ねるところに合わせて、カメラも少し上を向くようにしました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/27.webp"><img src="../img/posts/c224/27.webp" width="1280" height="720" alt="109コマ目。赤いしっぽまで水から離れた、ジャンプの頂点。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 27　109コマ目。赤いしっぽまで水から離れた、ジャンプの頂点。</figcaption></figure>
+<p>水しぶきは、手からそっと戻すとき、跳び出すとき、着水するときの3か所に入れました。いちばん大きいのは、やっぱり最後の着水です。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/28.webp"><img src="../img/posts/c224/28.webp" width="1280" height="720" alt="跳び出す瞬間の101コマ目。しっぽがまだ水の中にあるうちに、身の周りで水が立ち上がります。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 28　跳び出す瞬間の101コマ目。しっぽがまだ水の中にあるうちに、身の周りで水が立ち上がります。</figcaption></figure>
+<p>水面からギザギザの輪が立ち上がって、そこから水滴が散っていく。水滴の大きさや飛ぶ高さ、落ちてくるタイミングを一粒ずつ変えました。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/29.webp"><img src="../img/posts/c224/29.webp" width="1280" height="720" alt="121コマ目。身はもう水の中。遅れて水滴が高く上がります。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 29　121コマ目。身はもう水の中。遅れて水滴が高く上がります。</figcaption></figure>
+<p>水しぶきが収まるころには、また何事もなかったように3匹で泳いでいます。</p>
+<figure style="margin:1em 0 1.6em"><a href="../img/posts/c224/30.webp"><img src="../img/posts/c224/30.webp" width="1280" height="720" alt="着水後の156コマ目。水面は静かになり、戻ってきた1匹が水草の前を泳いでいます。" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto"></a><figcaption style="font-size:.9em;line-height:1.6;margin-top:.5em">図 30　着水後の156コマ目。水面は静かになり、戻ってきた1匹が水草の前を泳いでいます。</figcaption></figure>
+        </article>
+        <div class="post-nav"><a class="" href="20261226-1.html">≪ 前の記事: 懐かしのゲームといえば？</a></div>
+        <a class="back" href="../index.html#blog">≪ 記事一覧へもどる</a>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>Copyright &copy; 2026 MintenboOnline All Rights Reserved.</p>
+    <p><a href="../index.html#about">このサイトについて（利用条件・プライバシー）</a></p>
+  </footer>
+
+  <div class="switches">
+    <button type="button" id="retro" class="filter-switch"></button>
+    <button type="button" id="movingbg" class="filter-switch"></button>
+    <button type="button" id="bleed-switch" class="filter-switch"></button>
+    <button type="button" id="sound" class="filter-switch"></button>
+  </div>
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <!-- 赤を右、青を左に少しずらしてから、横長にぼかす (数を大きくすると強くなる) -->
+    <filter id="bleed" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="r" dx="0.9" result="r2"/>
+      <feOffset in="b" dx="-0.7" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen" result="rgb"/>
+      <feGaussianBlur in="rgb" stdDeviation="0.6 0.3"/>
+    </filter>
+  </svg>
+  <div id="bleed-layer" aria-hidden="true"></div>
+
+  <script>
+    // ★更新したら、一番上に1行足します (カレンダーの○と更新履歴の両方に反映されます)
+    const UPDATES = [
+      ["2026-12-28", "記事「まだ生きてる？ くねくね動くエビフライ」を追加しました"],
+      ['2026-12-27', '「NEON OVERDRIVE（夜間疾走）」Windows体験版 v73.1 の配布を開始しました'],
+      ['2026-12-26', '記事「懐かしのゲームといえば？」を追加しました'],
+      ['2026-12-24', 'ゲームの説明書を公開しました'],
+      ['2026-12-01', 'ブラウザゲーム「くるくるアイス店 3D」を公開しました'],
+      ['2026-12-01', 'ブラウザゲーム「俺の厨房 体験版」を公開しました'],
+      ['2026-11-30', 'ブラウザゲーム「俺の厨房」を公開しました'],
+      ['2026-11-30', 'サイトを開設しました'],
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    UPDATES.forEach(([date, text]) => {
+      const p = document.createElement('p');
+      p.textContent = date.replaceAll('-', '/') + '　' + text;
+      $('history')?.append(p);
+    });
+
+    const updated = new Set(UPDATES.map(u => u[0]));
+    const key = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const now = new Date();
+    let shown = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    function drawCalendar() {
+      const y = shown.getFullYear(), m = shown.getMonth();
+      $('month').textContent = `${y}年${m + 1}月`;
+      const color = i => i === 0 ? 'sun' : i === 6 ? 'sat' : '';
+      let html = '<tr>' + [...'日月火水木金土'].map((w, i) => `<th class="${color(i)}">${w}</th>`).join('') + '</tr><tr>';
+      let col = shown.getDay();
+      html += '<td></td>'.repeat(col);
+      const days = new Date(y, m + 1, 0).getDate();
+      for (let d = 1; d <= days; d++) {
+        const k = key(y, m, d);
+        const cls = [color(col)];
+        if (k === key(now.getFullYear(), now.getMonth(), now.getDate())) cls.push('today');
+        if (updated.has(k)) cls.push('updated');
+        html += `<td class="${cls.join(' ')}"${updated.has(k) ? ' title="更新しました"' : ''}><span>${d}</span></td>`;
+        if (++col === 7 && d < days) { html += '</tr><tr>'; col = 0; }
+      }
+      if (col < 7) html += '<td></td>'.repeat(7 - col);
+      $('cal').innerHTML = html + '</tr>';
+    }
+    $('prev').addEventListener('click', () => { shown.setMonth(shown.getMonth() - 1); drawCalendar(); });
+    $('next').addEventListener('click', () => { shown.setMonth(shown.getMonth() + 1); drawCalendar(); });
+    drawCalendar();
+
+    // 訪問回数（このブラウザで開いた回数。全体のアクセス数ではありません）
+    // 名前の末尾の数字を変えると、全員の回数が 1 から数え直しになります (一般公開にあわせて 2 にしました)
+    try {
+      const n = (Number(localStorage.getItem('mintenbo-visits-2')) || 0) + 1;
+      localStorage.setItem('mintenbo-visits-2', n);
+      localStorage.removeItem('mintenbo-visits'); // 公開前の回数は消す
+      $('count').textContent = String(n).padStart(6, '0');
+      $('counter').hidden = false;
+    } catch (e) {}
+
+    // 今日の占い: 引いた結果はその日のあいだ同じ (このブラウザに保存)
+    const FORTUNES = [
+      ['大吉', '新しいアイデアがひらめきそう！'],
+      ['中吉', '作業がすいすい進む一日です。'],
+      ['小吉', 'こまめな保存が吉。'],
+      ['吉', 'ゲームで一息つくと良いことが。'],
+      ['末吉', 'あせらず一歩ずつ進みましょう。'],
+      ['凶', 'バグに注意。早めに休むのも大切です。'],
+    ];
+    const ITEMS = ['フロッピーディスク', '提灯', 'ラーメン', 'ドット絵', 'ゲームパッド', '星のシール', 'ねぎ', 'MD (ミニディスク)'];
+    const today = key(now.getFullYear(), now.getMonth(), now.getDate());
+    const pick = list => Math.floor(Math.random() * list.length);
+    function showFortune(f) {
+      $('luck').textContent = FORTUNES[f.luck][0];
+      $('word').textContent = FORTUNES[f.luck][1];
+      $('item').textContent = ITEMS[f.item];
+      $('result').hidden = false;
+      $('draw').hidden = true;
+      $('box').setAttribute('hidden', '');
+      $('replay').hidden = false;
+      shownFortune = f;
+    }
+    let shownFortune = null;
+    // 箱を振ってから結果を出す
+    function animateFortune(f) {
+      $('result').hidden = true;
+      $('result').classList.remove('reveal');
+      $('replay').hidden = true;
+      $('box').removeAttribute('hidden');
+      $('box').classList.add('shaking');
+      setTimeout(() => {
+        $('box').classList.remove('shaking');
+        showFortune(f);
+        $('result').classList.add('reveal');
+        sparkle();
+      }, 1400);
+    }
+    // ボタンを押して見るので、「動きを減らす」設定でも再生する
+    $('replay').addEventListener('click', () => animateFortune(shownFortune));
+    function sparkle() {
+      for (let i = 0; i < 10; i++) {
+        const star = document.createElement('span');
+        const angle = Math.PI * 2 * i / 10;
+        star.className = 'spark';
+        star.textContent = i % 2 ? '★' : '☆';
+        star.setAttribute('aria-hidden', 'true');
+        star.style.setProperty('--x', Math.round(Math.cos(angle) * 80) + 'px');
+        star.style.setProperty('--y', Math.round(Math.sin(angle) * 60) + 'px');
+        setTimeout(() => star.remove(), 1000); // 星は飛び終わったら消す
+        $('result').append(star);
+      }
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem('mintenbo-fortune'));
+      if (saved && saved.date === today && FORTUNES[saved.luck] && ITEMS[saved.item]) showFortune(saved);
+    } catch (e) {}
+    $('draw').addEventListener('click', () => {
+      const f = { date: today, luck: pick(FORTUNES), item: pick(ITEMS) };
+      try { localStorage.setItem('mintenbo-fortune', JSON.stringify(f)); } catch (e) {}
+      // 「動きを減らす」設定の人には、すぐに結果を出す
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return showFortune(f);
+      $('draw').hidden = true;
+      animateFortune(f);
+    });
+
+    // 2000年代画質の切り替え
+    const label = () => { $('retro').textContent = 'フィルター：' + (retro ? 'ON' : 'OFF'); };
+    $('retro').addEventListener('click', () => {
+      retro = !retro;
+      document.documentElement.classList.toggle('retro', retro);
+      try { localStorage.setItem('mintenbo-retro', retro ? 'on' : 'off'); } catch (e) {}
+      label();
+    });
+    label();
+
+    // 動く背景の切り替え
+    const bgLabel = () => { $('movingbg').textContent = '動く背景：' + (moving ? 'ON' : 'OFF'); };
+    $('movingbg').addEventListener('click', () => {
+      moving = !moving;
+      document.documentElement.classList.toggle('movingbg', moving);
+      try { localStorage.setItem('mintenbo-bg', moving ? 'on' : 'off'); } catch (e) {}
+      bgLabel();
+      if (moving) dispatchEvent(new Event('movingbg'));
+    });
+    bgLabel();
+
+    // にじみの切り替え
+    const bleedLabel = () => { $('bleed-switch').textContent = 'にじみ：' + (bleed ? 'ON' : 'OFF'); };
+    $('bleed-switch').addEventListener('click', () => {
+      bleed = !bleed;
+      document.documentElement.classList.toggle('bleed', bleed);
+      try { localStorage.setItem('mintenbo-bleed', bleed ? 'on' : 'off'); } catch (e) {}
+      bleedLabel();
+    });
+    bleedLabel();
+
+  </script>
+  <script src="../js/bg.js"></script>
+  
+  
+  
+  <script src="../js/click.js"></script>
+
+</body>
+</html>
