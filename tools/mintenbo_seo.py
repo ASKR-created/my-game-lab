@@ -1,5 +1,7 @@
 """Generate static article pages from MintenboOnline's index.html (Python 3.10+)."""
+import csv
 import datetime as dt
+import io
 import html
 import json
 import re
@@ -86,7 +88,12 @@ def generate(s):
     if plain(re.search('<h3>(.*?)</h3>',latest,re.S)[1])==posts[0]['title']:
         latest=re.sub('<h3>.*?</h3>',lambda _:f'<h3><a href="{posts[0]["path"]}">{esc(posts[0]["title"])}</a></h3>',latest,count=1,flags=re.S)
         s=s[:offset]+latest+s[s.index('</article>',offset):]
-    files={'index.html':s}
+    # Public titles only. Prefix text so spreadsheet imports preserve numeric and formula-like titles.
+    feed = io.StringIO(newline='')
+    writer = csv.writer(feed, lineterminator='\n')
+    for post in posts:
+        writer.writerow(['post-'+post['slug'], 'title:'+post['title']])
+    files={'index.html':s, 'blog/posts.csv':feed.getvalue()}
     pre=s[:s.index('<main>')].replace(head,'<!-- POSTMETA -->')
     tail=s[s.index('</main>'):]
     tail=tail[:tail.index('<dialog id="share"')]+tail[tail.index('<script>',tail.index('</dialog>',tail.index('<dialog id="viewer"'))):]

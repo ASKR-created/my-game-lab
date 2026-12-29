@@ -20,7 +20,7 @@ jobs:
       - name: Generate articles and sitemap
         run: |
           python3 tools/mintenbo_seo.py
-          git add -- index.html blog/*.html sitemap.xml
+          git add -- index.html blog/*.html blog/posts.csv sitemap.xml
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Generate article pages and sitemap'
             git push origin HEAD:main
